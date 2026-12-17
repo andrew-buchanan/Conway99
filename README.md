@@ -6,11 +6,25 @@ Can 99 points be joined by lines so that each point has 14 neighbours, each join
 
 The question remains open. These notes explore what would have to be true if such a graph existed.
 
-## [At most 102 induced rook grids](high-triangles/README.md)
+## [At most 98 rooks in a Conway 99-graph](https://anselan.com/conway99/notes/rooks98.html)
+
+*Research note 5 · 17 December 2026*
+
+Choose nine points and arrange them in a three-by-three square. If every pair is joined exactly when the two points share a row or a column, the nine points form a *rook grid*. A Conway 99-graph can contain **at most 98** such grids. If any triangle belongs to six grids, the bound falls to **96**.
+
+[HTML source](notes/rooks98.html) · [Verification programs](verification)
+
+## [At least 1,260 pairs of triangles with two joining edges](https://anselan.com/conway99/notes/crossings1260.html)
+
+*Research note 6 · 17 December 2026*
+
+Take two triangles with no point in common. Count the edges joining a point of one triangle to a point of the other. For **at least 1,260** unordered pairs of triangles, the count is exactly two. This improves [orda-aska’s bound of 1,224](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/crossings/).
+
+[HTML source](notes/crossings1260.html)
+
+## [The earlier bound of 102 rook grids](high-triangles/README.md)
 
 *Research note 2 · 15 December 2026*
-
-Choose nine points and arrange them in a three-by-three square. If every pair is joined exactly when the two points share a row or a column, the nine points form a *rook grid*. Any solution to Conway’s problem can contain **at most 102** such grids.
 
 A triangle is *high* if it belongs to six grids. If [two high triangles meet](high-triangles/intersecting.md), a direct count gives at most 91 grids. The computer-assisted proof uses the [seven-triangle bound](high-triangles/supplement.md), [double partners](double-partners/README.md) and a [local inequality](high-triangles/local.md).
 
