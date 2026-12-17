@@ -14,7 +14,15 @@ Choose nine points and arrange them in a three-by-three square. If every pair is
 
 [HTML source](notes/rooks98.html) · [Verification programs](verification)
 
-## [At least 1,260 pairs of triangles with two joining edges](https://anselan.com/conway99/notes/crossings1260.html)
+## [At least 1,602 pairs of triangles with two joining edges](https://anselan.com/conway99/notes/crossings1602.html)
+
+*Research note 7 · 17 December 2026*
+
+Take two triangles with no point in common. In at least 1,602 unordered pairs, exactly two edges join the triangles. If there are exactly 1,602 such pairs, the graph must contain either 53 or 54 rook grids. This improves the bound of 1,260 in note 6 by a different counting argument.
+
+[HTML source](notes/crossings1602.html) · [Exact verification](verification/crossings1602) · [Paper and verifier (ZIP)](notes/crossings1602.zip)
+
+## [The earlier bound of 1,260 pairs of triangles with two joining edges](https://anselan.com/conway99/notes/crossings1260.html)
 
 *Research note 6 · 17 December 2026*
 
