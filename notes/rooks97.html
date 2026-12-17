@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>At most 97 rooks in a Conway 99-graph</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f1;color:#192f40;font:19px/1.54 Georgia,serif}main{max-width:850px;margin:auto}article{background:white;padding:45px 70px;margin:24px 0}header,footer{display:flex;justify-content:space-between;font:600 12px/1.4 Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#17645c;border-bottom:1px solid #98b7b1;padding-bottom:10px}footer{border:0;border-top:1px solid #bed0cd;margin-top:25px;padding:10px 0 0}h1,h2,h3{line-height:1.17;font-weight:normal;letter-spacing:-.02em}h1{font-size:39px}h2{font-size:32px}h3{font-size:23px;color:#18645a}p{margin:.76em 0}a{color:#116359;text-underline-offset:3px}figure{margin:1em 0;border-block:1px solid #cfdbda;padding:12px 0}svg{display:block;width:100%;height:auto}figcaption,small{font:16px/1.42 Georgia,serif}figcaption{margin-top:8px}.eq{text-align:center;margin:.8em 0;font-size:1.07em}aside{background:#edf6f3;border-left:3px solid #087264;padding:12px 18px;margin:22px 0}table{width:100%;border-collapse:collapse;font-size:.94em}td,th{padding:6px 9px;text-align:left;border-bottom:1px solid #c7d6d3}code{font-size:.86em}sup,sub{line-height:0}figure,aside,table,.eq{break-inside:avoid}h2,h3{break-after:avoid}p{orphans:3;widows:3}
+@media(max-width:650px){article{padding:22px 15px}body{font-size:17px}h1{font-size:30px}h2{font-size:25px}header,footer{font-size:10px}td,th{padding:4px}}
+@page{size:A4;margin:17mm 19mm}@media print{body{background:white;font-size:10.8pt;line-height:1.32}article{padding:0;margin:0;break-before:page}article:first-child{break-before:auto}h1{font-size:25pt}h2{font-size:20pt}h3{font-size:15pt}small,figcaption{font-size:10pt}a{color:inherit}svg{max-height:46mm}}
+a{overflow-wrap:anywhere}main{max-width:890px}article{padding:42px 66px}header a,footer a{text-decoration:none}h2{margin:.67em 0 .4em}h3{margin:.84em 0 .42em}table{margin:16px 0;font-variant-numeric:tabular-nums}th{color:#105f59}b{color:#163f4d}td,th{padding:5px 7px}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 22px;font:16px/1.4 Arial,sans-serif}nav a{padding:6px 0;border-bottom:1px solid #d3dedc;text-decoration:none}.eq{font-size:1.04em}.mono{font: .9em/1.5 Consolas,monospace;word-spacing:.3em}figure{margin:1em 0}aside p:first-child{margin-top:0}aside p:last-child{margin-bottom:0}.tag{font:600 .77em Arial,sans-serif;color:#17645c;letter-spacing:.04em}svg text{font-family:Georgia,serif;font-size:19px}small{display:block}li{margin:.36em 0}ol,ul{padding-left:1.35em}
+@media(max-width:650px){article{padding:20px 15px}table{font-size:.87em}td,th{padding:5px 2px}header,footer{gap:8px}.eq{overflow-wrap:anywhere}svg{min-width:0}}
+@media print{article{padding:0}footer{margin-top:12px}h2{font-size:18pt}h3{font-size:14pt}nav{grid-template-columns:1fr 1fr;font-size:10pt}svg{max-height:53mm}body{line-height:1.32;font-size:10.8pt}table{margin:9px 0}p{margin:.68em 0}figure{margin:.65em 0;padding:6px 0}figcaption{margin:5px 0}td,th{padding:3px 5px}}
+pre{font:14px/1.45 Consolas,monospace;overflow:auto;padding:12px;background:#eef4f4}summary{color:#17645c;cursor:pointer} @media print{#program{display:none}}
+</style></head><body><main>
+<article id="start"><header><a href="#start">Conway’s 99-graph</a><span>Research note 8</span></header>
+<h1>At most 97 rooks in a Conway 99-graph</h1><p class="tag">Andrew Buchanan　·　17 December 2026</p>
+<p>A Conway 99-graph would have 99 points, each joined to 14 others. Two adjacent points would have just one common neighbour, and two distinct nonadjacent points would have two. It remains unknown whether such a graph exists.</p>
+<p>Nine points form a <em>rook grid</em> (a <em>rook</em> for short) if they can be arranged in a square array of three rows and three columns, with two points adjacent precisely when they are in the same row or column. Each set of nine points counts once.</p>
+<aside><p><b>Theorem 1.</b> A Conway 99-graph contains at most <b>97 rooks</b>.</p><p><b>Theorem 2.</b> At least <b>nine points</b> belong to fewer than nine rooks each.</p></aside>
+<p>The previous bound was 98 <a href="#ref1">[1]</a>. The new argument begins with a picture. Pick a rook and, for each point outside it, mark its unique neighbour inside. What picture does an outside triangle make? One possibility is a right angle. Counting the same right angles first by their horizontal sides and then by their vertical sides gives a restriction that was lost when the triangles were treated separately.</p>
+<p>The second theorem asks how concentrated the shortage of rooks can be. Ninety-seven rooks give 873 memberships, eighteen short of nine at every point. The average alone allows all eighteen missing memberships to be concentrated at two points. The geometry rules out even eight.</p>
+<h3>Contents</h3><nav id="contents"><a href="#projection">1. Rooks and projections</a><a href="#partners">2. Partners and centres</a><a href="#capacity">3. The shortfall identity</a><a href="#angles">4. Counting right angles</a><a href="#local">5. The seven axes</a><a href="#zero">6. Lines in no rook</a><a href="#joint">7. The combined estimate</a><a href="#compare">8. Excluding 98 rooks</a><a href="#low">9. At least nine low points</a><a href="#localcheck">A. Seven-axis calculation</a><a href="#enumerate">B. Eight-point calculation</a><a href="#code">Verification and references</a></nav>
+<p><small>The arguments use earlier computer-assisted results. The small additional enumerations are specified in the appendices and supplied as a <a href="#code">single program</a>.</small></p>
+<footer><a href="#contents">Contents</a><span>1 / 40</span><a href="#projection">Next →</a></footer></article>
+<article id="projection"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>1. Projecting a triangle onto a rook</h2>
+<p>Every edge belongs to exactly one triangle. A <em>line</em> means a triangle. The six lines of a rook are its rows and columns. Lines in the same family are called parallel.</p>
+<p><b>Lemma 1.</b> Every point outside a rook <i>G</i> has exactly one neighbour in <i>G</i>.</p>
+<p><i>Proof.</i> Two points of the rook already have all their common neighbours inside it. On a line there is the third point. Off a line there are the other two corners of their rectangle. Hence no outside point can meet the rook twice. Each of the nine points has ten neighbours outside, so the 90 outgoing edges reach all 90 outside points. □</p>
+<p>Call this unique neighbour the <em>image</em> of the outside point. The three images of a triangle wholly outside <i>G</i> are distinct. Otherwise an edge of the triangle would have a second common neighbour.</p>
+<figure><svg viewBox="0 0 640 147" role="img" aria-label="Figure 1. The four possible images, up to symmetries of the array. A shaded cell is an image. The numbers count adjacent pairs among the three images."><g fill="#203c50" text-anchor="middle" font-family="Georgia,serif" font-size="19"><rect x="20.5" y="7" width="37" height="30" rx="5" fill="#d7eee9"/><text x="39" y="28">●</text><rect x="61.5" y="7" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="80" y="28">·</text><rect x="102.5" y="7" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="121" y="28">·</text><rect x="20.5" y="41" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="39" y="62">·</text><rect x="61.5" y="41" width="37" height="30" rx="5" fill="#d7eee9"/><text x="80" y="62">●</text><rect x="102.5" y="41" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="121" y="62">·</text><rect x="20.5" y="75" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="39" y="96">·</text><rect x="61.5" y="75" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="80" y="96">·</text><rect x="102.5" y="75" width="37" height="30" rx="5" fill="#d7eee9"/><text x="121" y="96">●</text><text x="80" y="133">0</text><rect x="180.5" y="7" width="37" height="30" rx="5" fill="#d7eee9"/><text x="199" y="28">●</text><rect x="221.5" y="7" width="37" height="30" rx="5" fill="#d7eee9"/><text x="240" y="28">●</text><rect x="262.5" y="7" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="281" y="28">·</text><rect x="180.5" y="41" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="199" y="62">·</text><rect x="221.5" y="41" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="240" y="62">·</text><rect x="262.5" y="41" width="37" height="30" rx="5" fill="#d7eee9"/><text x="281" y="62">●</text><rect x="180.5" y="75" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="199" y="96">·</text><rect x="221.5" y="75" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="240" y="96">·</text><rect x="262.5" y="75" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="281" y="96">·</text><text x="240" y="133">1</text><rect x="340.5" y="7" width="37" height="30" rx="5" fill="#d7eee9"/><text x="359" y="28">●</text><rect x="381.5" y="7" width="37" height="30" rx="5" fill="#d7eee9"/><text x="400" y="28">●</text><rect x="422.5" y="7" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="441" y="28">·</text><rect x="340.5" y="41" width="37" height="30" rx="5" fill="#d7eee9"/><text x="359" y="62">●</text><rect x="381.5" y="41" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="400" y="62">·</text><rect x="422.5" y="41" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="441" y="62">·</text><rect x="340.5" y="75" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="359" y="96">·</text><rect x="381.5" y="75" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="400" y="96">·</text><rect x="422.5" y="75" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="441" y="96">·</text><text x="400" y="133">2</text><rect x="500.5" y="7" width="37" height="30" rx="5" fill="#d7eee9"/><text x="519" y="28">●</text><rect x="541.5" y="7" width="37" height="30" rx="5" fill="#d7eee9"/><text x="560" y="28">●</text><rect x="582.5" y="7" width="37" height="30" rx="5" fill="#d7eee9"/><text x="601" y="28">●</text><rect x="500.5" y="41" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="519" y="62">·</text><rect x="541.5" y="41" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="560" y="62">·</text><rect x="582.5" y="41" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="601" y="62">·</text><rect x="500.5" y="75" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="519" y="96">·</text><rect x="541.5" y="75" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="560" y="96">·</text><rect x="582.5" y="75" width="37" height="30" rx="5" fill="#f0f3f5"/><text x="601" y="96">·</text><text x="560" y="133">3</text></g></svg><figcaption>Figure 1. The four possible images, up to symmetries of the array. A shaded cell is an image. The numbers count adjacent pairs among the three images.</figcaption></figure>
+<p>Suppose two images lie on the top row and the third lies off it. In column three the third image lies directly below the unused point of the row. In either of the first two columns it makes a right angle instead. These arrangements have very different consequences for counting rooks.</p>
+<p>We shall return to the distinction in <a href="#angles">§4</a>. First we need to specify precisely what is counted at a line.</p>
+<footer><a href="#start">← Previous</a><span>2 / 40</span><a href="#partners">Next →</a></footer></article>
+<article id="partners"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>2. Partners, tips and centres</h2>
+<p>Write <i>d</i>(<i>T</i>) for the number of rooks containing a line <i>T</i>, its <em>frequency</em>. A line of frequency one is a <em>leaf</em>. A <em>zero line</em> belongs to no rook.</p>
+<p>Edges between two disjoint lines form a matching. A point adjacent to two points of the other line would give their edge a second completion. We call the lines <em>partners</em> if exactly two edges join them, and <em>fully matched</em> if three do. For partners, the two unmatched points are their <em>tips</em>.</p>
+<figure><svg viewBox="0 0 640 194" role="img" aria-label="Figure 2. The lines T and S have tips a and b. The green edges join the partners. The dashed edges exhibit a possible centre c. Two rooks are still required."><g fill="#203c50" text-anchor="middle" font-family="Georgia,serif" font-size="19"><path d="M154 66L86 155H222ZM486 66L418 155H554Z" fill="none" stroke="#203c50" stroke-width="2.6" /><path d="M154 66H486M222 155H418" fill="none" stroke="#00786b" stroke-width="2.6" /><path d="M86 155Q36 4 320 13Q604 4 554 155" fill="none" stroke="#b04b20" stroke-width="2.6" stroke-dasharray="7 6"/><circle cx="154" cy="66" r="4.8"/><circle cx="86" cy="155" r="4.8"/><text x="86" y="180">a</text><circle cx="222" cy="155" r="4.8"/><circle cx="486" cy="66" r="4.8"/><circle cx="418" cy="155" r="4.8"/><circle cx="554" cy="155" r="4.8"/><text x="554" y="180">b</text><circle cx="320" cy="13" r="4.8"/><text x="320" y="42">c</text><text x="154" y="125">T</text><text x="486" y="125">S</text></g></svg><figcaption>Figure 2. The lines T and S have tips a and b. The green edges join the partners. The dashed edges exhibit a possible centre c. Two rooks are still required.</figcaption></figure>
+<p>A common neighbour <i>c</i> of the tips is a <em>centre</em> if there are two rooks meeting only at <i>c</i>, one containing <i>T</i> and the line on <i>ac</i>, the other containing <i>S</i> and the line on <i>bc</i>. To say that <i>c</i> witnesses the partnership means exactly this.</p>
+<p>Two intersecting lines determine at most one rook. Each of the four remaining corners must be the second common neighbour of one point on each line. Consequently the two rooks are determined by the partners and centre. Two different centres require different rooks on <i>T</i>, since otherwise <i>b</i> would meet one rook twice. The same holds on <i>S</i>.</p>
+<p>Two distinct rooks sharing nonadjacent points would contain the same rectangle and hence the same intersecting lines. Thus two distinct rooks meet in a line, one point or no points.</p>
+<footer><a href="#projection">← Previous</a><span>3 / 40</span><a href="#sides">Next →</a></footer></article>
+<article id="sides"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>2.1. Where centres come from</h2>
+<p>Suppose two rooks meet only at <i>c</i>. In each rook the four points not adjacent to <i>c</i>, other than <i>c</i> itself, form its <em>far square</em>. A point of one square already has two common neighbours with <i>c</i> in its own rook. Its unique neighbour in the other rook must therefore be in the other far square. This gives a bijection between the squares.</p>
+<figure><svg viewBox="0 0 640 186" role="img" aria-label="Figure 3. An example of the bijection. Identical letters indicate matched points in different rooks. Only AB and CD are sides in both squares. They are opposite sides."><g fill="#203c50" text-anchor="middle" font-family="Georgia,serif" font-size="19"><rect x="51" y="10" width="64" height="44" rx="5" fill="#d7eee9"/><text x="83" y="38">c</text><rect x="119" y="10" width="64" height="44" rx="5" fill="#f0f3f5"/><text x="151" y="38">·</text><rect x="187" y="10" width="64" height="44" rx="5" fill="#f0f3f5"/><text x="219" y="38">·</text><rect x="51" y="58" width="64" height="44" rx="5" fill="#f0f3f5"/><text x="83" y="86">·</text><rect x="119" y="58" width="64" height="44" rx="5" fill="#d7eee9"/><text x="151" y="86">A</text><rect x="187" y="58" width="64" height="44" rx="5" fill="#d7eee9"/><text x="219" y="86">B</text><rect x="51" y="106" width="64" height="44" rx="5" fill="#f0f3f5"/><text x="83" y="134">·</text><rect x="119" y="106" width="64" height="44" rx="5" fill="#d7eee9"/><text x="151" y="134">D</text><rect x="187" y="106" width="64" height="44" rx="5" fill="#d7eee9"/><text x="219" y="134">C</text><rect x="389" y="10" width="64" height="44" rx="5" fill="#d7eee9"/><text x="421" y="38">c</text><rect x="457" y="10" width="64" height="44" rx="5" fill="#f0f3f5"/><text x="489" y="38">·</text><rect x="525" y="10" width="64" height="44" rx="5" fill="#f0f3f5"/><text x="557" y="38">·</text><rect x="389" y="58" width="64" height="44" rx="5" fill="#f0f3f5"/><text x="421" y="86">·</text><rect x="457" y="58" width="64" height="44" rx="5" fill="#d7eee9"/><text x="489" y="86">A</text><rect x="525" y="58" width="64" height="44" rx="5" fill="#d7eee9"/><text x="557" y="86">B</text><rect x="389" y="106" width="64" height="44" rx="5" fill="#f0f3f5"/><text x="421" y="134">·</text><rect x="457" y="106" width="64" height="44" rx="5" fill="#d7eee9"/><text x="489" y="134">C</text><rect x="525" y="106" width="64" height="44" rx="5" fill="#d7eee9"/><text x="557" y="134">D</text><text x="151" y="173">First rook</text><text x="489" y="173">Second rook</text></g></svg><figcaption>Figure 3. An example of the bijection. Identical letters indicate matched points in different rooks. Only AB and CD are sides in both squares. They are opposite sides.</figcaption></figure>
+<p>A square omits one of the three possible ways of pairing its four points, namely its two diagonals. Thus the squares have either two corresponding sides, necessarily opposite, or all four. Call the latter pair of rooks <em>preserving</em>. In particular, <b>if one side corresponds, its opposite does too</b>.</p>
+<p>Completing two corresponding sides to their lines gives partners. The two tips lie next to <i>c</i> and have their unique contact with the opposite rook there. Conversely, for partners with centre <i>c</i> the matched endpoints form corresponding sides. This is the crossing count of Davis <a href="#ref5">[5]</a>.</p>
+<p>For a fixed rook <i>G</i>, a line <i>T</i> of it and a specified tip on <i>T</i>, any given partner has at most one centre using <i>G</i>, by Lemma 1. This uniqueness is important whenever several counts are added.</p>
+<footer><a href="#partners">← Previous</a><span>4 / 40</span><a href="#capacity">Next →</a></footer></article>
+<article id="capacity"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>3. How many centres can a line have?</h2>
+<p>Fix <i>T</i> = {<i>a,b,c</i>}. Its three <em>arms</em> are the twelve neighbours of each of its points outside <i>T</i>. They are disjoint. Between any two arms the edges form a perfect matching. For instance, a point of the <i>b</i>-arm and <i>c</i> have two common neighbours, one of them <i>b</i>. The other must lie in the <i>c</i>-arm.</p>
+<figure><svg viewBox="0 0 640 200" role="img" aria-label="Figure 4. One of the twelve edges between the b-arm and c-arm. If w belongs to the a-arm, the match is full. Otherwise a is the tip on T."><g fill="#203c50" text-anchor="middle" font-family="Georgia,serif" font-size="19"><path d="M95 100L206 36V164Z" fill="none" stroke="#203c50" stroke-width="2.6" /><path d="M206 36H421M206 164H421" fill="none" stroke="#00786b" stroke-width="2.6" /><path d="M421 36V164L532 100Z" fill="none" stroke="#203c50" stroke-width="2.6" /><circle cx="95" cy="100" r="4.8"/><text x="74" y="106">a</text><circle cx="206" cy="36" r="4.8"/><text x="206" y="24">b</text><circle cx="206" cy="164" r="4.8"/><text x="206" y="190">c</text><circle cx="421" cy="36" r="4.8"/><text x="421" y="24">u</text><circle cx="421" cy="164" r="4.8"/><text x="421" y="190">v</text><circle cx="532" cy="100" r="4.8"/><text x="555" y="105">w</text><text x="314" y="90">Only the edge</text><text x="314" y="115">aw is in question</text></g></svg><figcaption>Figure 4. One of the twelve edges between the b-arm and c-arm. If w belongs to the a-arm, the match is full. Otherwise a is the tip on T.</figcaption></figure>
+<p>Let <i>c</i><sub>T</sub> count full matches. Exactly 12 − <i>c</i><sub>T</sub> partners miss each specified tip. Each rook on <i>T</i> uses two full matches as its parallel lines. None is used by two such rooks, since the matching fixes the perpendiculars. Write <i>u</i><sub>T</sub> = <i>c</i><sub>T</sub> − 2<i>d</i>(<i>T</i>) for the remaining full matches.</p>
+<aside><b>Double-partner theorem</b> <a href="#ref4">[4]</a>. Fix a tip on <i>T</i> and two different rooks containing <i>T</i>. In each choose one of the two neighbours of that tip outside <i>T</i>. At most one partner missing the specified tip has both chosen points as centres using those rooks.</aside>
+<p>This holds even if there are further rooks on <i>T</i>. At frequency two it gives at most 3 × 2 × 2 = 12 partners with two centres. If there are twelve, every one of these choices occurs.</p>
+<footer><a href="#sides">← Previous</a><span>5 / 40</span><a href="#identity">Next →</a></footer></article>
+<article id="identity"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>3.1. The shortfall identity</h2>
+<p>Let <i>W</i><sub>T</sub> count centres over all partners of <i>T</i>. Write <i>w</i><sub>i</sub> for the number of partners with exactly <i>i</i> centres. Throughout §§3.1–8 assume there is no line of frequency six. This holds whenever R ≥ 97. In its absence all frequencies are at most four <a href="#ref1">[1]</a>. The following table gives the upper bound <i>B</i><sub>T</sub> used in that paper and its <em>shortfall</em> Δ<sub>T</sub> = <i>B</i><sub>T</sub> − <i>W</i><sub>T</sub>. Here <i>u</i> = <i>u</i><sub>T</sub>.</p>
+<table><tr><th>Frequency</th><th>Partners</th><th>Bound</th><th>Shortfall</th></tr>
+<tr><td>0</td><td>36 − 3<i>u</i></td><td>0</td><td>0</td></tr><tr><td>1</td><td>30 − 3<i>u</i></td><td>30</td><td>3<i>u</i> + <i>w</i>₀</td></tr><tr><td>2</td><td>24 − 3<i>u</i></td><td>36</td><td>3<i>u</i> + <i>w</i>₀ + (12 − <i>w</i>₂)</td></tr><tr><td>3</td><td>18 − 3<i>u</i></td><td>36</td><td>6<i>u</i> + 2<i>w</i>₀ + <i>w</i>₁</td></tr><tr><td>4</td><td>12 − 3<i>u</i></td><td>24</td><td>6<i>u</i> + 2<i>w</i>₀ + <i>w</i>₁</td></tr></table>
+<p>For example, at frequency two count one centre per partner, subtract one for each with none and add one for each with two. At frequency one the shortfall splits into three parts, one per tip. Each part is ten minus the actual number of centres for partners missing that tip.</p>
+<p>At a point <i>p</i> let <i>e</i> count rooks, <i>a</i> count leaves and <i>b</i> count preserving pairs meeting only there. Put <i>y</i> = 9 − <i>e</i> and <i>g</i> = <i>y</i>² + 2<i>y</i> + 2<i>b</i> − <i>a</i>. Write Δ = ∑<sub>T</sub> Δ<sub>T</sub>. For <i>R</i> rooks the identity of <a href="#ref1">[1, §4.2]</a> is</p>
+<aside class="eq"><b>(1)</b>　2 ∑<sub>p</sub> <i>g</i>(<i>p</i>) + Δ = 198(99 − <i>R</i>).</aside>
+<p>To recall the count, let <i>m</i> count pairs meeting only at <i>p</i>. Then 2<i>m</i> = <i>e</i>(<i>e</i>−1) − ∑<sub>T∋p</sub> <i>d</i>(<i>T</i>)(<i>d</i>(<i>T</i>)−1). Section 2.1 gives ∑ <i>W</i><sub>T</sub> = 4∑(<i>m</i>+<i>b</i>). Substitute the table, using <i>d</i>(<i>d</i>−1)+<i>B</i><sub>T</sub>/6 = 4<i>d</i> + [<i>d</i>=1], and ∑ <i>y</i> = 9(99−<i>R</i>). Brackets denote indicators.</p>
+<footer><a href="#capacity">← Previous</a><span>6 / 40</span><a href="#guide">Next →</a></footer></article>
+<article id="guide"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>3.2. How the two counts will meet</h2>
+<p>What would it take to have 98 rooks? In that case the right side of (1) is 198, exactly two per point. If every point contributed at least two to the left side, even one strict inequality would finish the proof.</p>
+<p>There is an immediate difficulty. The term <i>g</i> belongs to a point, but Δ belongs to lines. Moreover, a point in nine rooks with two leaves and no preserving pair has <i>g</i> = −2. To reach two, this point needs six units from somewhere else.</p>
+<p>Our method is to locate specific contributions to Δ. A leaf can fall short because its rook has too few meetings. A line can fall short because a potential centre is absent. Sometimes these are two descriptions of the same event. In that case we must divide the available shortfall between the two counts.</p>
+<table><tr><th>Question</th><th>Where it is answered</th></tr><tr><td>What can be counted in one rook?</td><td><a href="#angles">§4. Projected triangles</a></td></tr><tr><td>Where can we find the six units?</td><td><a href="#cell">§5.2. Missing cells</a></td></tr><tr><td>What if a line is in no rook?</td><td><a href="#zero">§6. Zero lines</a></td></tr><tr><td>Which counts can we add?</td><td><a href="#joint">§7. Combined estimate</a></td></tr></table>
+<p>Section 8 shows that the count leaves only an equality case. The last step there is geometric. It concerns the way three rooks share a line. The proof of the nine-point result in §9 uses the same estimates with a different right side in (1).</p>
+<footer><a href="#identity">← Previous</a><span>7 / 40</span><a href="#angles">Next →</a></footer></article>
+<article id="angles"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>4. Counting a right angle twice</h2>
+<p>Fix a rook <i>G</i> and a row <i>T</i>. Every partner <i>S</i> of <i>T</i> lies wholly outside <i>G</i>. A line inside and disjoint from <i>T</i> is fully matched to it. If just one point of <i>S</i> lay inside, both its companions would have their unique contact with <i>G</i> there, leaving at most one edge to <i>T</i>.</p>
+<figure><svg viewBox="0 0 640 208" role="img" aria-label="Figure 5. The images of the matched points are x and y. The image z of the other tip must be next to a for a centre in this rook to be possible."><g fill="#203c50" text-anchor="middle" font-family="Georgia,serif" font-size="19"><rect x="45" y="8" width="64" height="44" rx="5" fill="#d7eee9"/><text x="77" y="36">x</text><rect x="113" y="8" width="64" height="44" rx="5" fill="#d7eee9"/><text x="145" y="36">y</text><rect x="181" y="8" width="64" height="44" rx="5" fill="#fae4d6"/><text x="213" y="36">a</text><rect x="45" y="56" width="64" height="44" rx="5" fill="#f0f3f5"/><text x="77" y="84">·</text><rect x="113" y="56" width="64" height="44" rx="5" fill="#f0f3f5"/><text x="145" y="84">·</text><rect x="181" y="56" width="64" height="44" rx="5" fill="#d7eee9"/><text x="213" y="84">z</text><rect x="45" y="104" width="64" height="44" rx="5" fill="#f0f3f5"/><text x="77" y="132">·</text><rect x="113" y="104" width="64" height="44" rx="5" fill="#f0f3f5"/><text x="145" y="132">·</text><rect x="181" y="104" width="64" height="44" rx="5" fill="#f0f3f5"/><text x="213" y="132">·</text><rect x="392" y="8" width="64" height="44" rx="5" fill="#d7eee9"/><text x="424" y="36">x</text><rect x="460" y="8" width="64" height="44" rx="5" fill="#d7eee9"/><text x="492" y="36">y</text><rect x="528" y="8" width="64" height="44" rx="5" fill="#fae4d6"/><text x="560" y="36">a</text><rect x="392" y="56" width="64" height="44" rx="5" fill="#f0f3f5"/><text x="424" y="84">·</text><rect x="460" y="56" width="64" height="44" rx="5" fill="#d7eee9"/><text x="492" y="84">z</text><rect x="528" y="56" width="64" height="44" rx="5" fill="#f0f3f5"/><text x="560" y="84">·</text><rect x="392" y="104" width="64" height="44" rx="5" fill="#f0f3f5"/><text x="424" y="132">·</text><rect x="460" y="104" width="64" height="44" rx="5" fill="#f0f3f5"/><text x="492" y="132">·</text><rect x="528" y="104" width="64" height="44" rx="5" fill="#f0f3f5"/><text x="560" y="132">·</text><text x="145" y="190">One edge. A possible centre z.</text><text x="492" y="190">Right angle. No centre here.</text></g></svg><figcaption>Figure 5. The images of the matched points are x and y. The image z of the other tip must be next to a for a centre in this rook to be possible.</figcaption></figure>
+<p>The images on <i>T</i> form a side of the projected triple. Conversely, each side of a single-edge or right-angle image gives a partnership on its line. In the single-edge case the only possible centre in <i>G</i> is <i>z</i>. Count a <em>hole</em> if it fails to witness. This failure can be counted in only one rook on <i>T</i>, since the line through <i>a,z</i> fixes that rook.</p>
+<p>Let <i>r</i><sub>G</sub>(<i>T</i>) count right angles with a side on <i>T</i>, and <i>H</i><sub>G</sub>(<i>T</i>) count holes. The number of centres using <i>G</i> is therefore</p>
+<div class="eq">W<sub>G</sub>(T) = 3(12 − c<sub>T</sub>) − r<sub>G</sub>(T) − H<sub>G</sub>(T).</div>
+<aside>Each right angle has one horizontal and one vertical side. Thus ∑<sub>rows</sub> r<sub>G</sub>(T) = ∑<sub>columns</sub> r<sub>G</sub>(T). The equality is about the very same outside triangles.</aside>
+<footer><a href="#guide">← Previous</a><span>8 / 40</span><a href="#pure">Next →</a></footer></article>
+<article id="pure"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>4.1. A rook with three parallel leaves</h2>
+<p>Call a rook <em>pure</em> if its three rows are leaves and no column is a leaf, interchanging the families if needed. Write <i>l,j,n</i> for the numbers of columns of frequencies 4, 3, 2 respectively. Let <i>D</i> be the sum of the three leaf shortfalls and put</p>
+<div class="eq">S = ∑<sub>rows</sub> (3u<sub>T</sub> + H<sub>G</sub>(T)).</div>
+<p>The three rows obtain 90 − D centres, all in this rook. By §4 the right angles count exactly D − S on the rows, hence also D − S on the columns.</p>
+<table><tr><th>Column frequency</th><th>Start with</th><th>Subtract, besides right angles</th></tr><tr><td>4</td><td>12</td><td>3u<sub>T</sub> + H<sub>G</sub>(T)</td></tr><tr><td>3</td><td>18</td><td>3u<sub>T</sub> + H<sub>G</sub>(T)</td></tr><tr><td>2</td><td>12</td><td>12 − w₂</td></tr></table>
+<p>The last row gives a lower bound. Each doubly witnessed partner uses both rooks, so even before subtracting right angles we can count <i>w</i>₂. Let <i>L</i> be the sum of the last column of the table over the three lines.</p>
+<p>How many centres are actually available? At a point of <i>G</i> with line frequencies <i>d,d′</i>, exactly <i>e</i> + 1 − <i>d</i> − <i>d′</i> other rooks meet <i>G</i> only there. Each supplies two centres, with two more for each preserving pair (§2.1). Write <i>B</i> for the number of these pairs involving <i>G</i>, and <i>Y</i> = ∑<sub>p∈G</sub> y(p). Comparing the two counts gives</p>
+<div class="eq">90 − 2D + S + 12l + 18j + 12n − L<br/>≤ 2(90 − Y − 3(3 + 4l + 3j + 2n) + B).</div>
+<p>Using l + j + n = 3 gives the form needed below.</p>
+<aside>(2)　 D + L/2 ≥ 3l + 9 − B + S/2 + (3j + Y − 3n).</aside>
+<footer><a href="#angles">← Previous</a><span>9 / 40</span><a href="#resources">Next →</a></footer></article>
+<article id="resources"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>4.2. How to add these inequalities</h2>
+<p>Two local facts proved in §5 explain the last parenthesis in (2). A point on a leaf belongs to at most nine rooks. If the perpendicular line has frequency two, that point belongs to at most eight. Thus every point contributes <i>y</i> ≥ 0 and each frequency-two column contributes at least three. The parenthesis is nonnegative.</p>
+<figure><svg viewBox="0 0 640 196" role="img" aria-label="Figure 6. The entries show how the term 3l + 9 is distributed when one column has frequency four. Each point receives one, and each intersection in that column receives one more."><g fill="#203c50" text-anchor="middle" font-family="Georgia,serif" font-size="19"><rect x="199" y="42.5" width="78" height="43" rx="5" fill="#fae4d6"/><text x="238" y="70">2</text><rect x="281" y="42.5" width="78" height="43" rx="5" fill="#d7eee9"/><text x="320" y="70">1</text><rect x="363" y="42.5" width="78" height="43" rx="5" fill="#d7eee9"/><text x="402" y="70">1</text><rect x="199" y="89.5" width="78" height="43" rx="5" fill="#fae4d6"/><text x="238" y="117">2</text><rect x="281" y="89.5" width="78" height="43" rx="5" fill="#d7eee9"/><text x="320" y="117">1</text><rect x="363" y="89.5" width="78" height="43" rx="5" fill="#d7eee9"/><text x="402" y="117">1</text><rect x="199" y="136.5" width="78" height="43" rx="5" fill="#fae4d6"/><text x="238" y="164">2</text><rect x="281" y="136.5" width="78" height="43" rx="5" fill="#d7eee9"/><text x="320" y="164">1</text><rect x="363" y="136.5" width="78" height="43" rx="5" fill="#d7eee9"/><text x="402" y="164">1</text><text x="238" y="24">d = 4</text><text x="320" y="24">d = 3</text><text x="402" y="24">d = 2</text><text x="128" y="70">Leaf</text><text x="128" y="117">Leaf</text><text x="128" y="164">Leaf</text></g></svg><figcaption>Figure 6. The entries show how the term 3l + 9 is distributed when one column has frequency four. Each point receives one, and each intersection in that column receives one more.</figcaption></figure>
+<p>Thus we can count one unit for every point of this rook and one more wherever a leaf meets a frequency-four column, provided we deduct <i>B</i>. We can also leave half of <i>S</i> unused. We shall need this last detail when a line occurs in no rook.</p>
+<p>Why can we sum (2) without using any shortfall twice? Each leaf belongs to just this rook. For a column <i>T</i> occurring in <i>t</i> pure rooks, check §3.1 as follows.</p>
+<ul><li>At frequency two the term (12 − w₂)/2 occurs at most twice.</li><li>At frequency three or four an unused full match contributes six units. The column calculation uses 3t/2 ≤ 6 of them. For each partner there are two possible centres, the common neighbours of the tips. For each missing centre at most half a unit is used, by uniqueness of the hole (§4).</li></ul>
+<p>Each of these statements concerns an individual line and an individual partner. This will let us identify what remains even when several arguments concern the same line.</p>
+<footer><a href="#pure">← Previous</a><span>10 / 40</span><a href="#local">Next →</a></footer></article>
+<article id="local"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>5. The seven lines through a point</h2>
+<p>We now record the local information needed for both theorems. A <em>high</em> line has frequency six. Except where stated explicitly we assume there is no high. A high line implies R ≤ 96. In the absence of a high line every frequency is at most four [1, §§3–4].</p>
+<p>The fourteen neighbours of a point <i>p</i> form seven disjoint pairs. Each pair with <i>p</i> forms a line, or <em>axis</em>. Number the axes 0 to 6. The two neighbours on each axis are its signs, labelled + and − in either order. Form a diagram on the seven axes by joining <i>i</i> to <i>j</i> when they lie in a rook. Its edges correspond to the <i>e</i> rooks at <i>p</i>. Each axis has degree equal to its frequency.</p>
+<figure><svg viewBox="0 0 640 207" role="img" aria-label="Figure 7. The rook determined by axes i and j. Its four remaining points form the cell ij. Those four points exist even if the rook does not."><g fill="#203c50" text-anchor="middle" font-family="Georgia,serif" font-size="19"><rect x="63" y="9" width="74" height="56" rx="5" fill="#fae4d6"/><text x="100" y="43">p</text><rect x="141" y="9" width="74" height="56" rx="5" fill="#fae4d6"/><text x="178" y="43">i+</text><rect x="219" y="9" width="74" height="56" rx="5" fill="#fae4d6"/><text x="256" y="43">i−</text><rect x="63" y="69" width="74" height="56" rx="5" fill="#fae4d6"/><text x="100" y="103">j+</text><rect x="141" y="69" width="74" height="56" rx="5" fill="#d7eee9"/><text x="178" y="103">++</text><rect x="219" y="69" width="74" height="56" rx="5" fill="#d7eee9"/><text x="256" y="103">−+</text><rect x="63" y="129" width="74" height="56" rx="5" fill="#fae4d6"/><text x="100" y="163">j−</text><rect x="141" y="129" width="74" height="56" rx="5" fill="#d7eee9"/><text x="178" y="163">+−</text><rect x="219" y="129" width="74" height="56" rx="5" fill="#d7eee9"/><text x="256" y="163">−−</text><text x="461" y="65">Example</text><text x="461" y="106">The point −+ sees i− and j+.</text><text x="461" y="138">Their other common neighbour is p.</text></g></svg><figcaption>Figure 7. The rook determined by axes i and j. Its four remaining points form the cell ij. Those four points exist even if the rook does not.</figcaption></figure>
+<p>Every pair of signs on distinct axes has a unique common neighbour besides <i>p</i>. Each point outside the closed neighbourhood has just two neighbours in it, so these 21 cells partition all 84 such points. In a cell the pairs sharing a sign are called <em>sides</em>, the other pairs <em>diagonals</em>. These words describe positions, whether or not the two points are adjacent.</p>
+<p>For a missing diagram edge the corresponding cell contains at most two edges [3]. How these edges are placed will matter in §5.2.</p>
+<footer><a href="#resources">← Previous</a><span>11 / 40</span><a href="#list">Next →</a></footer></article>
+<article id="list"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>5.1. What the diagrams permit</h2>
+<p>Call a point with <i>e</i> = 10 a <em>ten</em>, one with <i>e</i> = 9 <em>ordinary</em>, and one with <i>e</i> ≤ 8 <em>low</em>. Let <i>h</i> count leaf axes joined to axes of degree four. Thus <i>h</i> counts the intersections at this point for which §4.2 counted an extra unit. We use the following facts, derived in <a href="#localcheck">Appendix A</a>.</p>
+<ul><li>At most ten rooks contain a point. At a ten there are no leaves, <i>b</i> ≥ 2 and at most four axes of degree two. If there are four, the diagram is unique up to labelling.</li>
+<li>At an ordinary point no leaf is joined to an axis of degree two. There are at most three leaves. If there are two or three, all are joined to axes of degree four. Three leaves require <i>b</i> ≥ 2.</li>
+<li>At an ordinary point with <i>b</i> = 0 there are only two possibilities. Either there are no leaves and one zero line, or the diagram is E below.</li>
+<li>At <i>e</i> = 8 there are at most three leaves. With three leaves and <i>b</i> = 0 we have <i>h</i> ≥ 2. At <i>e</i> ≥ 9 there are never two zero lines.</li></ul>
+<h3>The exception E</h3>
+<p>We reserve E for an ordinary point with <i>b</i> = 0 and diagram</p>
+<div class="eq mono">05 16 25 26 34 35 36 45 46.</div>
+<p>Here 05 means the edge joining axes 0 and 5. For an ordinary point <i>g</i> = 2<i>b</i> − <i>a</i>. Thus E contributes −2, whereas all other points have <i>g</i> ≥ 0. For low points this follows from <i>a</i> ≤ 3 at <i>y</i> = 1 and <i>a</i> ≤ 6 in general, since seven degrees one would have odd sum. At tens <i>g</i> ≥ 3.</p>
+<footer><a href="#local">← Previous</a><span>12 / 40</span><a href="#cell">Next →</a></footer></article>
+<article id="cell"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>5.2. Three missing cells at E</h2>
+<figure><svg viewBox="0 0 640 242" role="img" aria-label="Figure 8. Left, diagram E. Right, only the three missing pairs used below. The dashed edge 56 joins two axes of degree four."><g fill="#203c50" text-anchor="middle" font-family="Georgia,serif" font-size="19"><path d="M24 101H79L170 32L261 101H316M79 101L170 125L261 101M170 32V125M79 101L170 209L261 101" fill="none" stroke="#203c50" stroke-width="2.6" /><circle cx="24" cy="101" r="4.8"/><text x="24" y="88">0</text><circle cx="316" cy="101" r="4.8"/><text x="316" y="88">1</text><circle cx="170" cy="209" r="4.8"/><text x="170" y="233">2</text><circle cx="170" cy="32" r="4.8"/><text x="170" y="19">3</text><circle cx="170" cy="125" r="4.8"/><text x="170" y="149">4</text><circle cx="79" cy="101" r="4.8"/><text x="69" y="88">5</text><circle cx="261" cy="101" r="4.8"/><text x="271" y="88">6</text><path d="M406 51V188H575V51" fill="none" stroke="#b04b20" stroke-width="2.6" stroke-dasharray="6 5"/><circle cx="406" cy="51" r="4.8"/><text x="406" y="39">1</text><circle cx="575" cy="51" r="4.8"/><text x="575" y="39">0</text><circle cx="406" cy="188" r="4.8"/><text x="406" y="213">5</text><circle cx="575" cy="188" r="4.8"/><text x="575" y="213">6</text></g></svg><figcaption>Figure 8. Left, diagram E. Right, only the three missing pairs used below. The dashed edge 56 joins two axes of degree four.</figcaption></figure>
+<p>We recall the defect calculation [3]. Let <i>A<sub>G</sub></i> be the adjacency matrix of the whole graph, <i>J</i> the all-ones matrix. For the set <i>V</i><sub>ij</sub> consisting of the two axes and their cell write</p>
+<div class="eq">z<sub>ij</sub> = (3I − A<sub>G</sub> + J/9) 1<sub>Vᵢⱼ</sub>.</div>
+<p>At a point in the set the entry is four minus its number of neighbours in the set. Elsewhere it is one minus that number. The vectors sum to zero over pairs at each axis. A present pair has vector zero. A cell with <i>k</i> internal edges has squared norm 7(8 − 2<i>k</i>).</p>
+<p>The sums at 5 and 6 give z₁₅ = z₀₆ = −z₅₆. At a corner of 15 the first value is two minus its internal degree and the second is at most one. Each corner therefore has degree at least one. By the two-edge bound the edges form a perfect matching. The norm now gives two edges in each of 06 and 56 as well.</p>
+<p>We next locate these six edges in the shortfalls of §3.1. We need a stronger conclusion for 56 than for the other two cells.</p>
+<footer><a href="#list">← Previous</a><span>13 / 40</span><a href="#edge">Next →</a></footer></article>
+<article id="edge"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>5.3. Reading an edge of a missing cell</h2>
+<figure><svg viewBox="0 0 640 214" role="img" aria-label="Figure 9. The marked corners are adjacent. On the left they share a sign. On the right they share none. The third point of their line is determined in both cases."><g fill="#203c50" text-anchor="middle" font-family="Georgia,serif" font-size="19"><rect x="31.5" y="7" width="71" height="48" rx="5" fill="#d7eee9"/><text x="67" y="37">p</text><rect x="106.5" y="7" width="71" height="48" rx="5" fill="#d7eee9"/><text x="142" y="37">i+</text><rect x="181.5" y="7" width="71" height="48" rx="5" fill="#d7eee9"/><text x="217" y="37">i−</text><rect x="31.5" y="59" width="71" height="48" rx="5" fill="#d7eee9"/><text x="67" y="89">j+</text><rect x="106.5" y="59" width="71" height="48" rx="5" fill="#fae4d6"/><text x="142" y="89">x</text><rect x="181.5" y="59" width="71" height="48" rx="5" fill="#fae4d6"/><text x="217" y="89">y</text><rect x="31.5" y="111" width="71" height="48" rx="5" fill="#d7eee9"/><text x="67" y="141">j−</text><rect x="106.5" y="111" width="71" height="48" rx="5" fill="#f0f3f5"/><text x="142" y="141">·</text><rect x="181.5" y="111" width="71" height="48" rx="5" fill="#f0f3f5"/><text x="217" y="141">·</text><rect x="381.5" y="7" width="71" height="48" rx="5" fill="#d7eee9"/><text x="417" y="37">p</text><rect x="456.5" y="7" width="71" height="48" rx="5" fill="#d7eee9"/><text x="492" y="37">i+</text><rect x="531.5" y="7" width="71" height="48" rx="5" fill="#d7eee9"/><text x="567" y="37">i−</text><rect x="381.5" y="59" width="71" height="48" rx="5" fill="#d7eee9"/><text x="417" y="89">j+</text><rect x="456.5" y="59" width="71" height="48" rx="5" fill="#fae4d6"/><text x="492" y="89">x</text><rect x="531.5" y="59" width="71" height="48" rx="5" fill="#f0f3f5"/><text x="567" y="89">·</text><rect x="381.5" y="111" width="71" height="48" rx="5" fill="#d7eee9"/><text x="417" y="141">j−</text><rect x="456.5" y="111" width="71" height="48" rx="5" fill="#f0f3f5"/><text x="492" y="141">·</text><rect x="531.5" y="111" width="71" height="48" rx="5" fill="#fae4d6"/><text x="567" y="141">y</text><text x="142" y="195">Side. Third point j+.</text><text x="492" y="195">Diagonal. Third point outside.</text></g></svg><figcaption>Figure 9. The marked corners are adjacent. On the left they share a sign. On the right they share none. The third point of their line is determined in both cases.</figcaption></figure>
+<p><b>Side.</b> In the left picture the line <i>S</i> = {x,y,j+} is fully matched to axis <i>i</i>. It cannot be parallel to <i>i</i> in a rook. Such a rook would include the perpendicular through <i>p,j+</i>, giving the missing pair <i>ij</i>. Thus this is one of the <i>u</i> unused full matches of axis <i>i</i>. For a fixed ordered pair (axis, S) there are at most three such sides over the entire graph. Choosing <i>p</i> on the axis fixes its contact on <i>S</i> and hence both corners.</p>
+<p><b>Diagonal.</b> The third point <i>z</i> of <i>S</i> = {x,y,z} is neither <i>p</i> nor a neighbour of <i>p</i>, because <i>x,y</i> share no sign. The line <i>S</i> is a partner of both axes, with tips <i>z,p</i>. In particular <i>z</i> sees no sign of either axis. An ordered partnership (axis, S) recovers <i>p</i> as the missed tip and <i>x,y</i> as the matched endpoints, hence also their cell. No second diagonal can use the same loss.</p>
+<p>If both axes have frequency four they cannot both have two centres. Otherwise the same two common neighbours of <i>p,z</i> witness for both axes, with the same two rooks on <i>S</i>, contrary to §3 applied to <i>S</i>.</p>
+<footer><a href="#cell">← Previous</a><span>14 / 40</span><a href="#both">Next →</a></footer></article>
+<article id="both"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>5.4. Why a diagonal of 56 costs twice</h2>
+<p>Keep the notation <i>x,y,z</i> for the diagonal and its completion. At <i>z</i> the entry of z₅₆ is at most −1 because <i>z</i> sees <i>x,y</i>. Hence the entries of z₁₅ and z₀₆ are at least one. The point <i>z</i> lies outside both sets since it misses signs on 5 and 6. It therefore has no neighbours in either set. Its two common neighbours with <i>p</i> must be signs on axes from {2,3,4}.</p>
+<p>Take either common neighbour <i>c</i> of <i>p,z</i> and write <i>j</i> for its axis. Both rooks 5<i>j</i> and 6<i>j</i> exist. We claim that <i>c</i> witnesses for both axes or neither.</p>
+<aside>For either <i>i</i> = 5 or 6, the images of <i>x,y,z</i> in rook <i>ij</i> are the two signs of <i>i</i> and <i>c</i>. If a rook on <i>S</i> and the line <i>cz</i> exists, it meets rook <i>ij</i> only at <i>c</i>. Indeed, any shared line through <i>c</i> would be disjoint from <i>S</i> and therefore parallel to <i>S</i>. It would contain all three images. But <i>c</i> is adjacent to neither sign of <i>i</i>.</aside>
+<p>By §5.3 the two centres cannot both succeed. Thus each axis loses at least one centre. Neither loss can have been used as a hole in (2). The corresponding rook <i>ij</i> has no leaf through <i>p</i>, whereas a pure rook has a leaf at every point.</p>
+<p>For a diagonal of 15 or 06 one loss suffices. A centre for the leaf must be on 6 or 5 respectively. It cannot witness for the other axis since 56 is missing. Thus of the three centres allowed in total at most two occur.</p>
+<footer><a href="#edge">← Previous</a><span>15 / 40</span><a href="#zero">Next →</a></footer></article>
+<article id="zero"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>6. Points on zero lines</h2>
+<p>We will shortly add the right-angle counts to other estimates of Δ. First we need a separate bound. This section uses (1) on its own. None of its shortfalls will be added to the calculation in §7.</p>
+<p>Let <i>X</i> count points on at least one zero line, and let <i>U</i> = 99 − X. Let <i>C</i> count the edges between these two sets. Let <i>N</i> count points of type E and put <i>H</i> = ∑ g over all points other than E. Then N ≤ U and (1) becomes</p>
+<div class="eq">198(99 − R) = 2H − 4N + Δ.</div>
+<p>We need two lower bounds for Δ. The first is useful even if nearly every point is on a zero line. The second is stronger when there are many edges between the sets.</p>
+<aside><b>Lemma 2.</b> Let <i>M</i> count points on two or more zero lines and let <i>t</i> count incidences with zero lines beyond the first at each point. Then<br/><br/>
+(3)　 Δ ≥ 2N + 2X + 2C/3 − (7M + t)/3,<br/>
+(4)　 Δ ≥ 4N + C.</aside>
+<p>For each zero line <i>Z</i> draw the three arms of §3. For every edge between different arms whose completing line has positive frequency, count half a unit at each end. Let <i>D</i> be the total. A positive line fully matched to <i>Z</i> uses three units, and a partner uses one. These are available in §3.1 because a zero line can neither complete a rook nor have a centre.</p>
+<p>Each edge from a point <i>x</i> on a zero line to a point <i>v</i> on none contributes at least one unit. For every zero line at <i>x</i>, both edges from <i>v</i> across arms have positive completing lines. In particular D ≥ C, with an extra unit if <i>x</i> is on several zero lines.</p>
+<footer><a href="#both">← Previous</a><span>16 / 40</span><a href="#rung">Next →</a></footer></article>
+<article id="rung"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>6.1. Counting the halves by triangles</h2>
+<p>Group each half at <i>v</i> by the triangle on the edge from <i>v</i> to its contact <i>x</i> on <i>Z</i>. Discard groups whose triangle is a zero line. On a positive triangle attach to each point the list of its zero lines.</p>
+<figure><svg viewBox="0 0 640 213" role="img" aria-label="Figure 10. For the direction x to v and a zero line Z at x, the two green edges each give half a unit if their completing line is positive. Only the relevant edges are drawn."><g fill="#203c50" text-anchor="middle" font-family="Georgia,serif" font-size="19"><path d="M55 41H220L138 163ZM220 41H435L342 163Z" fill="none" stroke="#203c50" stroke-width="2.6" /><path d="M435 41L535 161M435 41L577 41" fill="none" stroke="#00786b" stroke-width="2.6" /><circle cx="55" cy="41" r="4.8"/><text x="55" y="29">a</text><circle cx="138" cy="163" r="4.8"/><text x="138" y="189">b</text><circle cx="220" cy="41" r="4.8"/><text x="220" y="29">x</text><circle cx="435" cy="41" r="4.8"/><text x="435" y="29">v</text><circle cx="342" cy="163" r="4.8"/><text x="342" y="189">w</text><circle cx="535" cy="161" r="4.8"/><text x="535" y="187">b-arm</text><circle cx="577" cy="41" r="4.8"/><text x="577" y="67">a-arm</text><text x="138" y="96">Z</text></g></svg><figcaption>Figure 10. For the direction x to v and a zero line Z at x, the two green edges each give half a unit if their completing line is positive. Only the relevant edges are drawn.</figcaption></figure>
+<p>For each ordered pair <i>x,v</i> on the triangle and each entry at <i>x</i>, we count two halves unless zero lines at <i>v</i> take one or both. An empty list at <i>v</i> gives both. With a single entry there, losing both requires a full match with that entry. Only one line at <i>x</i> can be so matched, by the unique edges from <i>x</i> across the arms of the line at <i>v</i>.</p>
+<p>A triangle with both empty and nonempty lists therefore gives at least two units. If all lists are nonempty and at least one is a singleton, it gives at least one. Indeed each direction from a multiple list to a singleton gives at least half. For three singletons, some pair must fail to be fully matched, giving half in each direction. Otherwise the three lines form a rook. Relative to the first line, the other two already use their edges between different arms internally. Their mutual matching must stay within the arms, completing the three perpendicular lines.</p>
+<p>There are C/2 triangles of the mixed kind. At most (7U − C/2)/3 have three empty lists, and at most 7M/3 have three multiple lists. There are 99·7/3 = 231 lines and 3 times the number of zero lines equals X + t. From the 231 − (X + t)/3 positive triangles subtract these two upper bounds and add C/2 for the mixed triangles. This gives D ≥ 2X + 2C/3 − (7M + t)/3.</p>
+<footer><a href="#zero">← Previous</a><span>17 / 40</span><a href="#overlap">Next →</a></footer></article>
+<article id="overlap"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>6.2. Counting also the points of type E</h2>
+<p><b>For (3)</b> count one unit for each of the six edges of §5.2. Each side uses one of at least three units shared by at most three sides. Each diagonal uses a missing centre, identified uniquely in §5.3. Alongside <i>D</i>, if the opposite line is zero, a frequency-four axis still has three units for a full match or one for a partnership. For a diagonal use such an axis. Only sides with leaf base can lose their unit. There are at most four, in cells 15 and 06. This proves Δ ≥ D + 2N.</p>
+<p><b>For (4)</b> use just the contributions to <i>D</i> from edges between the two sets, including their extra units. Count two units per edge of 56 and one per edge of 15 and 06, initially eight per E point.</p>
+<ul><li>Diagonals of 56 use one missing centre on each axis (§5.4). Even opposite a zero line each axis has two missing centres, leaving one after the edge count.</li>
+<li>For sides with frequency-four base, six units cover three sides at two each. Opposite a zero line allow just one per side. This loses one per side of 56. A leaf base opposite zero may again lose its entire side contribution.</li></ul>
+<p>Every loss now occurs at a shared sign of 5 or 6. For instance, in 15 a side with leaf base 1 is completed by a sign of 5. A sign can complete only one side per cell and occurs in two relevant cells. If it loses twice, the two completed sides lie on distinct zero lines, since their corners are in different cells. Its edge to <i>p</i> then supplied an extra unit. That edge recovers both the E point and its sign, so this extra unit is used only once.</p>
+<p>There are four signs. At most four of the original eight units per E point remain lost. This proves (4). □</p>
+<footer><a href="#rung">← Previous</a><span>18 / 40</span><a href="#cut">Next →</a></footer></article>
+<article id="cut"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>6.3. How small the set must be at 98</h2>
+<p>We use the following lower bound throughout. On the subspace perpendicular to the constant vector the adjacency eigenvalues are 3 and −4, since the graph conditions give A<sub>G</sub>² = 12I − A<sub>G</sub> + 2J. Subtract the mean from the indicator of the <i>X</i> points. Its squared length is XU/99. The quadratic form of 14I − A<sub>G</sub> counts the edges across the division. Therefore</p>
+<div class="eq">(5)　 C ≥ 11XU/99 = X(99 − X)/9.</div>
+<p><b>Lemma 3.</b> If R = 98 then X ≤ 23.</p>
+<p><b>Proof.</b> First, H ≥ 3t. With exactly two isolated axes at most eight edges are possible by §5.1. At eight, even one leaf would leave at most seven edges on the five remaining axes including that leaf. So g ≥ 3. At seven or fewer, g ≥ 8 − 4 when e = 7 (five leaves among five axes are impossible), and g ≥ 15 − 6 below seven. With three isolated axes at most six edges remain and g ≥ 9. With four or more there are at most three edges and g ≥ 48 − 6.</p>
+<p>Substitute (3) into (1), using M ≤ t and N ≤ U. On cancelling 198 = 2X + 2U we obtain</p>
+<div class="eq">0 ≥ 2C/3 − 4U + 10t/3.</div>
+<p>If U = 0 this forces t = 0, and the unsimplified inequality forces H = 0. Yet ∑ y = 9 gives a low point. With an isolated axis it cannot have three leaves at e = 8, since three leaves and three other active axes give at most six edges. Thus g &gt; 0 there.</p>
+<p>Now U &gt; 0 and (5) gives X ≤ 54. Inequality (4) gives 198 ≥ 2H + C. But on 24 ≤ X ≤ 54 the right side of (5) is at least 200. □</p>
+<footer><a href="#overlap">← Previous</a><span>19 / 40</span><a href="#joint">Next →</a></footer></article>
+<article id="joint"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>7. The combined estimate</h2>
+<p>Return to the full shortfall Δ. Start afresh, using §6 only for the bound on <i>X</i> when R = 98. At each point use these counts.</p>
+<table><tr><th>Symbol</th><th>What is counted at the point</th></tr>
+<tr><td>h</td><td>Leaves perpendicular to a line of frequency four</td></tr>
+<tr><td>A</td><td>Pure rooks (§4.1)</td></tr>
+<tr><td>I</td><td>Incidences of those rooks with preserving pairs meeting at this point</td></tr>
+<tr><td>f</td><td>Frequency-two axes at a ten, zero elsewhere</td></tr>
+<tr><td>ι</td><td>Isolated edges of the diagram, i.e. pairs of perpendicular leaves</td></tr></table>
+<p>Each pure rook uses one distinct leaf here, so A ≤ a. A preserving pair contributes zero, one or two to <i>I</i> according to how many of its rooks are pure. Thus I ≤ min(2b, Ab).</p>
+<aside><b>Lemma 4.</b> In the absence of a high line put<br/>
+<div class="eq">P = h + A − I + (4 − A)[E] − f − 2ι.</div>
+Then <b>(6)　 Δ ≥ ∑<sub>p</sub> P(p) + C/4.</b></aside>
+<p>The proof occupies §§7.1–7.5. The first two terms come from intersections with leaves and the nine points of each pure rook. The subtraction of <i>I</i> is precisely the term −B of (2) summed over pure rooks. Two difficulties remain. A point in ten rooks can supply more centres than usual, and perpendicular leaves can occur at low points. These account for the deductions <i>f</i> and 2ι.</p>
+<p>The last step will be to show that enough of the same shortfalls remain for the E points and a quarter of each edge counted by <i>C</i>. Simply adding the bound of Lemma 2 here would be invalid.</p>
+<footer><a href="#cut">← Previous</a><span>20 / 40</span><a href="#few">Next →</a></footer></article>
+<article id="few"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>7.1. One or two leaf rows</h2>
+<p>Fix a column of frequency four in a rook with <i>k</i> = 1 or 2 leaf rows. Let δ be the sum of the <i>k</i> leaf shortfalls at the tips on this column. Each tip needs ten centres to attain its bound, and the only possible centres are the other two points of the column. At a centre whose row has frequency <i>r</i>, at most e + 1 − 4 − r meetings are available (§4.1). A meeting supplies at most one centre for a given tip.</p>
+<figure><svg viewBox="0 0 640 196" role="img" aria-label="Figure 11. A meeting at c supplying the middle leaf also supplies F. Its two green sides are opposite in the far square. Both partners miss the point of their row in the first column."><g fill="#203c50" text-anchor="middle" font-family="Georgia,serif" font-size="19"><rect x="70.5" y="7.5" width="81" height="55" rx="5" fill="#fae4d6"/><text x="111" y="41">c</text><rect x="155.5" y="7.5" width="81" height="55" rx="5" fill="#f0f3f5"/><text x="196" y="41">·</text><rect x="240.5" y="7.5" width="81" height="55" rx="5" fill="#f0f3f5"/><text x="281" y="41">·</text><rect x="70.5" y="66.5" width="81" height="55" rx="5" fill="#d7eee9"/><text x="111" y="100">tip</text><rect x="155.5" y="66.5" width="81" height="55" rx="5" fill="#d7eee9"/><text x="196" y="100">x</text><rect x="240.5" y="66.5" width="81" height="55" rx="5" fill="#d7eee9"/><text x="281" y="100">y</text><rect x="70.5" y="125.5" width="81" height="55" rx="5" fill="#d7eee9"/><text x="111" y="159">p</text><rect x="155.5" y="125.5" width="81" height="55" rx="5" fill="#d7eee9"/><text x="196" y="159">u</text><rect x="240.5" y="125.5" width="81" height="55" rx="5" fill="#d7eee9"/><text x="281" y="159">v</text><path d="M180 110H297M180 169H297" fill="none" stroke="#00786b" stroke-width="2.6" /><text x="468" y="41">Row through the centre</text><text x="468" y="100">Leaf row</text><text x="468" y="159">Row F</text></g></svg><figcaption>Figure 11. A meeting at c supplying the middle leaf also supplies F. Its two green sides are opposite in the far square. Both partners miss the point of their row in the first column.</figcaption></figure>
+<p>No centre supplies more than five. A centre on a nonleaf row supplies at most four unless it is a ten on a row of frequency two. Call that centre <em>eligible</em>.</p>
+<p>For k = 1 and <i>r′</i> eligible centres, δ ≥ 2 − r′. To count one intersection using δ/2 we need at most r′/2 extra. Divide the positive shortage equally among eligible centres.</p>
+<p>For k = 2 the two leaf centres together supply at most eight to one another. Each such meeting supplies a partner of the third row missing its tip in this column, by the opposite-side rule of §2.1. These partners are distinct and at most 12 − 2r ≤ 8 are available. Hence δ ≥ 20 − 8 − 8 = 4 unless the third centre is eligible. Even then δ ≥ 2. To count two intersections using δ/2 we need at most one extra.</p>
+<footer><a href="#joint">← Previous</a><span>21 / 40</span><a href="#sharing">Next →</a></footer></article>
+<article id="sharing"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>7.2. The same ten in two rooks</h2>
+<p>Fix an eligible point <i>p</i> and its row <i>F</i>. This incidence contributes one to <i>f</i>. Could both rooks on <i>F</i> require that unit? Only the column through <i>p</i> in each can do so. Neither rook can be pure, since <i>p</i> has no leaf.</p>
+<p>In each rook count <i>n</i> partners of <i>F</i> missing <i>p</i> as in Figure 11. With two leaf rows use both leaf centres supplying each other. With one use the other nonleaf centre supplying the leaf. Each meeting counted gives a distinct partner within this rook (§2.1). The point <i>p</i> itself supplies at most five per leaf. Hence</p>
+<div class="eq">δ ≥ 10 − n　(k = 2),　　　 δ ≥ 5 − n　(k = 1).</div>
+<p>Across the two rooks there are at most eight different partners. A repeated partner has a centre from each count. By §3 each pair of centres allows at most one repetition.</p>
+<ul><li><b>Two leaves in both.</b> There are at most 2 × 2 repetitions. Thus n + n′ ≤ 12 and δ + δ′ ≥ 8. One shortfall is at least four and needs no supplement. The other needs at most one.</li>
+<li><b>Two leaves and one.</b> Now n + n′ ≤ 10. If the two-leaf supplement exceeds a half, integrality forces δ = 2, hence n = 8. Then n′ ≤ 2 and δ′ ≥ 3, requiring nothing. Otherwise both supplements are at most a half.</li>
+<li><b>One leaf in both.</b> Each requires at most a half from this incidence.</li></ul>
+<p>Thus one unit suffices. The calculation uses no shortfall of <i>F</i> itself. It leaves half of every leaf shortfall used here still available.</p>
+<footer><a href="#few">← Previous</a><span>22 / 40</span><a href="#mixed">Next →</a></footer></article>
+<article id="mixed"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>7.3. Intersections and the edges across the cut</h2>
+<p>If <i>k</i> rows and <i>m</i> columns are leaves, with both counts positive, their <i>km</i> intersections are exactly this rook’s contributions to ∑ι. Apply §§7.1–7.2 in either direction with one or two leaves. The directions use different leaves. With three leaf rows omit the count for frequency-four columns. At most 3(3 − m) ≤ 2km intersections are omitted. The transpose is identical, and when both counts are three there is nothing to omit. This proves the allowance 2ι.</p>
+<h3>One quarter per edge</h3>
+<p>At each point on zero lines choose one such line <i>Z</i>. For each edge <i>xv</i> from such a point <i>x</i> to a point <i>v</i> on none, count ⅛ at <i>v</i> on each of its two cross-arm edges (Figure 10). This counts ¼ per edge <i>xv</i>. For a fixed positive line opposite <i>Z</i> there are at most six such incidences for a full match and two for a partner, costing at most ¾ and ¼ respectively.</p>
+<p>For a leaf outside a pure rook the unused half suffices. In a pure rook the unused S/2 in (2) covers full matches and holes. A right angle remains. Count its ¼ on the perpendicular column instead.</p>
+<figure><svg viewBox="0 0 640 172" role="img" aria-label="Figure 12. The images of the three points of Z. The same right angle uses both the leaf row and the column T."><g fill="#203c50" text-anchor="middle" font-family="Georgia,serif" font-size="19"><rect x="58" y="6.5" width="70" height="47" rx="5" fill="#fae4d6"/><text x="93" y="36">t₁</text><rect x="132" y="6.5" width="70" height="47" rx="5" fill="#fae4d6"/><text x="167" y="36">v</text><rect x="206" y="6.5" width="70" height="47" rx="5" fill="#f0f3f5"/><text x="241" y="36">·</text><rect x="58" y="57.5" width="70" height="47" rx="5" fill="#d7eee9"/><text x="93" y="87">t₂</text><rect x="132" y="57.5" width="70" height="47" rx="5" fill="#f0f3f5"/><text x="167" y="87">·</text><rect x="206" y="57.5" width="70" height="47" rx="5" fill="#f0f3f5"/><text x="241" y="87">·</text><rect x="58" y="108.5" width="70" height="47" rx="5" fill="#f0f3f5"/><text x="93" y="138">·</text><rect x="132" y="108.5" width="70" height="47" rx="5" fill="#f0f3f5"/><text x="167" y="138">·</text><rect x="206" y="108.5" width="70" height="47" rx="5" fill="#f0f3f5"/><text x="241" y="138">·</text><text x="447" y="36">Leaf row through t₁ and v</text><text x="447" y="88">Column T through t₁ and t₂</text><text x="447" y="140">v is the image off T</text></g></svg><figcaption>Figure 12. The images of the three points of Z. The same right angle uses both the leaf row and the column T.</figcaption></figure>
+<p>At most two such transfers reach an ordered pair (T,Z). If the contacts are t₁z₁ and t₂z₂ and the third point is z₀, choose the corner tᵢ of the angle. Then <i>v</i> is the common neighbour of tᵢ and z₀ other than zᵢ. This determines the leaf and hence its rook. Thus a partnership requires at most ¼ + 2 × ¼ = ¾. A full match receives no transfer.</p>
+<footer><a href="#sharing">← Previous</a><span>23 / 40</span><a href="#reserves">Next →</a></footer></article>
+<article id="reserves"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>7.4. What remains after projection</h2>
+<p>A frequency-two column can take the ¾ from 3u + w₀, untouched by (2). At frequencies three and four a partner opposite zero loses both centres. At most one unit has gone to holes. For a full match we have 6 − 3t/2 left if the column occurs in <i>t</i> pure rooks.</p>
+<p>Only t = 4 needs attention. At each point on the column its axis is joined to four leaves, leaving room for just one more diagram edge. Thus y ≥ 4 throughout the column. In any one of the four rooks the last parenthesis of (2) provides at least twelve units from this column alone. At most four unused full matches need ¾ each. These allowances can therefore be made separately for every such column.</p>
+<h3>The additional 4 − A at E</h3>
+<p>First use the two edges of 56. For a diagonal take one unit per axis (§5.4). No hole in a pure rook uses it. Opposite zero there are two losses per axis, sufficient even after ¾.</p>
+<p>For a side take 2 − t/2 − ¼ from its frequency-four base. This rate allows all three possible uses of a full match. Indeed</p>
+<div class="eq">3(2 − t/2 − ¼) + 3t/2 + ¾ = 6.</div>
+<p>At E each such axis has only one leaf neighbour. So t ≤ 1, and t = 1 implies A ≥ 1. For A = 2 the two edges already give at least 5/2, more than required. For A = 0 they give at least 7/2, and for A = 1 at least 5/2. In either case it remains to find at most a half.</p>
+<footer><a href="#mixed">← Previous</a><span>24 / 40</span><a href="#extra">Next →</a></footer></article>
+<article id="extra"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>7.5. The last half unit</h2>
+<p>When A ≤ 1 at least one of the two leaves at E lies outside a pure rook. Choose the corresponding cell 15 or 06. Each of its two edges gives at least a quarter, as follows.</p>
+<table><tr><th>Where the loss occurs</th><th>Why a quarter remains</th></tr>
+<tr><td>Side, frequency-four base</td><td>Use the same rate as in §7.4. The limit of three uses includes sides of 56, since the base, opposite line and point recover the side.</td></tr>
+<tr><td>Side, leaf base</td><td>Half of three units remains. Even three quarters for three sides and another ¾ for the cut fit.</td></tr>
+<tr><td>Diagonal, leaf loss</td><td>Half a unit remains. The direct cut uses at most ¼ and no transfer goes to a leaf.</td></tr>
+<tr><td>Diagonal, frequency-four loss</td><td>For a positive partner at most half was used as a hole. Opposite zero there are two losses, leaving at least 2 − 1 − ¾ = ¼.</td></tr></table>
+<p>For the last two rows only one loss is required. Its existence follows from the last paragraph of §5.4. The recovery of a diagonal in §5.3 shows that such a loss cannot have been taken for a different diagonal.</p>
+<p>This finishes the proof of Lemma 4. □</p>
+<aside><b>Where we stand.</b> The upper count of centres in §3 left a total shortfall Δ. We have found a lower bound for it by counting the projections onto each rook. The calculation has kept apart the contributions from different partners, even when a line occurs in several rooks. We can now compare the two sides of (1) point by point.</aside>
+<footer><a href="#reserves">← Previous</a><span>25 / 40</span><a href="#compare">Next →</a></footer></article>
+<article id="compare"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>8. Suppose there are 98 rooks</h2>
+<p>Then (1) and (6) give</p>
+<div class="eq">0 ≥ ∑<sub>p</sub> (2g + P − 2) + C/4.</div>
+<p>We call the parenthesised quantity the <em>difference</em> at a point. We prove that it is nonnegative except possibly at ordinary points on zero lines.</p>
+<p><b>Ten rooks.</b> The difference is 4b − 4 − f ≥ 0 by §5.1.</p>
+<p><b>Nine rooks.</b> Here ι = 0. For E the difference is zero, since h = 2. Otherwise it is h + A − I + 4b − 2a − 2.</p>
+<ul><li>Without leaves it is 4b − 2. If negative, the point lies on a zero line (§5.1).</li>
+<li>With one leaf use b ≥ 1, A ≤ 1 and I ≤ Ab to obtain at least h + 3(b − 1).</li>
+<li>With two leaves use h = 2, b ≥ 1 and I ≤ 2b to obtain at least 2(b − 1).</li>
+<li>With three leaves h = 3 and b ≥ 2. For A = 0 the difference is 4b − 5. Otherwise it is at least A + 2b − 5, positive except possibly at A = 1, b = 2, where I ≤ Ab gives strict positivity too.</li></ul>
+<p><b>Eight rooks.</b> Since I ≤ 2b the difference is at least h + 2b − 2a + 4. This is nonnegative, including when a = 3, by §5.1.</p>
+<p><b>Seven or fewer.</b> It is at least 2y² + 4y − 2 − 2a − 2ι. At seven, if ι &gt; 0 the five remaining axes carry six edges, so at most one further leaf is possible and ι = 1. Otherwise a ≤ 6. Below seven use a ≤ 6 and ι ≤ 3.</p>
+<footer><a href="#extra">← Previous</a><span>26 / 40</span><a href="#ten">Next →</a></footer></article>
+<article id="ten"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>8.1. Why ten rooks at a point are impossible at 98</h2>
+<p>Each negative difference is −2 and there are at most X of them. Thus 2X ≥ C/4. By (5) a positive X would require X ≥ 27, whereas Lemma 3 gives X ≤ 23. Hence <b>X = 0</b>. Every difference is zero and every unit of Δ must be used in (6).</p>
+<p>Suppose some point is a ten. Equality forces f = 4, giving the diagram of Appendix A</p>
+<div class="eq mono">04 05 14 15 24 26 35 36 46 56.</div>
+<p>Axes 4 and 5 have degree four. Their defect sums give z₃₄ = z₂₅ = −z₄₅. As in §5.2, equality on the disjoint cells forces each to have two edges, and the norm gives two edges in 45. Take either edge.</p>
+<h3>If it is a side</h3>
+<p>There are six units for the unused full match. Its base cannot be in a pure rook, since this ten has no leaf. One of the three possible points producing a side is the ten itself. Only the other two can be E points. They use at most two units each, and the cut is empty. At least two units remain.</p>
+<h3>If it is a diagonal</h3>
+<p>At least one centre is missing by §5.3. It cannot pay for a pure rook, nor can it pay for an E diagonal. The ordered partnership recovers the ten as its missed tip. There is no cut and the sharing argument of §7.2 uses no such loss.</p>
+<p>Either way a positive shortfall remains unused. This contradicts equality, so every point lies in at most nine rooks under the hypothesis R = 98.</p>
+<footer><a href="#compare">← Previous</a><span>27 / 40</span><a href="#nine">Next →</a></footer></article>
+<article id="nine"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>8.2. The nine points left over</h2>
+<p>For any R put s = 99 − R. Each rook accounts for four neighbours of each of its points and one neighbour of each outside point. Hence ∑<sub>v∼p</sub> e(v) = R + 3e(p). Equivalently</p>
+<div class="eq">(7)　 ∑ y = 9s,　　　 ∑<sub>v∼p</sub> y(v) = 3y(p) + s.</div>
+<p>At R = 98 we now know that y ≥ 0. If its largest value is <i>x</i>, the point attaining this value and its neighbours account for 4x + 1 ≤ 9. Could x = 2? All seven remaining units of weight would then be among the neighbours. A positive neighbour sees the original two and at most one other neighbour, its mate. If its own weight is two this supplies at most four instead of seven. So all seven weights must be one. But then each sees at most three instead of four.</p>
+<p>Thus exactly nine points have weight one. Each of the nine sees four of the nine and each other point sees just one. Consequently every edge among the nine completes to a triangle within them.</p>
+<h3>Why they form a rook Q</h3>
+<p>There are six triangles, two through each point. Join two triangles when they intersect. Each triangle now has three neighbours. No three triangles meet pairwise, since concurrence is impossible and three distinct intersections would form another triangle using an edge twice.</p>
+<p>This triangle-free cubic graph on six vertices must be K₃,₃. The three neighbours of any vertex are independent, and each must meet both remaining vertices. The two classes are precisely the rows and columns of a rook. Call it <i>Q</i>. At each of its points e = 8.</p>
+<footer><a href="#ten">← Previous</a><span>28 / 40</span><a href="#qtype">Next →</a></footer></article>
+<article id="qtype"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>8.3. The only diagram on Q</h2>
+<p>We can sharpen (6) now that there are no tens and no cut edges. Let h′ count the contributions to <i>h</i> outside pure rooks. No perpendicular leaves occur. On a frequency-four column with k = 1 or 2 leaf rows let <i>r</i> of their tips belong to Q.</p>
+<p>Each tip needs ten centres. Each of the two other points supplies at most five, reduced by one for a nonleaf row and by one for membership in Q. Summed over the tips this gives δ ≥ k(3 − k) + r(k − 1) ≥ k + r. Using δ instead of δ/2 on these columns covers the <i>k</i> intersections and gives one extra unit at each of the <i>r</i> tips on Q. Indeed there are no cut charges. At E the two edges of 56 alone give 4 − A, since each diagonal supplies two and each side supplies 2 − t/2, with t ≤ 1 and t = 0 if A = 0. No auxiliary leaf is needed. Thus we can add <i>h′</i> on Q in (6).</p>
+<p>Since A ≥ h − h′, the difference at a point of Q is now at least 2h + 2b − 2a + 4. Appendix A shows it is nonnegative, with equality possible only in this diagram.</p>
+<figure><svg viewBox="0 0 640 258" role="img" aria-label="Figure 13. The local diagram at every point of Q. Axes 0 and 1 are leaves. Axis 2 has degree two. The four remaining axes have degree three."><g fill="#203c50" text-anchor="middle" font-family="Georgia,serif" font-size="19"><path d="M88 37H205V139H435V37H205M435 37H552" fill="none" stroke="#203c50" stroke-width="2.6" /><path d="M205 139L320 222L435 139" fill="none" stroke="#00786b" stroke-width="2.6" /><circle cx="88" cy="37" r="4.8"/><text x="88" y="25">0</text><circle cx="205" cy="37" r="4.8"/><text x="205" y="25">3</text><circle cx="435" cy="37" r="4.8"/><text x="435" y="25">4</text><circle cx="552" cy="37" r="4.8"/><text x="552" y="25">1</text><circle cx="205" cy="139" r="4.8"/><text x="185" y="145">5</text><circle cx="435" cy="139" r="4.8"/><text x="455" y="145">6</text><circle cx="320" cy="222" r="4.8"/><text x="320" y="247">2</text></g></svg><figcaption>Figure 13. The local diagram at every point of Q. Axes 0 and 1 are leaves. Axis 2 has degree two. The four remaining axes have degree three.</figcaption></figure>
+<p>Here a = 2 and h = b = 0. Equality therefore also forces A = 0. Every frequency-two line at a point of Q has zero shortfall, since the only possible use would be in (2) for a pure rook through that point, and A = 0. The leaf tips at that point likewise have zero shortfall. Their perpendiculars have frequency three, so §7.1 uses nothing there, and there is no need for any auxiliary leaf at E.</p>
+<footer><a href="#nine">← Previous</a><span>29 / 40</span><a href="#change">Next →</a></footer></article>
+<article id="change"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>8.4. Three rooks on the same line</h2>
+<p>No line <i>C</i> of Q can be axis 3 or 4 at a point <i>p</i>. Otherwise the attached leaf needs ten centres for its tip <i>p</i>. At either other point of <i>C</i>, the parallel row <i>F</i> of the leaf’s rook allows at most 8 + 1 − 3 − d(F) ≤ 5 meetings. Both rows must therefore be leaves. Since no perpendicular leaves occur, this gives a pure rook at <i>p</i>, a contradiction.</p>
+<p>The edge representing Q can consequently only be 25, 26 or 56. Choose a line <i>C</i> of Q of frequency three. At every point of <i>C</i> it is 5 or 6, and by reflection of Figure 13 we can label it 5. The same three rooks on <i>C</i> are labelled 2, 3, 6 by their other axis at each point.</p>
+<figure><svg viewBox="0 0 640 226" role="img" aria-label="Figure 14. The common first column is C. The top rows are T (axis 2) and D (axis 6). The two highlighted corners lie on the same row through q."><g fill="#203c50" text-anchor="middle" font-family="Georgia,serif" font-size="19"><rect x="36" y="15.5" width="72" height="49" rx="5" fill="#d7eee9"/><text x="72" y="46">p</text><rect x="112" y="15.5" width="72" height="49" rx="5" fill="#d7eee9"/><text x="148" y="46">T+</text><rect x="188" y="15.5" width="72" height="49" rx="5" fill="#d7eee9"/><text x="224" y="46">T−</text><rect x="36" y="68.5" width="72" height="49" rx="5" fill="#d7eee9"/><text x="72" y="99">q</text><rect x="112" y="68.5" width="72" height="49" rx="5" fill="#f0f3f5"/><text x="148" y="99">·</text><rect x="188" y="68.5" width="72" height="49" rx="5" fill="#f0f3f5"/><text x="224" y="99">·</text><rect x="36" y="121.5" width="72" height="49" rx="5" fill="#d7eee9"/><text x="72" y="152">r</text><rect x="112" y="121.5" width="72" height="49" rx="5" fill="#f0f3f5"/><text x="148" y="152">·</text><rect x="188" y="121.5" width="72" height="49" rx="5" fill="#f0f3f5"/><text x="224" y="152">·</text><rect x="384" y="15.5" width="72" height="49" rx="5" fill="#d7eee9"/><text x="420" y="46">p</text><rect x="460" y="15.5" width="72" height="49" rx="5" fill="#d7eee9"/><text x="496" y="46">D+</text><rect x="536" y="15.5" width="72" height="49" rx="5" fill="#d7eee9"/><text x="572" y="46">D−</text><rect x="384" y="68.5" width="72" height="49" rx="5" fill="#d7eee9"/><text x="420" y="99">q</text><rect x="460" y="68.5" width="72" height="49" rx="5" fill="#fae4d6"/><text x="496" y="99">u</text><rect x="536" y="68.5" width="72" height="49" rx="5" fill="#fae4d6"/><text x="572" y="99">v</text><rect x="384" y="121.5" width="72" height="49" rx="5" fill="#d7eee9"/><text x="420" y="152">r</text><rect x="460" y="121.5" width="72" height="49" rx="5" fill="#f0f3f5"/><text x="496" y="152">·</text><rect x="536" y="121.5" width="72" height="49" rx="5" fill="#f0f3f5"/><text x="572" y="152">·</text><text x="148" y="206">Rook 25</text><text x="496" y="206">Rook 56</text></g></svg><figcaption>Figure 14. The common first column is C. The top rows are T (axis 2) and D (axis 6). The two highlighted corners lie on the same row through q.</figcaption></figure>
+<p>Fix <i>q</i> on <i>C</i> other than <i>p</i>. At <i>p</i> the line <i>T</i> has frequency two, with rooks 25 and 26. Since its shortfall vanishes, every choice in the double-partner theorem occurs. Fix <i>q</i> as centre in 25. The two choices of centre on axis 6 in 26 give two different partners missing <i>p</i>. Their other tips are the second common neighbours of <i>q</i> and the chosen signs of 6, precisely <i>u,v</i> in Figure 14.</p>
+<footer><a href="#qtype">← Previous</a><span>30 / 40</span><a href="#odd">Next →</a></footer></article>
+<article id="odd"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>8.5. An impossible change of labels</h2>
+<p>At <i>q</i> each partner needs a rook containing the row <i>quv</i> and meeting rook 25 only at <i>q</i>. The two rooks must be different. Otherwise the partners are parallel lines through <i>u,v</i> in the same rook. Either matched point of <i>T</i> is outside that rook but has a neighbour on each parallel, contrary to Lemma 1.</p>
+<p>Let π take the labels at <i>p</i> to those at <i>q</i>. Write i = π(2) and j = π(6). In the diagram at <i>q</i>, the row <i>quv</i> is axis <i>j</i>. We have proved it needs two edges disjoint from 5<i>i</i>. Hence</p>
+<div class="eq">d(j) − 1 − [ij is an edge] ≥ 2.</div>
+<p>This excludes j = 2. If j = 6 then i cannot be 2, since 26 is an edge. If j = 3, use the same argument in reverse. We cannot have π(2) = 6 since this would take 6 to 2 in reverse.</p>
+<table><tr><th>π(6)</th><th>π(2)</th><th>π(3)</th><th>Change</th></tr><tr><td>6</td><td>3</td><td>2</td><td>Swap 2 and 3</td></tr><tr><td>3</td><td>2</td><td>6</td><td>Swap 3 and 6</td></tr></table>
+<aside>Follow the same three rooks from <i>p</i> to <i>q</i>, then to the third point <i>r</i>, then back to <i>p</i>. The labels must return to their original positions. Yet each step is a single interchange. Three interchanges give an odd permutation, whereas the identity is even.</aside>
+<p>This final contradiction excludes R = 98. Since [1] gives R ≤ 98, Theorem 1 follows. □</p>
+<footer><a href="#change">← Previous</a><span>31 / 40</span><a href="#low">Next →</a></footer></article>
+<article id="low"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>9. How many points lie in fewer than nine rooks?</h2>
+<p>We now prove Theorem 2 for every possible rook count, allowing high lines again. By Theorem 1, s = 99 − R ≥ 2. The low points are those with positive weight y = 9 − e. Write <i>m</i> for their number and <i>W</i> for their total weight.</p>
+<p>Take a point of largest weight <i>x</i>. Let its <i>d</i> low neighbours have total weight <i>r</i>. Write <i>v</i> for the remaining low weight, so W = x + r + v. Dropping negative weights can only increase the sums in (7).</p>
+<figure><svg viewBox="0 0 640 142" role="img" aria-label="Figure 15. Sum the neighbour equation at the d low neighbours. A point in the middle group is counted at most once. A point in the last group is counted at most twice."><g fill="#203c50" text-anchor="middle" font-family="Georgia,serif" font-size="19"><rect x="7" y="10" width="155" height="120" rx="5" fill="#e4f1ed"/><rect x="177" y="10" width="260" height="120" rx="5" fill="#fae4d6"/><rect x="452" y="10" width="182" height="120" rx="5" fill="#e4f1ed"/><text x="84" y="46">Heaviest</text><text x="84" y="80">Weight x</text><text x="84" y="113">Counted d times</text><text x="307" y="46">Low neighbours</text><text x="307" y="80">Total r</text><text x="307" y="113">At most one mate each</text><text x="543" y="46">Other lows</text><text x="543" y="80">Total v</text><text x="543" y="113">At most two each</text></g></svg><figcaption>Figure 15. Sum the neighbour equation at the d low neighbours. A point in the middle group is counted at most once. A point in the last group is counted at most twice.</figcaption></figure>
+<p>At the heaviest point dx ≥ r ≥ 3x + s, so d ≥ 4. At the middle group the neighbour sums give 3r + ds ≤ dx + r + 2v by the common-neighbour conditions. Combining,</p>
+<div class="eq">(8)　 2v ≥ (6 − d)x + (d + 2)s.</div>
+<p>Suppose m ≤ 7. If d = 6 this contradicts v = 0. If d = 5 one point remains and 3v + s ≤ 2x. With (8) this gives x ≥ 23s, impossible. If d = 4 then v ≥ x + 3s, so two points remain. Together they give 3v + 2s ≤ 4x + v. Thus x ≥ 4s and W ≥ 5x + 4s ≥ 24s.</p>
+<footer><a href="#odd">← Previous</a><span>32 / 40</span><a href="#eight">Next →</a></footer></article>
+<article id="eight"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>9.1. Seven fail. What about eight?</h2>
+<p>Since x ≤ 9 the last case forces s = 2, hence no high line. At each low point</p>
+<div class="eq">g − (9y − 18) = (y − 3)(y − 4) + 6 − a + 2b ≥ 0.</div>
+<p>The product is nonnegative for integer <i>y</i>. At every ordinary point except E we have g ≥ 0, and each ten has g ≥ 3. By (4) the negative contributions at E are covered. Equation (1) would give 198 ≥ 9W − 126 ≥ 306. This proves m ≥ 8.</p>
+<h3>The only remaining eight-point arrangement</h3>
+<p>Let m = 8. Then 2 ≤ s ≤ 8 since 9s ≤ W ≤ 72. The small enumeration in <a href="#enumerate">Appendix B</a> leaves only s = 2, with the weights shown below. The other points comprise ten tens and 81 ordinary points.</p>
+<figure><svg viewBox="0 0 640 208" role="img" aria-label="Figure 16. The sole arrangement surviving the numerical tests. Numbers are weights, repeated on different points. Points in the same row or column are adjacent. The empty position is not one of the eight points."><g fill="#203c50" text-anchor="middle" font-family="Georgia,serif" font-size="19"><rect x="62" y="6.5" width="76" height="61" rx="5" fill="#f0f3f5"/><text x="100" y="43">·</text><rect x="142" y="6.5" width="76" height="61" rx="5" fill="#d7eee9"/><text x="180" y="43">3</text><rect x="222" y="6.5" width="76" height="61" rx="5" fill="#d7eee9"/><text x="260" y="43">3</text><rect x="62" y="71.5" width="76" height="61" rx="5" fill="#d7eee9"/><text x="100" y="108">3</text><rect x="142" y="71.5" width="76" height="61" rx="5" fill="#fae4d6"/><text x="180" y="108">4</text><rect x="222" y="71.5" width="76" height="61" rx="5" fill="#fae4d6"/><text x="260" y="108">4</text><rect x="62" y="136.5" width="76" height="61" rx="5" fill="#d7eee9"/><text x="100" y="173">3</text><rect x="142" y="136.5" width="76" height="61" rx="5" fill="#fae4d6"/><text x="180" y="173">4</text><rect x="222" y="136.5" width="76" height="61" rx="5" fill="#fae4d6"/><text x="260" y="173">4</text><text x="460" y="64">Four points in six rooks</text><text x="460" y="107">Four points in five rooks</text><text x="460" y="150">Total weight 28</text></g></svg><figcaption>Figure 16. The sole arrangement surviving the numerical tests. Numbers are weights, repeated on different points. Points in the same row or column are adjacent. The empty position is not one of the eight points.</figcaption></figure>
+<p>It remains to show why this arrangement cannot occur. We shall use the same comparison as for Theorem 1. The additional 198 units on the right of (1) make it essential to retain the contribution of the edges across the cut.</p>
+<footer><a href="#low">← Previous</a><span>33 / 40</span><a href="#finish">Next →</a></footer></article>
+<article id="finish"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>9.2. Why eight also fail</h2>
+<p>In this arrangement (1) and (6) give 396 ≥ ∑(2g + P) + C/4. Each low point contributes at least 2(y² + 2y − a − ι), since I ≤ 2b.</p>
+<p>At five rooks a + ι ≤ 7, and at six rooks a + ι ≤ 5. Indeed two isolated edges leave at most a triangle on three axes. To reach five edges requires that triangle, giving a + ι = 6. With one isolated edge use a ≤ 6 at five rooks. At six the five remaining axes carry five edges and cannot have three leaves. With no isolated edge six leaves cannot give six edges, since all would have to meet the last axis of degree at most four.</p>
+<p>The eight lows therefore contribute at least 2(4·24 + 4·15 − 4·7 − 4·5) = 216. The comparison in §8 gives at least two per ten and per ordinary point, with at most X exceptions each giving at least zero. Hence</p>
+<div class="eq">396 ≥ 216 + 20 + 162 − 2X + C/4.</div>
+<p>By (5) this is impossible for X ≤ 27. Separately, 2H ≥ 284. Indeed the low points give at least 2(4·24 + 4·15 − 4·6 − 4·5) = 224 and the tens give 60. By (4) we have 396 ≥ 284 + C. Thus X ≤ 11 or X ≥ 88 by (5).</p>
+<p>In the latter range only the eight lows can be on multiple zero lines, so M ≤ 8 and t ≤ 48. Using (3) and N ≤ 99 − X gives</p>
+<div class="eq">396 ≥ 284 + 2X − (7·8 + 48)/3 − 2(99 − X).</div>
+<p>Already at X = 88 the right side exceeds 403, and it increases thereafter. This proves Theorem 2. □</p>
+<footer><a href="#eight">← Previous</a><span>34 / 40</span><a href="#localcheck">Next →</a></footer></article>
+<article id="localcheck"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>Appendix A. Checking the local list</h2>
+<p>Here are the exact tests used to obtain §5.1. We assume no high line. From [2, Lemma 10] and its local proof [3], (e − 11)² − 1 − a ≥ 0. This excludes eleven and excludes leaves at ten.</p>
+<p>For each diagram edge remove its two ends. On the five remaining axes form the graph of <em>missing</em> edges. By [3] it has at least four edges. At four it is either a star or a four-cycle and an isolated point. In particular for every present edge <i>ij</i> we have e − dᵢ − dⱼ + 1 ≤ 6.</p>
+<p>This excludes e ≥ 14. At thirteen every nonisolated axis would have degree four, inconsistent with degree sum 26. At twelve every nonisolated axis has degree at least three. With no isolate the four degree-three axes must be independent. The graph is then K₄,₃, leaving a missing triangle and disjoint edge on the five axes, forbidden above.</p>
+<p>With an isolate 0 at twelve, the others form K₆ minus a perfect matching. For a missing pair <i>ij</i> in the matching the axis sums give z₀ᵢ = z₀ⱼ = −zᵢⱼ. But two missing cells sharing one axis cannot have equal vectors. On its own cell the first vector is positive somewhere, since there are at most two internal edges. On that cell the second is nonpositive, since each corner already sees one sign in the second set.</p>
+<h3>Which choices force a preserving pair?</h3>
+<p>Call the chosen edge and all edges disjoint from it <em>visible</em>. By [1, §5 and Appendix A] a preserving pair of visible rooks is necessary in both four-edge cases above and also when the missing graph has five edges, contains a triangle and has no isolate. These are the earlier computer-assisted tests used here.</p>
+<footer><a href="#finish">← Previous</a><span>35 / 40</span><a href="#diagramcheck">Next →</a></footer></article>
+<article id="diagramcheck"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>A.1. Enumerating diagrams on seven axes</h2>
+<p>The program orders the degrees from least to greatest. At each axis it chooses a final degree at most four and all subsets of later neighbours giving that degree. It removes repeated diagrams by permuting within equal degrees. After the tests on missing graphs and the prohibition of leaves at ten there are 10, 43 and 66 diagrams for e = 10, 9 and 8 respectively.</p>
+<p><b>At ten.</b> If there were just one preserving pair, both its edges would have to be visible for every choice forcing a pair. They would have to be disjoint. The program prints the common visible edges. In eight diagrams there is a forcing choice but no disjoint pair in the intersection. The two remaining diagrams are impossible.</p>
+<div class="mono">12 15 16 25 26 34 35 36 45 46<br/>23 24 25 26 34 35 36 45 46 56</div>
+<p>In the first, sums at 5 and 6 give z₀₅ = z₀₆ = −z₅₆, forbidden above. In the second sum the equations at 0 and 1 and subtract the other five. Only 2z₀₁ remains, impossible for a missing cell. Thus b ≥ 2. Counting degree-two axes gives f ≤ 4, with equality only in §8.1.</p>
+<p><b>At nine.</b> With two isolated axes 0,1 the remaining five lack just one edge, say 23. The same subtraction gives z₀₁ = z₂₃. The equal-defect argument of Davis [7], reproduced in [3], excludes this when 45, 46 and 56 are present. The sole exception to the rule h = a for a ≥ 2 before hand exclusions is</p>
+<div class="mono">02 12 26 34 35 36 45 46 56.</div>
+<p>Add the equations at 0,1,2 and subtract the rest to get 2z₀₁ = 0. In the remaining list the program checks §5.1, using [1, §5] for the second preserving pair at three leaves. Four leafless diagrams with one isolate and E survive the test for b = 0.</p>
+<footer><a href="#localcheck">← Previous</a><span>36 / 40</span><a href="#eightcheck">Next →</a></footer></article>
+<article id="eightcheck"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>A.2. The eight-rook diagrams</h2>
+<p>Let <i>β</i> = 1 if any choice forces a visible preserving pair, and 0 otherwise. This is only a lower bound on <i>b</i>. Among the 66 diagrams at eight edges no diagram has more than three leaves. For the four with three leaves the figures are</p>
+<table><tr><th>h</th><th>β</th><th>h + 2β − 2a + 4</th><th>2h + 2β − 2a + 4</th></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>2</td></tr><tr><td>2</td><td>0</td><td>0</td><td>2</td></tr><tr><td>2</td><td>1</td><td>2</td><td>4</td></tr><tr><td>3</td><td>0</td><td>1</td><td>4</td></tr></table>
+<p>The distinction between the last two columns explains why the proof returns to the leaf count in §8.3. The first comparison permits equality with three leaves. The second excludes it.</p>
+<p>With at most two leaves both expressions are nonnegative. The stronger one can vanish only for a = 2, h = β = 0. Testing these conditions leaves exactly</p>
+<div class="eq mono">03 14 25 26 34 35 46 56.</div>
+<p>This is Figure 13. Equality in the actual comparison also requires b = 0, since replacing β by a larger count increases the expression.</p>
+<h3>Intersections of two leaves</h3>
+<p>Finally, an isolated edge in the diagram leaves at most six other edges, by the four-missing-edge condition on the remaining five axes. Thus no intersection of perpendicular leaves can occur at eight or more rooks. This explains why the simpler calculation in §8.3 is legitimate there, although the earlier argument in §7.3 had to allow such intersections.</p>
+<footer><a href="#diagramcheck">← Previous</a><span>37 / 40</span><a href="#enumerate">Next →</a></footer></article>
+<article id="enumerate"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>Appendix B. The calculation for eight low points</h2>
+<p>Assume eight points have positive weights and distinguish one of maximum weight. By §9 it has d = 4, 5, 6 or 7 low neighbours. They induce a matching with possible isolated vertices. The other 7 − d points number at most three, so their graph is determined up to relabelling by its edge count.</p>
+<p>For each such graph choose all subsets of at most two of the <i>d</i> neighbours for each of the remaining points. Two is the maximum because those neighbours are also adjacent to the distinguished point. Reject any pair with more common neighbours than the graph conditions allow.</p>
+<p>For a vertex <i>i</i> let N(i) denote its neighbours among the eight points. By (7), dropping negative weights,</p>
+<div class="eq">∑<sub>k∈N(i)</sub> yₖ ≥ 3yᵢ + s.</div>
+<p>Initially all upper bounds are nine. Replace each upper bound by the minimum of itself, the bound at the distinguished point and the integer part of (the sum of the neighbouring bounds minus one) divided by three. This weaker test uses s ≥ 1. It preserves every solution by induction. Iterate until some bound is nonpositive or none changes.</p>
+<p>Forget the distinguished point and identify graphs up to relabelling, obtaining <b>24 graphs</b>. On each labelled representative now try all weights from one to nine with W ≥ 9s and the displayed inequalities for the actual value of <i>s</i>. The program tightens upper bounds as above and lower bounds by isolating each neighbouring weight on the left. When these stop changing it branches on every integer in a remaining interval.</p>
+<table><tr><th>s</th><td>2</td><td>3</td><td>4</td><td>5–8</td></tr><tr><th>Ordered assignments</th><td>1,066</td><td>89</td><td>4</td><td>0</td></tr></table>
+<footer><a href="#eightcheck">← Previous</a><span>38 / 40</span><a href="#last">Next →</a></footer></article>
+<article id="last"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>B.1. Testing the assignments</h2>
+<p><b>Could a high line occur?</b> For such a line <i>F</i>, [1, §3.2] gives 3R + ∑<sub>p∈F</sub> e(p) ≤ 306. Each of its points lies in at least six rooks, so its three weights are at most three and their sum must be at least 18 − 3s. Even the three largest positive weights at most three, padded with zeros if necessary, fall short in every assignment.</p>
+<p><b>How many tens?</b> We can now use §5.1. The only negative weight is −1, so there are <i>t</i> = W − 9s tens. By (1) and (4), omitting nonnegative terms outside the lows and tens,</p>
+<div class="eq">∑<sub>low</sub> max(0, y² + 2y − 6) + 3t ≤ 99s.</div>
+<p><b>How many contacts?</b> By (7) the number of tens adjacent to low point <i>i</i> is</p>
+<div class="eq">cᵢ = ∑<sub>k∈N(i)</sub> yₖ − 3yᵢ − s ≤ t.</div>
+<p>Every ordinary point needs a low neighbour, since its neighbour sum is <i>s</i> &gt; 0. If there are <i>m′</i> edges among the eight, this requires</p>
+<div class="eq">112 − 2m′ − ∑ cᵢ ≥ 91 − t.</div>
+<p>Just one ordered assignment remains on the chosen representatives. Numbering the points 0 to 7, the edges and weights are</p>
+<div class="mono">01 04 05 16 17 23 24 26 35 37 45 46 57 67<br/>3 3 3 3 4 4 4 4.</div>
+<p>It has s = 2, t = 10 and all cᵢ = 0. In Figure 16 the rows in order are (empty, 2, 3), (0, 4, 5), (1, 6, 7). Section 9.2 excludes it.</p>
+<footer><a href="#enumerate">← Previous</a><span>39 / 40</span><a href="#code">Next →</a></footer></article>
+<article id="code"><header><a href="#start">Conway’s 99-graph</a><a href="#contents">Contents ↑</a></header>
+<h2>Verification and references</h2>
+<p>Run <a href="https://github.com/andrew-buchanan/Conway99/blob/main/verification/rooks97check.py">rooks97check.py</a> with Python 3. No other files or packages are required. The program checks the two enumerations above. It assumes the earlier local tests and the hand arguments specified in Appendix A. It does not repeat the larger searches in [1–4].</p>
+<details id="program"><summary>Read the complete Python program</summary><pre>"""Small enumerations for the 97-rook bound and the nine-low-point theorem.
+
+Run with Python 3, no input files or external packages. The two parts use
+necessary conditions only. The prior local theorems stated below are inputs.
+In particular this does not repeat the central or one-preservation searches.
+"""
+
+from itertools import combinations, permutations, product
+
+
+def check(condition, detail):
+    if not condition:
+        raise AssertionError(detail)
+
+
+def labels(edges):
+    return " ".join(str(i) + str(j) for i, j in sorted(edges))
+
+
+def relabellings(degrees):
+    """All orders of the vertices in nondecreasing degree, including ties."""
+    groups = [[i for i, d in enumerate(degrees) if d == k]
+              for k in sorted(set(degrees))]
+    for blocks in product(*(permutations(g) for g in groups)):
+        yield sum(blocks, ())
+
+
+# Part I. Seven axes. The no-high frequency bound gives maximum degree four.
+axes = range(7)
+pairs = tuple(combinations(axes, 2))
+
+
+def diagrams(d=(), edges=()):
+    """At axis i the neighbours below i have already been chosen."""
+    i = len(d)
+    if i == 7:
+        if 8 &lt;= len(edges) &lt;= 10:
+            yield d, edges
+        return
+    incoming = sum(j == i for _, j in edges)
+    for k in range(max(incoming, d[-1] if d else 0), 5):
+        if sum(d) + (7 - i) * k &gt; 20:
+            break
+        for later in combinations(range(i + 1, 7), k - incoming):
+            yield from diagrams(d + (k,), edges + tuple((i, j) for j in later))
+
+
+def centres(edges):
+    """Prior central tests. Return None on exclusion, otherwise the centres
+    requiring a preservation between two disjoint visible edges.
+    """
+    required = []
+    for e in edges:
+        passive = set(axes).difference(e)
+        missing = {p for p in pairs if passive.issuperset(p) and p not in edges}
+        degrees = sorted(sum(i in p for p in missing) for i in passive)
+        if len(missing) &lt; 4:
+            return None
+        if len(missing) == 4:
+            if degrees not in ([1, 1, 1, 1, 4], [0, 2, 2, 2, 2]):
+                return None
+            required.append(e)
+        if len(missing) == 5 and min(degrees) &gt; 0:
+            # On five vertices with five edges, a triangle and no isolate
+            # imply connectedness.
+            if any(missing.issuperset(combinations(t, 2))
+                   for t in combinations(sorted(passive), 3)):
+                required.append(e)
+    return required
+
+
+def representatives():
+    seen = set()
+    for d, edges in diagrams():
+        if edges in seen or (len(edges) == 10 and 1 in d):  # sigma at ten
+            continue
+        required = centres(edges)
+        if required is None:
+            continue
+        # d is sorted, so these orders permute only axes of equal degree.
+        orbit = {tuple(sorted(tuple(sorted((p[i], p[j]))) for i, j in edges))
+                 for p in relabellings(d)}
+        seen.update(orbit)
+        first = min(orbit)
+        yield d, first, centres(first)
+
+
+def local_checks():
+    ten = []
+    unmarked = []
+    three_leaves = []
+    equality = []
+    counts = {10: 0, 9: 0, 8: 0}
+    for d, edges, required in representatives():
+        e = len(edges)
+        counts[e] += 1
+        name = labels(edges)
+        forced = int(bool(required))  # a lower bound on b
+        a = d.count(1)
+        h = sum(d[i] == 1 and d[j] == 4 for i, j in edges)
+        if e == 10:
+            common = [g for g in edges if all(g == c or set(g).isdisjoint(c)
+                                              for c in required)]
+            one = any(set(g).isdisjoint(k) for g, k in combinations(common, 2))
+            ten.append((name, labels(required), labels(common), d.count(2), one))
+        elif e == 9:
+            check(all(d[i] != 1 or d[j] != 2 for i, j in edges), name)
+            if a &gt;= 2 and h != a:
+                # The signed axis sum on 012 versus 3456 forces z01 = 0.
+                check(name == "02 12 26 34 35 36 45 46 56", name)
+                continue
+            if d.count(0) &gt;= 2:
+                # Two isolates and K5 minus an edge. Excluded by the
+                # disjoint equal-defect lemma on the remaining triangle.
+                check(d == (0, 0, 3, 3, 4, 4, 4), name)
+                continue
+            check(a &lt;= 3, name)
+            if a == 3:
+                # The earlier one-preservation test excludes b = 1 here.
+                check(forced == 1 and h == 3, name)
+            if not forced:
+                check((not a and d.count(0) == 1) or
+                      name == "05 16 25 26 34 35 36 45 46", name)
+                unmarked.append((a, name))
+        else:
+            check(a &lt;= 3 and all(d[j] &gt; 1 for i, j in edges), name)
+            if a == 3:
+                three_leaves.append((h, forced))
+            check(h + 2*forced - 2*a + 4 &gt;= 0, name)
+            if 2*h + 2*forced - 2*a + 4 == 0:
+                equality.append(name)
+
+    check(counts == {10: 10, 9: 43, 8: 66}, counts)
+    print("Diagram counts before axis exclusions:", counts)
+    print("Ten: edges | required centres | common visible edges | f")
+    for name, required, common, f, one in sorted(ten):
+        print(name, required or "-", common or "-", f, sep=" | ")
+        # Hand exclusions. In the first diagram z05 = z06 = -z56.
+        # In the second the two isolates force z01 = 0.
+        if name in ("12 15 16 25 26 34 35 36 45 46",
+                    "23 24 25 26 34 35 36 45 46 56"):
+            continue
+        check(required and not one and f &lt;= 4, name)
+        if f == 4:
+            check(name == "04 05 14 15 24 26 35 36 46 56", name)
+    check(sorted(a for a, _ in unmarked) == [0, 0, 0, 0, 2], unmarked)
+    print("Nine: unmarked candidates after axis exclusions")
+    for a, name in sorted(unmarked):
+        print(name, "leaves", a)
+    check(sorted(three_leaves) == [(1, 1), (2, 0), (2, 1), (3, 0)], three_leaves)
+    check(equality == ["03 14 25 26 34 35 46 56"], equality)
+    print("Eight: three leaves (h, forced mark):", sorted(three_leaves))
+    print("Eight: unique equality diagram:", equality[0])
+
+
+# Part II. The graph induced by eight low points.
+V = range(8)
+all_pairs = tuple(combinations(V, 2))
+
+
+def adjacency(edges):
+    adj = [set() for i in V]
+    for i, k in edges:
+        adj[i].add(k)
+        adj[k].add(i)
+    return adj
+
+
+def rooted_graphs():
+    # Root at a maximum weight M. Its low neighbours supply at least 3M+1.
+    # They induce a matching with possible isolates. At most three vertices
+    # remain, so their induced graph is determined by its edge count.
+    for d in range(4, 8):
+        near, far = range(1, d + 1), range(d + 1, 8)
+        choices = [p for r in range(3) for p in combinations(near, r)]
+        outside = list(combinations(far, 2))
+        for m in range(d // 2 + 1):
+            base = [(0, i) for i in near] + [(2*i+1, 2*i+2) for i in range(m)]
+            for n in range(len(outside) + 1):
+                for links in product(choices, repeat=len(far)):
+                    cross = [(i, k) for i, row in zip(far, links) for k in row]
+                    adj = adjacency(base + outside[:n] + cross)
+                    if all(len(adj[i] &amp; adj[k]) &lt;= 2 - (k in adj[i])
+                           for i, k in all_pairs):
+                        yield adj
+
+
+def plausible(adj):
+    # Iterate necessary upper bounds, relaxing s to one. A positive solution
+    # with its maximum at 0 stays below every iterate.
+    u = [9] * 8
+    while min(u) &gt; 0:
+        v = [min(u[i], u[0], (sum(u[k] for k in adj[i]) - 1) // 3) for i in V]
+        if v == u:
+            return True
+        u = v
+    return False
+
+
+def canonical(adj):
+    return min(tuple((i, k) for i, k in all_pairs if p[k] in adj[p[i]])
+               for p in relabellings(list(map(len, adj))))
+
+
+def weights(adj, s, lo=(1,)*8, hi=(9,)*8):
+    """Ordered weights. Forget the root and impose sum_{k~i} y_k &gt;= 3y_i+s."""
+    while sum(hi) &gt;= 9*s and all(a &lt;= b for a, b in zip(lo, hi)):
+        lower, upper = list(lo), list(hi)
+        for i, neighbours in enumerate(adj):
+            total = sum(hi[k] for k in neighbours)
+            upper[i] = min(hi[i], (total - s) // 3)
+            for k in neighbours:
+                lower[k] = max(lower[k], 3*lo[i] + s - (total - hi[k]))
+        if tuple(lower) == lo and tuple(upper) == hi:
+            if lo == hi:
+                yield lo
+                return
+            i = min((hi[k] - lo[k], k) for k in V if hi[k] &gt; lo[k])[1]
+            for x in range(lo[i], hi[i] + 1):
+                yield from weights(adj, s, lo[:i] + (x,) + lo[i+1:],
+                                   hi[:i] + (x,) + hi[i+1:])
+            return
+        lo, hi = tuple(lower), tuple(upper)
+
+
+def low_checks():
+    graphs = sorted({canonical(adj) for adj in rooted_graphs() if plausible(adj)})
+    check(len(graphs) == 24, len(graphs))
+    print("Eight low points: graph classes", len(graphs))
+    trials, survivors = [], []
+    for s in range(2, 9):
+        count = 0
+        for edges in graphs:
+            adj = adjacency(edges)
+            for w in weights(adj, s):
+                count += 1
+                # A high would require three entries &lt;= 3 summing to &gt;= 18-3s.
+                small = sorted((x for x in w if x &lt;= 3), reverse=True)
+                check(sum(small[:3]) &lt; 18 - 3*s, (s, edges, w))
+                # Without highs, the only negative weight is -1 at a ten.
+                # The budget charges &gt;= 3 per ten. Each low has &lt;= 6 leaves
+                # by parity and a nonnegative charge even at weight one.
+                t = sum(w) - 9*s
+                if sum(max(0, x*x + 2*x - 6) for x in w) + 3*t &gt; 99*s:
+                    continue
+                # The neighbour equation gives each low's number of tens.
+                # Each of the 91-t ordinary points needs a low neighbour.
+                contacts = [sum(w[k] for k in adj[i]) - 3*w[i] - s for i in V]
+                if max(contacts) &gt; t:
+                    continue
+                if 112 - 2*len(edges) - sum(contacts) &lt; 91 - t:
+                    continue
+                survivors.append((s, labels(edges), w, t, sum(contacts)))
+        trials.append(count)
+    check(trials == [1066, 89, 4, 0, 0, 0, 0], trials)
+    print("Ordered weight counts for s = 2,...,8:", trials)
+    check(len(survivors) == 1, survivors)
+    s, name, w, t, contacts = survivors[0]
+    check((s, w, t, contacts) == (2, (3,)*4 + (4,)*4, 10, 0), survivors)
+    print("Sole survivor (s, edges, weights, tens, contacts with tens):", survivors[0])
+
+
+if __name__ == "__main__":
+    local_checks()
+    low_checks()
+</pre></details>
+<h3>Acknowledgements</h3>
+<p>Cinna Davis introduced the crossing argument used in §2.1 and developed the double-partner and equal-defect arguments [5–7]. The versions used here are given in [1–4].</p>
+<p>Andrew Buchanan directed the investigation and reviewed this paper. OpenAI Codex agents developed the arguments, wrote the programs, checked one another’s work and drafted this paper.</p>
+<h3>References</h3>
+<p id="ref1"><b>[1]</b> Andrew Buchanan. <a href="rooks98.html"><i>At most 98 rooks in a Conway 99-graph</i></a>. Conway99, 17 December 2026.</p>
+<p id="ref2"><b>[2]</b> Andrew Buchanan. <a href="https://github.com/andrew-buchanan/Conway99/blob/main/high-triangles/README.md"><i>High triangles in a hypothetical Conway 99-graph</i></a>. Conway99, research note 2, 15 December 2026.</p>
+<p id="ref3"><b>[3]</b> Andrew Buchanan. <a href="https://github.com/andrew-buchanan/Conway99/blob/main/high-triangles/local.md"><i>A local inequality for the 102 bound</i></a>. Conway99, companion proof of Lemma 10 in [2], 16 December 2026.</p>
+<p id="ref4"><b>[4]</b> Andrew Buchanan. <a href="https://github.com/andrew-buchanan/Conway99/blob/main/double-partners/README.md"><i>Double partners by repeated counting</i></a>. Conway99, research note 4, 16 December 2026.</p>
+<p id="ref5"><b>[5]</b> Cinna Davis. <a href="https://github.com/1337isnot1337/conway-99/blob/142736721631af16126eda0ad5b97322f12685f9/research/grids-and-triangles/104-grid-bound.md"><i>At most 104 grids</i></a>. Conway’s 99-graph project, 2026. Revision 14273672.</p>
+<p id="ref6"><b>[6]</b> Cinna Davis. <a href="https://github.com/1337isnot1337/conway-99/blob/142736721631af16126eda0ad5b97322f12685f9/research/grids-and-triangles/double-partner-witness.md"><i>At most 105 grids</i></a>. Conway’s 99-graph project, 2026. Double-partner witness exclusion. Revision 14273672.</p>
+<p id="ref7"><b>[7]</b> Cinna Davis. <a href="https://github.com/1337isnot1337/conway-99/blob/a1c4847aee2e69e1f5e25bd2c30c203d991c793d/research/grids-and-triangles/ten-grid-bound.md"><i>Ten-grid bound</i></a>. Conway’s 99-graph project, 2026. Equal defects on two disjoint missing pairs. Revision a1c4847a.</p>
+<footer><a href="#last">← Previous</a><span>40 / 40</span><a href="#start">Opening ↑</a></footer></article>
+</main></body></html>

@@ -6,21 +6,33 @@ Can 99 points be joined by lines so that each point has 14 neighbours, each join
 
 The question remains open. These notes explore what would have to be true if such a graph existed.
 
-## [At most 98 rooks in a Conway 99-graph](https://anselan.com/conway99/notes/rooks98.html)
+## [At most 97 rooks in a Conway 99-graph](https://anselan.com/conway99/notes/rooks97.html)
 
-*Research note 5 · 17 December 2026*
+*Research note 8 · 17 December 2026*
 
-Choose nine points and arrange them in a three-by-three square. If every pair is joined exactly when the two points share a row or a column, the nine points form a *rook grid*. A Conway 99-graph can contain **at most 98** such grids. If any triangle belongs to six grids, the bound falls to **96**.
+Choose nine points and arrange them in a three-by-three square. If two distinct points are joined exactly when they share a row or column, the nine points form a *rook grid* (a *rook* for short).
 
-[HTML source](notes/rooks98.html) · [Verification programs](verification)
+A Conway 99-graph can contain **at most 97 rooks**. There must also be **at least nine points** that each belong to fewer than nine rooks.
+
+The key is to count the same right angles twice, once along the rows of a rook and once along its columns. The proof of the 97 bound ends by following three rooks around a triangle and showing that their labels cannot return to their starting positions.
+
+[HTML source](notes/rooks97.html) · [Verification program](verification/rooks97check.py) · [Paper and verifier (ZIP)](notes/rooks97.zip)
 
 ## [At least 1,602 pairs of triangles with two joining edges](https://anselan.com/conway99/notes/crossings1602.html)
 
 *Research note 7 · 17 December 2026*
 
-Take two triangles with no point in common. In at least 1,602 unordered pairs, exactly two edges join the triangles. If there are exactly 1,602 such pairs, the graph must contain either 53 or 54 rook grids. This improves the bound of 1,260 in note 6 by a different counting argument.
+Take two triangles with no point in common. In at least 1,602 unordered pairs, exactly two edges join the triangles. If there are exactly 1,602 such pairs, the graph must contain either 53 or 54 rooks. This improves the bound of 1,260 in note 6 by a different counting argument.
 
 [HTML source](notes/crossings1602.html) · [Exact verification](verification/crossings1602) · [Paper and verifier (ZIP)](notes/crossings1602.zip)
+
+## [The earlier bound of 98 rooks](https://anselan.com/conway99/notes/rooks98.html)
+
+*Research note 5 · 17 December 2026*
+
+This paper supplies the starting point for the proof of 97 in note 8. It also proves that if any triangle belongs to six rooks, the graph contains at most 96 rooks.
+
+[HTML source](notes/rooks98.html) · [Verification programs](verification)
 
 ## [The earlier bound of 1,260 pairs of triangles with two joining edges](https://anselan.com/conway99/notes/crossings1260.html)
 
@@ -30,11 +42,11 @@ Take two triangles with no point in common. Count the edges joining a point of o
 
 [HTML source](notes/crossings1260.html)
 
-## [The earlier bound of 102 rook grids](high-triangles/README.md)
+## [The earlier bound of 102 rooks](high-triangles/README.md)
 
 *Research note 2 · 15 December 2026*
 
-A triangle is *high* if it belongs to six grids. If [two high triangles meet](high-triangles/intersecting.md), a direct count gives at most 91 grids. The computer-assisted proof uses the [seven-triangle bound](high-triangles/supplement.md), [double partners](double-partners/README.md) and a [local inequality](high-triangles/local.md).
+A triangle is *high* if it belongs to six rooks. If [two high triangles meet](high-triangles/intersecting.md), a direct count gives at most 91 rooks. The computer-assisted proof uses the [seven-triangle bound](high-triangles/supplement.md), [double partners](double-partners/README.md) and a [local inequality](high-triangles/local.md).
 
 ## [Double partners by repeated counting](double-partners/README.md)
 
