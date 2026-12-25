@@ -8,6 +8,16 @@ The question remains open. These notes explore what would have to be true if suc
 
 ## Research articles
 
+### [Cyclic Seven-Sheeted Covers in Conway’s 99-Graph Problem](notes/seven-sheeted-covers.pdf)
+
+*Andrew Buchanan and OpenAI Codex · 26 December 2026*
+
+Can two journeys end at the same junction but on different storeys? Suppose a Conway graph admits a connected cyclic seven-sheeted cover in which every triangle and square returns to its starting storey. Then the matrix recording which pairs of vertices in the cover are at most two steps apart has rational rank at least 145. This does not establish that such a cover exists.
+
+We build on the work of [Cinna Davis’s project](https://github.com/1337isnot1337/solved-conjectures/blob/56d5adbfe47def63c077c7daab74a20d5c783ebe/research/conway-99-holonomy/covers.md) on triangle and square loops. The numerical checks cover the spectral inequalities in §§1.1–1.6, numbered §§5.1–5.6 in the original support notes.
+
+[Paper and spectral checks (ZIP)](notes/seven-sheeted-covers.zip)
+
 ### [At most 16 classes of closed walks in Conway’s 99-graph after filling triangles and squares](notes/covers.md)
 
 *Andrew Buchanan and OpenAI Codex · 25 December 2026*
