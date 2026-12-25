@@ -6,7 +6,41 @@ Can 99 points be joined by lines so that each point has 14 neighbours, each join
 
 The question remains open. These notes explore what would have to be true if such a graph existed.
 
-## [At most 97 rooks in a Conway 99-graph](https://anselan.com/conway99/notes/rooks97.html)
+## Research articles
+
+### [At most 16 classes of closed walks in Conway’s 99-graph after filling triangles and squares](notes/covers.md)
+
+*Andrew Buchanan and OpenAI Codex · 25 December 2026*
+
+Fix a starting point. How many different ways can a walk return to it if we may undo a backtrack or take the other route around a triangle or square? There are **at most 16 classes**, including the stationary walk. [Cinna Davis’s project](https://github.com/1337isnot1337/solved-conjectures/blob/56d5adbfe47def63c077c7daab74a20d5c783ebe/research/conway-99-holonomy/covers.md) gives 22 in general and 14 when the graph contains no triangular prism. Our proof allows prisms and uses counts from Notes 7 and 8 below.
+
+### [Double partners by repeated counting](double-partners/README.md)
+
+*Research note 4 · 16 December 2026*
+
+Cinna Davis proved that two specified witnesses cannot serve the same two triangle partners. We give a shorter computational proof. Whenever every available place is needed, we can rule out other uses of those places. Repeating this rule eliminates all 919,143 arrangements. Two separate programs reproduce the result.
+
+### [At most 28 even sets of size 36 in Conway’s 99-graph](Conway99-short-words.md)
+
+*Research note 1 · 15 December 2026 · Revised 16 December 2026*
+
+Imagine colouring some of the points red, such that every triangle has an even number of red points (two or zero). The smallest possible nonempty colouring uses 36 red points. There are **at most 28** ways to colour exactly 36.
+
+If there are 25 or more ways, the graph must also contain **at least 34 different groups of 22 points** with no two points in a group joined. The groups may overlap.
+
+This gives a test for proposed constructions. If a construction forces 25 colourings but leaves room for only 33 such groups, we can rule it out. We do not know whether even one nonempty colouring is required.
+
+The proof can be checked entirely by hand. It includes a counting proof of [Cinna Davis’s four-word theorem](https://itsdavis.com/solved-conjectures/results/conway-99-transport/binary-incidence/four-words/).
+
+## Largely superseded
+
+These articles remain available for their proofs, methods and supporting results. Stronger bounds have appeared, sometimes before our notes. Dates below distinguish earlier work from subsequent improvements. The comparisons with Yongxian Zhang’s work describe his published claims. We have not independently checked every computational dependency.
+
+### Rook counts
+
+Yongxian Zhang [reported at most 63 rooks on 13 December 2026](https://github.com/mxym/math/blob/cbcff0f789a8d22728c9cb3348279f1950c63814/research/theory-2026-12-13/conway-99/grid-bound-63/README.md), counting each induced grid once by its vertex set. This predates Notes 2, 5 and 8. Within our series the upper bound fell from 102 to 98 to 97. Note 8 also studies the distribution of rooks across points.
+
+#### [At most 97 rooks in a Conway 99-graph](https://anselan.com/conway99/notes/rooks97.html)
 
 *Research note 8 · 17 December 2026*
 
@@ -18,15 +52,7 @@ The key is to count the same right angles twice, once along the rows of a rook a
 
 [HTML source](notes/rooks97.html) · [Verification program](verification/rooks97check.py) · [Paper and verifier (ZIP)](notes/rooks97.zip)
 
-## [At least 1,602 pairs of triangles with two joining edges](https://anselan.com/conway99/notes/crossings1602.html)
-
-*Research note 7 · 17 December 2026*
-
-Take two triangles with no point in common. In at least 1,602 unordered pairs, exactly two edges join the triangles. If there are exactly 1,602 such pairs, the graph must contain either 53 or 54 rooks. This improves the bound of 1,260 in note 6 by a different counting argument.
-
-[HTML source](notes/crossings1602.html) · [Exact verification](verification/crossings1602) · [Paper and verifier (ZIP)](notes/crossings1602.zip)
-
-## [The earlier bound of 98 rooks](https://anselan.com/conway99/notes/rooks98.html)
+#### [The earlier bound of 98 rooks](https://anselan.com/conway99/notes/rooks98.html)
 
 *Research note 5 · 17 December 2026*
 
@@ -34,7 +60,25 @@ This paper supplies the starting point for the proof of 97 in note 8. It also pr
 
 [HTML source](notes/rooks98.html) · [Verification programs](verification)
 
-## [The earlier bound of 1,260 pairs of triangles with two joining edges](https://anselan.com/conway99/notes/crossings1260.html)
+#### [The earlier bound of 102 rooks](high-triangles/README.md)
+
+*Research note 2 · 15 December 2026*
+
+A triangle is *high* if it belongs to six rooks. If [two high triangles meet](high-triangles/intersecting.md), a direct count gives at most 91 rooks. The computer-assisted proof uses the [seven-triangle bound](high-triangles/supplement.md), [double partners](double-partners/README.md) and a [local inequality](high-triangles/local.md).
+
+### Pairs of triangles with two joining edges
+
+Note 7 improved Note 6 and supplied a counting inequality used in our closed-walk paper. On 20 December 2026 Zhang [reported at least 1,641 such pairs](https://github.com/mxym/math/blob/dbeb57e1a76de9fb370fa9bbc326389211f6bef1/research/conway-99/progress/2026-12-20-crossing-bound-1641/README.md), with no rank or symmetry assumption. An [earlier claim in Davis’s project](https://github.com/1337isnot1337/solved-conjectures/issues/1352#issuecomment-7661888707) on 12 December already reported 1,629.
+
+#### [At least 1,602 pairs of triangles with two joining edges](https://anselan.com/conway99/notes/crossings1602.html)
+
+*Research note 7 · 17 December 2026*
+
+Take two triangles with no point in common. In at least 1,602 unordered pairs, exactly two edges join the triangles. If there are exactly 1,602 such pairs, the graph must contain either 53 or 54 rooks. This improves the bound of 1,260 in note 6 by a different counting argument.
+
+[HTML source](notes/crossings1602.html) · [Exact verification](verification/crossings1602) · [Paper and verifier (ZIP)](notes/crossings1602.zip)
+
+#### [The earlier bound of 1,260 pairs of triangles with two joining edges](https://anselan.com/conway99/notes/crossings1260.html)
 
 *Research note 6 · 17 December 2026*
 
@@ -42,34 +86,16 @@ Take two triangles with no point in common. Count the edges joining a point of o
 
 [HTML source](notes/crossings1260.html)
 
-## [The earlier bound of 102 rooks](high-triangles/README.md)
+### Rank 34
 
-*Research note 2 · 15 December 2026*
+Zhang’s [21 November 2026 argument](https://github.com/mxym/math/blob/88e74cee78dd3db64d698d6d36a5478d9772573c/research/conway-99/rank-34-exclusion/README.md) would exclude the entire case considered in Note 3. The two matrices differ by a sign modulo seven, so their ranks agree. The note gives a separate lattice argument under the rank hypothesis.
 
-A triangle is *high* if it belongs to six rooks. If [two high triangles meet](high-triangles/intersecting.md), a direct count gives at most 91 rooks. The computer-assisted proof uses the [seven-triangle bound](high-triangles/supplement.md), [double partners](double-partners/README.md) and a [local inequality](high-triangles/local.md).
-
-## [Double partners by repeated counting](double-partners/README.md)
-
-*Research note 4 · 16 December 2026*
-
-Cinna Davis proved that two specified witnesses cannot serve the same two triangle partners. We give a shorter computational proof. Whenever every available place is needed, we can rule out other uses of those places. Repeating this rule eliminates all 919,143 arrangements. Two separate programs reproduce the result.
-
-## [At most 912 roots at rank 34](rank34/README.md)
+#### [At most 912 roots at rank 34](rank34/README.md)
 
 *Research note 3 · 15 December 2026*
 
 The graph determines a lattice. If a particular matrix built from the graph has rank 34 when calculated modulo seven, that lattice has **at most 912** points at squared distance two from its origin. Opposite points count separately. Zero is still possible. The note includes two short Python checks.
 
-## [At most 28 even sets of size 36 in Conway’s 99-graph](Conway99-short-words.md)
-
-*Research note 1 · 15 December 2026 · Revised 16 December 2026*
-
-Imagine colouring some of the points red, such that every triangle has an even number of red points (two or zero). The smallest possible nonempty colouring uses 36 red points. There are **at most 28** ways to colour exactly 36.
-
-If there are 25 or more ways, the graph must also contain **at least 34 different groups of 22 points** with no two points in a group joined. The groups may overlap.
-
-This gives a test for proposed constructions. If a construction forces 25 colourings but leaves room for only 33 such groups, we can rule it out. We do not know whether even one nonempty colouring is required.
-
-The proof can be checked entirely by hand. It includes a counting proof of [Cinna Davis’s four-word theorem](https://itsdavis.com/solved-conjectures/results/conway-99-transport/binary-incidence/four-words/).
+---
 
 Questions and corrections are welcome through [GitHub Issues](https://github.com/andrew-buchanan/Conway99/issues).
