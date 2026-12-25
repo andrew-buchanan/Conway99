@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260" role="img" aria-labelledby="title desc">
+<title id="title">One graph, three choices of faces</title>
+<desc id="desc">A square and a triangle share an edge. First only the edges and vertices appear. Then the square is filled. Finally both faces are filled.</desc>
+<rect width="900" height="260" fill="white"/>
+<g font-family="Georgia, serif" font-size="21" text-anchor="middle" fill="#16334a">
+<g transform="translate(150,0)">
+<path d="M-92 38H24V154H-92Z" fill="white"/>
+<path d="M24 38L106 96L24 154Z" fill="white"/>
+<path d="M-92 38H24L106 96L24 154H-92ZM24 38V154" stroke="#16334a" stroke-width="3" fill="none"/>
+<circle cx="-92" cy="38" r="6"/><circle cx="24" cy="38" r="6"/><circle cx="106" cy="96" r="6"/><circle cx="24" cy="154" r="6"/><circle cx="-92" cy="154" r="6"/>
+<text y="201">Graph alone</text>
+<text y="234" font-size="18" fill="#39586a">No faces</text>
+</g>
+<g transform="translate(450,0)">
+<path d="M-92 38H24V154H-92Z" fill="#92d7ca"/>
+<path d="M24 38L106 96L24 154Z" fill="white"/>
+<path d="M-92 38H24L106 96L24 154H-92ZM24 38V154" stroke="#16334a" stroke-width="3" fill="none"/>
+<circle cx="-92" cy="38" r="6"/><circle cx="24" cy="38" r="6"/><circle cx="106" cy="96" r="6"/><circle cx="24" cy="154" r="6"/><circle cx="-92" cy="154" r="6"/>
+<text y="201">Square filled</text>
+<text y="234" font-size="18" fill="#39586a">One face</text>
+</g>
+<g transform="translate(750,0)">
+<path d="M-92 38H24V154H-92Z" fill="#92d7ca"/>
+<path d="M24 38L106 96L24 154Z" fill="#ffd28b"/>
+<path d="M-92 38H24L106 96L24 154H-92ZM24 38V154" stroke="#16334a" stroke-width="3" fill="none"/>
+<circle cx="-92" cy="38" r="6"/><circle cx="24" cy="38" r="6"/><circle cx="106" cy="96" r="6"/><circle cx="24" cy="154" r="6"/><circle cx="-92" cy="154" r="6"/>
+<text y="201">Both faces filled</text>
+<text y="234" font-size="18" fill="#39586a">Two faces</text>
+</g>
+</g></svg>
