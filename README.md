@@ -8,6 +8,16 @@ The question remains open. These notes explore what would have to be true if suc
 
 ## Research articles
 
+### [A Determinant Restriction on Conway’s Hypothetical 99-Graph](notes/determinant-restriction.pdf)
+
+*Andrew Buchanan and OpenAI Codex · 26 December 2026*
+
+Could the local geometry of a Conway graph be incompatible with the arithmetic of its eigenvectors? Suppose the Seidel rank modulo seven is 42. Choose any vertex and set aside that vertex and its neighbours. Even after forbidding any three of the remaining 84 vertices, we can choose 30 rows and 30 columns, indexed by disjoint sets of vertices, in a matrix determined by the graph. Their determinant must be divisible by 49 but not by 343. Whether every candidate can be ruled out this way remains open.
+
+The rooted lattice determinant comes from [Djematene’s Lemma L17](https://github.com/amazing-source/conway99-c1/blob/18d4c08187065dbde2c0707c5364734ee64c67de/notes/80_ETINCELLE_ARITHMETIQUE.md). The [c9902 note in Cinna Davis’s project](https://github.com/1337isnot1337/solved-conjectures/blob/e4581aea51cb62fe6f3694f28462ee950089c013/research/conway-99-rooted/coordinate-splitting-c9902/DYADIC.md) gives the projector formula and credits that lemma. We derive the full Smith diagonal and a restriction on determinants with disjoint row and column sets.
+
+[Paper and parent-graph census (ZIP)](notes/determinant-restriction.zip)
+
 ### [Cyclic Seven-Sheeted Covers in Conway’s 99-Graph Problem](notes/seven-sheeted-covers.pdf)
 
 *Andrew Buchanan and OpenAI Codex · 26 December 2026*
