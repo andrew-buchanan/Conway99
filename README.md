@@ -8,6 +8,14 @@ The question remains open. These notes explore what would have to be true if suc
 
 ## Research articles
 
+### [When do eigenvectors determine a labelled Conway graph?](notes/reconstruction.pdf)
+
+*Andrew Buchanan and OpenAI Codex · 26 December 2026*
+
+Rub out the 504 edges between the 84 points beyond a vertex and its neighbours. What would it take to put them back? With the labels fixed, any 28 independent real eigenvectors for −4 that vanish at the chosen vertex and all its neighbours leave at most one completion. For rational input we give an exact procedure to find it or show that none exists.
+
+[Yongxian Zhang](https://github.com/mxym/math/commit/16888bcd37c2eaed54d0a8e50ddee42d60d46c40) recovers the graph from a full 44-dimensional real eigenspace in a particular rank-42 case. Here the known neighbourhoods and the given vectors supply 42 dimensions. Two can be missing.
+
 ### [At most one even colouring of size 36 in Conway’s 99-graph](notes/unique36.pdf)
 
 *Andrew Buchanan · 26 December 2026*
