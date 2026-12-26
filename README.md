@@ -8,6 +8,16 @@ The question remains open. These notes explore what would have to be true if suc
 
 ## Research articles
 
+### [At most one even colouring of size 36 in Conway’s 99-graph](notes/unique36.pdf)
+
+*Andrew Buchanan · 26 December 2026*
+
+Colour each point red or white so that every triangle contains zero or two red points. If any point is red, at least 36 must be red. We show that at most one colouring attains 36. A construction that forces two such colourings is therefore impossible. Whether even one must exist remains open.
+
+[Cinna Davis](https://itsdavis.com/solved-conjectures/results/conway-99-transport/binary-incidence/four-words/) restricted how four such colourings could overlap. Our earlier note gave an upper bound of 28. The new computer-assisted proof rules out every possible overlap between two distinct colourings of size 36.
+
+[Paper and verification programs (ZIP)](notes/unique36.zip)
+
 ### [A Determinant Restriction on Conway’s Hypothetical 99-Graph](notes/determinant-restriction.pdf)
 
 *Andrew Buchanan and OpenAI Codex · 26 December 2026*
@@ -40,21 +50,15 @@ Fix a starting point. How many different ways can a walk return to it if we may 
 
 Cinna Davis proved that two specified witnesses cannot serve the same two triangle partners. We give a shorter computational proof. Whenever every available place is needed, we can rule out other uses of those places. Repeating this rule eliminates all 919,143 arrangements. Two separate programs reproduce the result.
 
+## Largely superseded
+
+These articles remain available for their proofs, methods and supporting results. Stronger bounds have appeared, sometimes before our notes. Dates below distinguish earlier work from subsequent improvements. The comparisons with Yongxian Zhang’s work describe his published claims. We have not independently checked every computational dependency.
+
 ### [At most 28 even sets of size 36 in Conway’s 99-graph](Conway99-short-words.md)
 
 *Research note 1 · 15 December 2026 · Revised 16 December 2026*
 
-Imagine colouring some of the points red, such that every triangle has an even number of red points (two or zero). The smallest possible nonempty colouring uses 36 red points. There are **at most 28** ways to colour exactly 36.
-
-If there are 25 or more ways, the graph must also contain **at least 34 different groups of 22 points** with no two points in a group joined. The groups may overlap.
-
-This gives a test for proposed constructions. If a construction forces 25 colourings but leaves room for only 33 such groups, we can rule it out. We do not know whether even one nonempty colouring is required.
-
-The proof can be checked entirely by hand. It includes a counting proof of [Cinna Davis’s four-word theorem](https://itsdavis.com/solved-conjectures/results/conway-99-transport/binary-incidence/four-words/).
-
-## Largely superseded
-
-These articles remain available for their proofs, methods and supporting results. Stronger bounds have appeared, sometimes before our notes. Dates below distinguish earlier work from subsequent improvements. The comparisons with Yongxian Zhang’s work describe his published claims. We have not independently checked every computational dependency.
+The new bound of one supersedes the bound of 28. The earlier note retains a hand proof of [Cinna Davis’s four-word theorem](https://itsdavis.com/solved-conjectures/results/conway-99-transport/binary-incidence/four-words/) and a separate restriction on binary subspaces.
 
 ### Rook counts
 
