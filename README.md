@@ -8,6 +8,16 @@ The question remains open. These notes explore what would have to be true if suc
 
 ## Research articles
 
+### [How many independent colourings can Conway’s 99-graph support?](notes/independent-colourings.pdf)
+
+*Andrew Buchanan and OpenAI Codex · 27 December 2026*
+
+Colour the points red or white so that each triangle has zero or two reds. If every white point must have a multiple of four red neighbours in every sum, at most seven colourings can be independent. Our earlier bound was nine.
+
+If the point-by-triangle incidence matrix has binary rank 89, at least 50 distinct even colourings leave a point and all its neighbours white but break the rule at another white point. Both results use finite checks.
+
+[Paper, detailed proofs and verification programs (ZIP)](notes/independent-colourings.zip)
+
 ### [When do eigenvectors determine a labelled Conway graph?](notes/reconstruction.pdf)
 
 *Andrew Buchanan and OpenAI Codex · 26 December 2026*
