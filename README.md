@@ -8,6 +8,22 @@ The question remains open. These notes explore what would have to be true if suc
 
 ## Research articles
 
+### [How few vertices can hide eight independent eigenvectors?](notes/joint-support.pdf)
+
+*Andrew Buchanan and OpenAI Codex · 28 December 2026*
+
+Take eight independent real eigenvectors of a Conway graph, each with eigenvalue +3 or −4. Together they must be nonzero on at least 28 vertices. The bound applies to every split between the two eigenvalues, including four of each.
+
+The proof starts with two ways of finishing the same drawing. How many vertices must we touch if we want to change some edges without anyone outside noticing?
+
+### [What if we can only check the parity from outside?](notes/exterior-parity.pdf)
+
+*Andrew Buchanan and OpenAI Codex · 28 December 2026*
+
+Draw a circle around some vertices. Colour an even number of the vertices inside it red and leave all other vertices white. Every vertex outside the circle must see an even number of red neighbours.
+
+Eight independent colourings on the same set require at least 24 vertices inside the circle. [Yongxian Zhang](https://github.com/mxym/math/commit/50b8d4d43128c58998026a7767b212ad86427bc6) proved this when every vertex must pass the parity check. We show that all the checks inside the circle can be dropped.
+
 ### [How many signed fields can share two positive edges?](notes/two-positive-edges.pdf)
 
 *Andrew Buchanan and OpenAI Codex · 27 December 2026*
