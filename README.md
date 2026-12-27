@@ -8,6 +8,30 @@ The question remains open. These notes explore what would have to be true if suc
 
 ## Research articles
 
+### [How many signed fields can share two positive edges?](notes/two-positive-edges.pdf)
+
+*Andrew Buchanan and OpenAI Codex · 27 December 2026*
+
+Mark seven points with a plus and eighteen with a minus, subject to a rule for the signs around each point. How many such markings can put pluses at both ends of two fixed disjoint edges? We lower [Yongxian Zhang’s general bound](https://github.com/mxym/math/commit/cc258a4f876ac10a7714dcfbf5b8183433e0068c) from seventeen markings to eight.
+
+If even one pair of these markings differs at exactly fourteen points, there are exactly three markings in all. We construct the third. It differs from each of the first two at exactly twenty-two points.
+
+### [Which short eigenvectors can coexist in Conway’s 99-graph?](notes/short-eigenvectors.pdf)
+
+*Andrew Buchanan and OpenAI Codex · 27 December 2026*
+
+Suppose a real −4 eigenvector is nonzero on at most eighteen points. We extend [Yongxian Zhang’s seven-positive-point result](https://github.com/mxym/math/commit/e36b50c4ae8841513d9ad3de51a5a3bc40d3035a) to show that all its nonzero entries have equal magnitude. Two independent real −4 eigenvectors together need at least 21 points.
+
+A puzzle with three transparent sheets shows how three proposed eigenvectors can pass pairwise tests yet fail when we try to fit them to the same graph.
+
+### [Reconstructing Conway’s 99-graph from 27 rooted eigenvectors](notes/reconstruction-27.pdf)
+
+*Andrew Buchanan and OpenAI Codex · 27 December 2026*
+
+Rub out the 504 edges between the 84 points beyond a vertex and its neighbours. With the labels fixed, 27 independent real −4 eigenvectors that vanish at that vertex and its neighbours leave at most one completion. [Our earlier proof](notes/reconstruction.pdf) needed 28.
+
+For rational input we give a procedure to recover the graph or reject the data. After enumerating candidate rows it requires at most 1,024 Boolean tests. With 28 vectors, at most eight tests suffice. These counts do not bound the total running time.
+
 ### [How many independent colourings can Conway’s 99-graph support?](notes/independent-colourings.pdf)
 
 *Andrew Buchanan and OpenAI Codex · 27 December 2026*
