@@ -8,6 +8,16 @@ The question remains open. These notes explore what would have to be true if suc
 
 ## Research articles
 
+### [Reconstruction from 26 rooted eigenvectors](notes/reconstruction-26.pdf)
+
+*Andrew Buchanan and OpenAI Codex · 28 December 2026*
+
+How much freedom do we gain by removing one clue? With the root, parent matching and vertex labels fixed, 27 independent rooted −4 eigenvectors determine at most one graph. With 26 there are at most six.
+
+Any two different answers must disagree at exactly the same set of vertices, which we can identify from the clues. A correct neighbour list at any one of those vertices supplies the missing clue.
+
+[Proof supplement](notes/reconstruction-26-proofs.html)
+
 ### [How few vertices can hide eight independent eigenvectors?](notes/joint-support.pdf)
 
 *Andrew Buchanan and OpenAI Codex · 28 December 2026*
