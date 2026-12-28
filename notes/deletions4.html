@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extending a map of Conway’s 99-graph after four vertex deletions</title>
+<meta name="author" content="Andrew Buchanan and OpenAI Codex">
+<style>
+*{box-sizing:border-box}
+html{background:#f5f6f4;color:#182d3c}
+body{margin:0 auto;max-width:49rem;padding:1.6rem 2rem 3rem;font:1.15rem/1.52 Georgia,"Times New Roman",serif}
+h1,h2,h3{line-height:1.14;text-wrap:balance;color:#153549}
+h1{font-size:2.25em;margin:.42em 0 .28em}
+h2{font-size:1.52em;margin:.55em 0}
+h3{font-size:1.13em;margin:1em 0 .32em}
+a{color:#006561;text-decoration-thickness:.07em;text-underline-offset:.14em}
+p{margin:.63em 0}
+section{margin:0 0 2.2em}
+.rule{font:600 .72em/1.4 Arial,sans-serif;letter-spacing:.105em;border-bottom:1px solid #14837a;color:#00655f;display:flex;justify-content:space-between;padding-bottom:.42em}
+.byline,figcaption,.small{font:normal .83em/1.42 Arial,sans-serif;color:#344e60}
+.result{background:#e6f2ee;border-left:3px solid #08776e;padding:.58em .9em;margin:.8em 0}
+.result p{margin:.3em 0}
+figure{margin:1em 0}
+svg{display:block;width:100%;height:auto;margin:0 auto .5em}
+.eq{text-align:center;line-height:1.48;margin:.38em 0;overflow-wrap:anywhere;font-variant-numeric:lining-nums}
+.eq .tag{color:#00655f;margin-left:1em}
+sub,sup{font-size:.72em;line-height:0}
+ol,ul{padding-left:1.55em}
+li{margin:.45em 0;padding-left:.18em}
+.refs{font-size:.91em;line-height:1.37}
+h3{color:#0a554f}
+@media(max-width:600px){
+body{padding:1.1rem;font-size:1.04rem}
+h1{font-size:1.83em}
+.eq{font-size:.95em}
+.rule{font-size:.66em}
+}
+@page{size:A4;margin:16mm 18mm}
+@media print{
+html,body{background:white;color:#102330;max-width:none;padding:0;margin:0}
+body{font:12pt/1.38 "Times New Roman",serif}
+section{break-before:page;margin:0}
+section:first-child{break-before:auto}
+h1{font-size:22.7pt}
+h2{font-size:18pt}
+h3{font-size:13pt;margin:.78em 0 .26em}
+p{margin:.52em 0}
+.rule{font-size:8.6pt}
+.byline,figcaption,.small{font-size:9.6pt}
+figure{margin:.65em 0}
+.eq{font-size:11.9pt;line-height:1.38}
+.refs{font-size:10.5pt}
+a{color:#005c58}
+.result{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main>
+
+<section id="s1">
+<div class="rule"><span>CONWAY 99</span><span>MISSING VERTICES &nbsp; / &nbsp; 1</span></div>
+<h1>Extending a map of Conway’s 99-graph after four vertex deletions</h1>
+<p class="byline">Andrew Buchanan and OpenAI Codex &nbsp; · &nbsp; 29 December 2026</p>
+<p>Suppose <i>G</i> and <i>H</i> are simple undirected graphs on 99 vertices each. In both graphs every vertex has 14 neighbours, adjacent vertices have one common neighbour, and distinct nonadjacent vertices have two. These are the conditions in Conway’s 99-graph problem. The two graphs may be the same.</p>
+<p>Erase some vertices of <i>G</i> and all edges incident with them. Map each surviving vertex into <i>H</i>, subject to just one rule. The endpoints of every surviving edge must go to adjacent vertices. Such a map is called a <em>homomorphism</em>. It may in principle take two nonadjacent vertices to the same vertex, or turn a nonedge into an edge.</p>
+<div class="result" id="theorem">
+<p><strong>Theorem.</strong> Delete any set of at most four vertices of <i>G</i>. Every homomorphism from what remains into <i>H</i> extends uniquely to an isomorphism from <i>G</i> onto <i>H</i>.</p>
+<p>If the map is known to be one-to-one, the same holds after any set of at most six deletions.</p>
+</div>
+<p>So the original edge-preserving map determines a bijection on all 99 vertices preserving both edges and nonedges. In particular, two nonisomorphic candidates could never pass this test. Whether a single candidate exists remains open.</p>
+<figure>
+<svg viewBox="0 0 612 175" role="img" aria-labelledby="fold-title fold-desc">
+<title id="fold-title">How two triangles might map to one</title>
+<desc id="fold-desc">Two triangles with common vertex x in the source. The two upper vertices map to p, the two lower vertices to q, and x maps to r, so the target triangle r p q receives both source triangles.</desc>
+<g font-family="Arial,sans-serif" fill="#17394b" font-size="17" text-anchor="middle">
+<text x="139" y="20" font-weight="bold">Two source triangles</text><text x="484" y="20" font-weight="bold">One target triangle</text>
+<path d="M139 99L47 55V143Z M139 99L231 55V143Z M421 99L539 55V143Z" stroke="#476573" stroke-width="2.6" fill="none"/>
+<g fill="#08766b"><circle cx="47" cy="55" r="18"/><circle cx="231" cy="55" r="18"/><circle cx="539" cy="55" r="18"/></g>
+<g fill="#934b0a"><circle cx="47" cy="143" r="18"/><circle cx="231" cy="143" r="18"/><circle cx="539" cy="143" r="18"/></g>
+<g fill="#1b4259"><circle cx="139" cy="99" r="18"/><circle cx="421" cy="99" r="18"/></g>
+<g fill="white" font-size="20"><text x="139" y="105">x</text><text x="47" y="61">a</text><text x="47" y="149">b</text><text x="231" y="61">c</text><text x="231" y="149">d</text><text x="421" y="105">r</text><text x="539" y="61">p</text><text x="539" y="149">q</text></g>
+<path d="M283 99H364 M353 88L365 99L353 110" stroke="#35586b" fill="none" stroke-width="2.6"/>
+<text x="323" y="84" font-size="21" font-style="italic">f</text>
+</g></svg>
+<figcaption><strong>Figure 1.</strong> Send <i>a</i> and <i>c</i> to <i>p</i>, <i>b</i> and <i>d</i> to <i>q</i>, and <i>x</i> to <i>r</i>. Each of the six source edges maps to an edge. We will see why it cannot fit the rest of the graph.</figcaption>
+</figure>
+<h3>Two questions</h3>
+<p>First, if all the surviving vertices have different images, how can we recover the missing vertices? We answer this in <a href="#s2">§1</a>. Then we show that if even one vertex shares its image, at least 27 vertices do so. A bound on their total cost rules out the first repetition.</p>
+<p class="small"><strong>Earlier work.</strong> David E. Roberson’s <a href="https://alco.centre-mersenne.org/item/10.5802/alco.50.pdf#page=9">Homomorphisms of strongly regular graphs</a> (2019, Corollary 3.5) treats the whole source graph. For primitive strongly regular graphs with the same parameters the map is an isomorphism or has a clique as its image. Here we use the particular parameters above to handle missing vertices. Our proof is self-contained.</p>
+</section>
+<section id="s2">
+<div class="rule"><span>CONWAY 99</span><span>MISSING VERTICES &nbsp; / &nbsp; 2</span></div>
+<h2>1. Recovering the missing vertices</h2>
+<p>Let <i>k</i> ≤ 6 vertices be deleted. Suppose the map <i>f</i> is one-to-one. Identify the surviving set <i>R</i> with its image in <i>H</i>. The <i>k</i> deleted vertices in <i>G</i> and the <i>k</i> unused vertices in <i>H</i> are still to be matched.</p>
+<h3>Can the target have extra edges within <i>R</i>?</h3>
+<p>Suppose <i>xy</i> is such an edge. For every surviving neighbour <i>z</i> of <i>y</i> in <i>G</i>, the pair <i>x</i>, <i>z</i> gains a common neighbour <i>y</i> in <i>H</i>. Yet its total number of common neighbours cannot increase. A previously adjacent pair stays adjacent, and a previously nonadjacent pair already had two common neighbours.</p>
+<p>All old surviving common neighbours remain. Thus each <i>z</i> must see some deleted neighbour of <i>x</i> in <i>G</i>. If <i>y</i> has <i>s</i> deleted neighbours, there are 14 − <i>s</i> choices of <i>z</i>. But even using all <i>k</i> deleted vertices we can reach at most 2<i>k</i> − <i>s</i> of them, since a deleted neighbour of <i>y</i> shares just one neighbour with <i>y</i> and any other deletion shares two. This is too few. So both graphs induce exactly the same graph on <i>R</i>.</p>
+<h3>How the survivors identify the missing names</h3>
+<p>For <i>v</i> in <i>R</i>, let <i>D</i><sub>v</sub> be its set of missing neighbours. We use this notation in either graph. The induced graph on <i>R</i> determines the sizes and pairwise intersections of these sets. Writing <i>N</i><sub>R</sub> for neighbours in <i>R</i> and [<i>v</i> ∼ <i>w</i>] for the adjacency indicator, we have for distinct survivors</p>
+<div class="eq">|<i>D</i><sub>v</sub>| = 14 − |<i>N</i><sub>R</sub>(<i>v</i>)|,<br>
+|<i>D</i><sub>v</sub> ∩ <i>D</i><sub>w</sub>| = 2 − [<i>v</i> ∼ <i>w</i>] − |<i>N</i><sub>R</sub>(<i>v</i>) ∩ <i>N</i><sub>R</sub>(<i>w</i>)|.</div>
+<p>Each missing vertex <i>i</i> has survivors with <i>D</i><sub>v</sub> = {<i>i</i>}. Indeed if <i>i</i> has <i>d</i> missing neighbours, it has 14 − <i>d</i> surviving ones. At most 2(<i>k</i> − 1) − <i>d</i> also see another missing vertex, by the same common-neighbour count. This leaves at least 16 − 2<i>k</i> ≥ 4 witnesses for <i>i</i> alone.</p>
+<p>Group together two survivors with singleton sets precisely when the intersection has size one. Each group identifies one missing vertex in each graph. This forces the bijection, and intersection with a representative of each group determines every <i>D</i><sub>v</sub>.</p>
+<p>Finally choose a witness <i>v</i> for <i>i</i> alone. For any other missing vertex <i>j</i>, the pair <i>v</i>, <i>j</i> is nonadjacent. Of its two common neighbours only <i>i</i> can be missing. Thus 2 − |<i>N</i><sub>R</sub>(<i>v</i>) ∩ <i>N</i><sub>R</sub>(<i>j</i>)| is precisely the edge indicator for <i>ij</i>. All edges agree under the forced bijection.</p>
+</section>
+<section id="s3">
+<div class="rule"><span>CONWAY 99</span><span>MISSING VERTICES &nbsp; / &nbsp; 3</span></div>
+<h2>2. How far would a repeated image spread?</h2>
+<p>Now let <i>k</i> ≤ 4. A survivor is <em>full</em> if all its neighbours survive, and a <em>boundary vertex</em> otherwise. A survivor is <em>repeated</em> if another survivor has the same image. Such two vertices cannot be adjacent, since <i>H</i> has no loops.</p>
+<p>There are at least 99 − 15<i>k</i> ≥ 39 full vertices. Moreover, every survivor has at least 14 − 2<i>k</i> ≥ 6 full neighbours. For a survivor <i>x</i>, a deletion adjacent to it removes itself from consideration and spoils just one more neighbour of <i>x</i>. A deletion not adjacent to it spoils just the two common neighbours.</p>
+<p>In either graph the neighbours of a vertex form seven disjoint edges. Each neighbour has exactly one neighbour there, called its <em>mate</em>. At a full vertex <i>f</i> maps these seven edges into the seven edges at its image, possibly using some more than once as in Figure 1.</p>
+<h3>First reach a full vertex</h3>
+<p>Suppose there is a repetition but no full vertex repeats. Take <i>x</i> and <i>y</i> with the same image. Both are boundary vertices. Of the full neighbours of <i>x</i>, choose four not adjacent to <i>y</i>. There are enough since <i>x</i> and <i>y</i> share only two neighbours.</p>
+<p>For each chosen <i>w</i>, both common neighbours of <i>w</i> and <i>y</i> survive because <i>w</i> is full. They map to the unique common neighbour of the adjacent vertices <i>f</i>(<i>w</i>) and <i>f</i>(<i>y</i>), namely the mate of <i>f</i>(<i>w</i>) at <i>f</i>(<i>y</i>). The four images <i>f</i>(<i>w</i>) are distinct, so their mates are distinct. This gives eight different repeated boundary neighbours of <i>y</i>, impossible alongside six full neighbours and at least one deleted neighbour.</p>
+<h3>Next reach every adjacent full vertex</h3>
+<p>Let <i>x</i> be full and repeated, with <i>f</i>(<i>y</i>) = <i>f</i>(<i>x</i>) and <i>y</i> ≠ <i>x</i>. Take a full neighbour <i>w</i> of <i>x</i>, with mate <i>v</i> at <i>x</i>. Choose a common neighbour <i>z</i> of <i>w</i> and <i>y</i> different from <i>v</i>. If <i>w</i> and <i>y</i> are nonadjacent there are two choices before excluding <i>v</i>. If adjacent, their unique common neighbour cannot be <i>v</i>, or the edge <i>wv</i> would have both <i>x</i> and <i>y</i> as common neighbours.</p>
+<p>Now <i>z</i> survives and maps to <i>f</i>(<i>v</i>). It misses <i>x</i>, since the edge <i>wx</i> already has common neighbour <i>v</i>. Both common neighbours of <i>z</i> and <i>x</i> survive and map to <i>f</i>(<i>w</i>). Thus <i>w</i> repeats too. The repeated full vertices form a nonempty set of minimum internal degree at least six.</p>
+</section>
+<section id="s4">
+<div class="rule"><span>CONWAY 99</span><span>MISSING VERTICES &nbsp; / &nbsp; 4</span></div>
+<h2>3. A bound on the total cost</h2>
+<p>Let <i>A</i> and <i>C</i> denote the adjacency matrices of <i>G</i> and <i>H</i>. Counting two-step walks gives <i>A</i>² + <i>A</i> = 12<i>I</i> + 2<i>J</i>, where <i>J</i> is all ones, and similarly for <i>C</i>. On the constants the adjacency eigenvalue is 14. On their orthogonal complement the possible eigenvalues are 3 and −4.</p>
+<p>If <i>r</i> vertices induce a subgraph of minimum degree at least six, their indicator has squared projection <i>r</i>²/99 on the constants. Applying the eigenvalue bound 3 on the remaining component gives</p>
+<div class="eq">6<i>r</i> ≤ 14<i>r</i>²/99 + 3(<i>r</i> − <i>r</i>²/99) = <i>r</i>(3 + <i>r</i>/9).</div>
+<p>Thus if a repetition occurs, <strong>at least 27 full vertices repeat</strong> by §2.</p>
+<h3>Put a vector at each target vertex</h3>
+<p>Choose real vectors <i>u</i><sub>j</sub> for the vertices of <i>H</i> with Gram matrix 27<i>I</i> − 9<i>C</i> + <i>J</i>. This matrix is 63 times the orthogonal projector onto the −4 eigenspace, as we see on each of the three eigenspaces. In particular the vectors have squared length 28 and inner product −8 on an edge, 1 on a distinct nonedge. Their sum over the neighbours of <i>j</i> is −4<i>u</i><sub>j</sub>, by taking the vector coordinates from the projector itself scaled by √63.</p>
+<p>Form a matrix <i>X</i> with row <i>u</i><sub>f(i)</sub> at each survivor <i>i</i> and zero rows at the deletions. Let <i>D</i> = <i>A</i> + 4<i>I</i>, and put <i>M</i> = <i>DX</i>. Define the cost of vertex <i>i</i> to be the squared norm of row <i>M</i><sub>i</sub>. This cost is zero when its neighbourhood maps bijectively onto the entire neighbourhood of its image.</p>
+<h3>How much can all 99 rows cost?</h3>
+<p>Let <i>e</i> count edges among the deleted vertices. There are 693 − 14<i>k</i> + <i>e</i> surviving edges. Each contributes twice its inner product −8 in the following trace.</p>
+<div class="eq"><i>T</i> = tr(<i>X</i>ᵀ<i>DX</i>) = 112(99 − <i>k</i>) − 16(693 − 14<i>k</i> + <i>e</i>) = 112<i>k</i> − 16<i>e</i>.</div>
+<p>Since <i>D</i>² = 7<i>D</i> + 2<i>J</i> and <i>D</i> has column sums 18, the total cost <i>E</i> satisfies</p>
+<div class="eq"><i>E</i> = ∑ ‖<i>M</i><sub>i</sub>‖² = 7<i>T</i> + 2‖∑ <i>X</i><sub>i</sub>‖² = 7<i>T</i> + (2/18²)‖∑ <i>M</i><sub>i</sub>‖².</div>
+<p>By Cauchy–Schwarz the last squared norm is at most 99<i>E</i>. Rearranging gives</p>
+<div class="eq"><strong><i>E</i> ≤ 18<i>T</i> ≤ 18 · 112 · 4 = 8,064.</strong></div>
+</section>
+<section id="s5">
+<div class="rule"><span>CONWAY 99</span><span>MISSING VERTICES &nbsp; / &nbsp; 5</span></div>
+<h2>4. A repetition costs too much</h2>
+<p>Fix a full vertex <i>x</i>. Measure distances in the original graph <i>G</i>. A vertex at distance two from <i>x</i> has two common neighbours with <i>x</i>, its <em>parents</em>. They cannot be mates since their edge would then have two common neighbours. Different vertices at distance two have different parent pairs, as each pair already has <i>x</i> as one common neighbour.</p>
+<h3>One faithful neighbourhood would suffice</h3>
+<p>Suppose the fourteen neighbours of <i>x</i> have distinct images. Then they map bijectively onto the neighbours of <i>f</i>(<i>x</i>), carrying the seven matched edges bijectively to the seven target edges. Each surviving vertex at distance two must map to <i>f</i>(<i>x</i>) or to the other common neighbour of its parents’ images. Both options lie outside the open neighbourhood of <i>f</i>(<i>x</i>), since no vertex in a matching is adjacent to two others there.</p>
+<p>The first option is impossible. Each such vertex had twelve neighbours at distance two from <i>x</i>, so some survive, and their images all lie outside that open neighbourhood. The other options are distinct for distinct parent pairs. Thus the map would be one-to-one everywhere.</p>
+<h3>Count the pairs of neighbours with equal images</h3>
+<p>Suppose now that a repetition occurs. At any full <i>x</i> let <i>a</i><sub>j</sub> count source edges of the matching going to target edge <i>j</i>, for 1 ≤ <i>j</i> ≤ 7. Write <i>P</i><sub>j</sub> for the sum of the vectors at its target endpoints. By the neighbour sum in §3, <i>M</i><sub>x</sub> = ∑(<i>a</i><sub>j</sub> − 1)<i>P</i><sub>j</sub>. The pair sums have squared norm 40 and mutual product 4. Since ∑ <i>a</i><sub>j</sub> = 7,</p>
+<div class="eq">‖<i>M</i><sub>x</sub>‖² = 36 ∑ (<i>a</i><sub>j</sub> − 1)² = 36 ∑ <i>a</i><sub>j</sub>(<i>a</i><sub>j</sub> − 1).</div>
+<p>The last sum counts unordered pairs with equal images, because each endpoint of edge <i>j</i> has <i>a</i><sub>j</sub> preimages here. Every full vertex costs at least 72 since some <i>a</i><sub>j</sub> ≥ 2.</p>
+<p>If <i>x</i> itself repeats, take <i>y</i> ≠ <i>x</i> with the same image. At least 14 − 4 − 2 = 8 surviving neighbours of <i>y</i> are at distance two from <i>x</i>. Each has two surviving parents with equal images, since its image is adjacent to <i>f</i>(<i>x</i>). The eight pairs are distinct, so the sum counts at least eight. Thus <i>x</i> costs at least 36 · 8 = 288.</p>
+<p>We count 39 full vertices at the basic rate and charge the extra cost at 27 of them.</p>
+<div class="eq"><strong><i>E</i> ≥ 39 · 72 + 27(288 − 72) = 8,640 &gt; 8,064.</strong></div>
+<p>This contradicts §3. The map is one-to-one, so §1 completes the proof.</p>
+</section>
+</main>
+</body>
+</html>

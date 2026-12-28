@@ -8,6 +8,16 @@ The question remains open. These notes explore what would have to be true if suc
 
 ## Research articles
 
+### [Extending a map of Conway’s 99-graph after four vertex deletions](https://anselan.com/conway99/notes/deletions4.html)
+
+*Andrew Buchanan and OpenAI Codex · 29 December 2026*
+
+Delete up to four vertices from a Conway graph. Map the remaining vertices into another candidate so that every edge goes to an edge. Even if we allow different vertices to have the same image, the map must extend uniquely to an isomorphism of the two original graphs.
+
+If we require distinct images from the outset, we can delete up to six vertices.
+
+[HTML source](notes/deletions4.html)
+
 ### [Choosing neighbour lists that determine Conway’s 99-graph](https://anselan.com/conway99/notes/selectedrows.html)
 
 *Andrew Buchanan and OpenAI Codex · 28 December 2026*
