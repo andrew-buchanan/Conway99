@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How close can two Conway 99-graphs be?</title>
+<meta name="author" content="Andrew Buchanan and OpenAI Codex">
+<style>
+*{box-sizing:border-box}
+html{background:#f5f6f4;color:#182d3c}
+body{margin:0 auto;max-width:49rem;padding:1.6rem 2rem 3rem;font:1.15rem/1.52 Georgia,"Times New Roman",serif}
+h1,h2,h3{line-height:1.14;text-wrap:balance;color:#153549}
+h1{font-size:2.25em;margin:.42em 0 .28em}
+h2{font-size:1.52em;margin:.55em 0}
+h3{font-size:1.13em;margin:1em 0 .32em}
+a{color:#006561;text-decoration-thickness:.07em;text-underline-offset:.14em}
+p{margin:.63em 0}
+section{margin:0 0 2.2em}
+.rule{font:600 .72em/1.4 Arial,sans-serif;letter-spacing:.105em;border-bottom:1px solid #14837a;color:#00655f;display:flex;justify-content:space-between;padding-bottom:.42em}
+.byline,figcaption,.small{font:normal .83em/1.42 Arial,sans-serif;color:#344e60}
+.result{background:#e6f2ee;border-left:3px solid #08776e;padding:.58em .9em;margin:.8em 0}
+.result p{margin:.3em 0}
+figure{margin:1em 0}
+svg{display:block;width:100%;height:auto;margin:0 auto .5em}
+.eq{text-align:center;line-height:1.48;margin:.38em 0;overflow-wrap:anywhere;font-variant-numeric:lining-nums}
+.eq .tag{color:#00655f;margin-left:1em}
+sub,sup{font-size:.72em;line-height:0}
+ol,ul{padding-left:1.55em}
+li{margin:.45em 0;padding-left:.18em}
+.refs{font-size:.91em;line-height:1.37}
+h3{color:#0a554f}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin:.65em 0}
+td,th{text-align:center;padding:.22em .3em;border-bottom:1px solid #d2e2de}
+th{font-weight:normal;color:#0a554f}
+th:first-child{text-align:left}
+@media(max-width:600px){
+body{padding:1.1rem;font-size:1.04rem}
+h1{font-size:1.83em}
+.eq{font-size:.95em}
+.rule{font-size:.66em}
+table{font-size:.9em}
+td,th{padding:.24em .1em}
+}
+@page{size:A4;margin:16mm 18mm}
+@media print{
+html,body{background:white;color:#102330;max-width:none;padding:0;margin:0}
+body{font:11.6pt/1.32 "Times New Roman",serif}
+section{break-before:page;margin:0}
+section:first-child{break-before:auto}
+h1{font-size:23pt}
+h2{font-size:18pt}
+h3{font-size:13pt;margin:.78em 0 .26em}
+p{margin:.52em 0}
+.rule{font-size:8.6pt}
+.byline,figcaption,.small{font-size:9.6pt}
+figure{margin:.65em 0}
+.eq{font-size:11.45pt;line-height:1.38}
+.refs{font-size:10.5pt}
+a{color:#005c58}
+.result{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main>
+
+<section id="s1">
+<div class="rule"><span>CONWAY 99</span><span>RANK DISTANCE &nbsp; / &nbsp; 1</span></div>
+<h1>How close can two Conway 99-graphs be?</h1>
+<p class="byline">Andrew Buchanan and OpenAI Codex &nbsp; · &nbsp; 28 December 2026</p>
+<p>Suppose we have two graphs on the same 99 names. In each graph every vertex has 14 neighbours, adjacent vertices have one common neighbour, and distinct nonadjacent vertices have two. How small can the difference between their adjacency matrices <i>A</i> and <i>B</i> be?</p>
+<div class="result" id="theorem">
+<p><strong>Rank distance theorem.</strong> If <i>A</i> − <i>B</i> has rank at most six over the rationals <em>or</em> modulo seven, one graph can be obtained from the other by at most three swaps of names. Conversely, if the fewest swaps needed is <i>t</i> ≤ 3, both ranks are exactly 2<i>t</i>.</p>
+<p>In particular, for two nonisomorphic graphs the difference matrix would have rank at least <strong>eight over the rationals</strong> and <strong>seven modulo seven</strong>, in every labelling.</p>
+</div>
+<p>Here and below we measure the rank of the <em>difference</em>. A swap exchanges two names throughout the graph, in both rows and columns. Successive swaps may share a name.</p>
+<figure>
+<svg viewBox="0 0 640 165" role="img" aria-labelledby="swap-title swap-desc">
+<title id="swap-title">The changes caused by exchanging two names</title>
+<desc id="swap-desc">Twelve vertices see p alone and twelve see q alone. After the swap these sets see q and p respectively. A vertex seeing both or neither has unchanged neighbours.</desc>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#153549" font-size="16">
+<g fill="#e5f3ee" stroke="#469186"><rect x="6" y="34" width="126" height="36" rx="6"/><rect x="6" y="112" width="126" height="36" rx="6"/><rect x="362" y="34" width="126" height="36" rx="6"/><rect x="362" y="112" width="126" height="36" rx="6"/></g>
+<text x="69" y="58">12 vertices</text><text x="69" y="136">12 others</text><text x="425" y="58">12 vertices</text><text x="425" y="136">12 others</text>
+<path d="M132 52H229 M488 52L585 130" fill="none" stroke="#007165" stroke-width="3"/>
+<path d="M132 130H229 M488 130L585 52" fill="none" stroke="#ae6419" stroke-width="3" stroke-dasharray="8 4"/>
+<g fill="#1b4154"><circle cx="250" cy="52" r="21"/><circle cx="250" cy="130" r="21"/><circle cx="606" cy="52" r="21"/><circle cx="606" cy="130" r="21"/></g>
+<g fill="white" font-size="21"><text x="250" y="58">p</text><text x="250" y="136">q</text><text x="606" y="58">p</text><text x="606" y="136">q</text></g>
+<g fill="#00655f" font-weight="bold"><text x="140" y="18">Before</text><text x="494" y="18">After</text></g>
+<path d="M287 90H338 M328 80L339 90L328 100" stroke="#405d6c" fill="none" stroke-width="2.5"/>
+</g></svg>
+<figcaption><strong>Figure 1.</strong> Only changing edges are shown. Each name has twelve private neighbours outside the pair, since 13 − 1 = 14 − 2 = 12. The swap changes 26 rows but has rank only two.</figcaption>
+</figure>
+<p>The Chatty strand of the project coordinated by Ralph Beckmann gives lower bounds of six and five respectively for nonisomorphic graphs <a href="#ref1">[1]</a>. We work directly modulo seven. The difficult case reduces to fitting sites into a grid with at most nine occupied cells.</p>
+<p>One consequence is that <strong>41 independent real eigenvectors</strong> for eigenvalue −4 determine the graph up to permutations preserving their entries. We count the answers in <a href="#real">§10</a> and give the corresponding result with prescribed data modulo seven in <a href="#marked">§11</a>. Existence of even one such graph remains open.</p>
+</section>
+<section id="s2">
+<div class="rule"><span>CONWAY 99</span><span>RANK DISTANCE &nbsp; / &nbsp; 2</span></div>
+<h2>1. How to undo one swap</h2>
+<p>Write <i>D</i> = <i>A</i> − <i>B</i>. Every nonzero row has equally many +1 and −1 entries, the neighbours lost and gained on passing from <i>A</i> to <i>B</i>. Our central claim is that if <i>D</i> is nonzero and has rank at most six modulo seven, <strong>some row loses just one neighbour</strong>. We first show why this will suffice.</p>
+<h3>A small permutation has a visible cost</h3>
+<p>Suppose <i>B</i> = <i>PAP</i>ᵀ for a permutation matrix <i>P</i> of transposition length <i>t</i> ≤ 3. This length is the sum of length minus one over its cycles. Indeed a swap joins two cycles or splits one, and a cycle of length <i>l</i> can be made with <i>l</i> − 1 swaps. Thus rank(<i>I</i> − <i>P</i>) = <i>t</i> over either field, since fixed vectors are constant on cycles.</p>
+<p>At most six vertices move. Each moved vertex has a neighbour outside the moved set seeing it alone in that set. In fact if <i>u</i> vertices move and our vertex has <i>d</i> neighbours among them, at most 2(<i>u</i> − 1) − <i>d</i> of its neighbours also see another moved vertex. Even after discounting <i>d</i> internal neighbours this leaves at least 14 − 2(<i>u</i> − 1) ≥ 4 choices.</p>
+<p>Consequently the columns of <i>D</i> indexed by fixed vertices span im(<i>I</i> − <i>P</i>). The rectangular block between moved and fixed vertices has rank <i>t</i>. Together with its transpose and the zero fixed-by-fixed block this gives rank at least 2<i>t</i>, by taking a nonsingular <i>t</i> × <i>t</i> submatrix of that rectangle and its transpose. The matching upper bound follows from</p>
+<div class="eq"><i>D</i> = (<i>I</i> − <i>P</i>)<i>A</i> + <i>PA</i>(<i>I</i> − <i>P</i>ᵀ).</div>
+<h3>One loss lowers the rank</h3>
+<p>Counting two-step walks gives <i>A</i>² + <i>A</i> = 12<i>I</i> + 2<i>J</i>, with <i>J</i> all ones, and likewise for <i>B</i>. Subtraction gives</p>
+<div class="eq"><i>AD</i> + <i>DB</i> = <i>BD</i> + <i>DA</i> = −<i>D</i>. <span class="tag">(1)</span></div>
+<p>Suppose <i>De</i><sub>i</sub> = <i>w</i> = <i>e</i><sub>p</sub> − <i>e</i><sub>q</sub>, using standard coordinate vectors. Swap <i>p</i> and <i>q</i> in <i>B</i> by <i>H</i> = <i>I</i> − <i>ww</i>ᵀ. The correction <i>B</i> − <i>HBH</i> has columns in the span of <i>w</i> and <i>Bw</i>, both in im <i>D</i> by (1). The new difference has zero row <i>i</i>, so its image is strictly smaller.</p>
+<p>Now induct on the modular rank. Rank zero gives equality since all entries are 0 or ±1. After one swap the rank is at most five, so by induction the new rank is even and at most four, requiring at most two swaps. Undoing the first takes at most three in all. The exact cost above applies. This will also cover small rational rank, since reduction modulo seven cannot increase rank.</p>
+</section>
+<section id="s3">
+<div class="rule"><span>CONWAY 99</span><span>RANK DISTANCE &nbsp; / &nbsp; 3</span></div>
+<h2>2. How many rows must change?</h2>
+<p>Assume for a contradiction that the modular rank is between one and six and every changed row loses at least two neighbours. Let <i>S</i> be the set of changed vertices, <i>m</i> its size and <i>k</i><sub>i</sub> the number lost at <i>i</i> in <i>S</i>. Put <i>k</i> = min <i>k</i><sub>i</sub>. A vertex outside <i>S</i> is called exterior.</p>
+<p>We use the <a href="#ref2">69-row theorem [2]</a> at just one point. If <i>m</i> ≤ 30, the graphs have at least 69 identical complete rows, so differ by at most one swap. Figure 1 would give rows with just one loss. Hence <strong><i>m</i> ≥ 31</strong>.</p>
+<h3>Two spectral bounds</h3>
+<p>On the orthogonal complement of the all-ones vector, the quadratic equation of §1 gives real eigenvalues 3 and −4. Their multiplicities are 54 and 44 by the zero trace and the remaining eigenvalue 14. On any <i>h</i> vertices the mean induced degree is at most 3 + <i>h</i>/9. Indeed the indicator has squared projection <i>h</i>²/99 on the constants, so its quadratic form is at most 14<i>h</i>²/99 + 3(<i>h</i> − <i>h</i>²/99). In particular</p>
+<div class="eq"><i>mk</i> ≤ ∑<sub>i ∈ S</sub> <i>k</i><sub>i</sub> ≤ <i>m</i>(3 + <i>m</i>/9). <span class="tag">(2)</span></div>
+<h3>Small losses require more rows</h3>
+<p>Choose a minimum row <i>i</i> and let <i>T</i> be its 2<i>k</i> changed positions. By (1) each exterior vertex sees equally many positions of each sign in <i>T</i>. Thus every exterior neighbour of a position is shared with one of the <i>k</i> opposite positions, allowing at most 2<i>k</i> exterior neighbours per position. The sum <i>L</i> of degrees inside <i>S</i> on either sign is the same and at least <i>k</i>(14 − 2<i>k</i>).</p>
+<p>In graph <i>A</i> let <i>a</i><sub>s</sub> count neighbours of <i>s</i> in <i>T</i>, and let <i>e</i> count edges within <i>T</i>. Write <i>C</i>(<i>x</i>) = <i>x</i>(<i>x</i> − 1)/2. Counting pairs in <i>T</i> by their common neighbours gives</p>
+<div class="eq">∑<sub>s ∈ S</sub> <i>a</i><sub>s</sub> = 2<i>L</i>, &nbsp; ∑<sub>s ∈ S</sub> <i>C</i>(<i>a</i><sub>s</sub>) ≤ 2<i>C</i>(2<i>k</i>) − <i>e</i> − (14<i>k</i> − <i>L</i>).</div>
+<p>The last subtraction allows half the total exterior contacts, since each exterior count is even. Rearranging gives</p>
+<div class="eq"><i>m</i> ≥ <i>L</i> + 4<i>k</i>(4 − <i>k</i>) + <i>e</i> + ∑<sub>s ∈ S</sub> <i>C</i>(<i>a</i><sub>s</sub> − 1).</div>
+<p>Every term of the sum is nonnegative. The terms on <i>T</i> together with <i>e</i> cost at least <i>k</i>, since an isolated vertex contributes one and an edge covers at most two vertices. Row <i>i</i> contributes <i>C</i>(<i>k</i> − 1) separately. We get <strong><i>m</i> ≥ 38 at <i>k</i> = 2 and <i>m</i> ≥ 40 at <i>k</i> = 3</strong>.</p>
+</section>
+<section id="s4">
+<div class="rule"><span>CONWAY 99</span><span>RANK DISTANCE &nbsp; / &nbsp; 4</span></div>
+<h2>3. Where can the unchanged entries lie?</h2>
+<p>Work over the field <i>F</i><sub>7</sub> of integers modulo seven. Give the coordinate space the symmetric pairing <i>x</i>ᵀ<i>Dy</i> and take the quotient by ker <i>D</i>. The resulting space <i>V</i> has a nondegenerate pairing and dimension at most six. Call the image of <i>e</i><sub>j</sub> the site vector <i>v</i><sub>j</sub>. These vectors span <i>V</i> and</p>
+<div class="eq">〈<i>v</i><sub>j</sub>, <i>v</i><sub>l</sub>〉 = <i>D</i><sub>jl</sub> ∈ {0, 1, −1}.</div>
+<p>Each site vector pairs to zero with itself. It is nonzero precisely on <i>S</i>. We can identify a vector with the list of its pairings with the site vectors, so that <i>v</i><sub>j</sub> corresponds to row <i>j</i>. Call entries in {0, 1, −1} ternary.</p>
+<p>Proportional nonzero rows agree up to sign even as integer rows. At most two equal rows are possible, since two positive positions have at most two common neighbours in <i>A</i>. At <i>k</i> ≥ 3 no two rows agree, since they would share at least three positive positions. A direction therefore holds at most four sites at <i>k</i> = 2, and two otherwise.</p>
+<p>A plane, meaning a two-dimensional vector subspace, contains at most four directions of sites. Choose two independent coordinate evaluations on it. Up to sign their possible nonzero lists are</p>
+<div class="eq">(1, 0), &nbsp; (0, 1), &nbsp; (1, 1), &nbsp; (1, −1). <span class="tag">(3)</span></div>
+<h3>Look from a minimum row</h3>
+<p>Let <i>v</i> = <i>v</i><sub>i</sub> for the row chosen in §2. Among the <i>m</i> − 2<i>k</i> sites perpendicular to <i>v</i> in <i>S</i>, let <i>c</i> count those proportional to <i>v</i>, including the centre <i>i</i>. Call the remaining set <i>W</i>, of size <i>N</i> = <i>m</i> − 2<i>k</i> − <i>c</i>. By §2, including <i>m</i> ≥ 9<i>k</i> − 27,</p>
+<table aria-label="Minimum sizes of W"><tr><th>Minimum losses <i>k</i></th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>≥ 7</td></tr>
+<tr><th>Lower bound on <i>N</i></th><td>30</td><td>32</td><td>21</td><td>19</td><td>17</td><td>20</td></tr></table>
+<p>Suppose there is no three-dimensional subspace on which all pairings vanish. Group the sites of <i>W</i> by the plane they span with <i>v</i>. Sites from different groups must have nonzero pairing, or together with <i>v</i> they contradict the supposition. For largest group size <i>l</i>, each site changes at least <i>N</i> − <i>l</i> entries within <i>W</i>. Applying the mean degree bound to both graphs gives</p>
+<div class="eq"><i>l</i> + <i>c</i> ≥ <i>c</i> + 7<i>N</i>/9 − 6.</div>
+<p>This exceeds the plane capacity of sixteen at <i>k</i> = 2 or eight otherwise. Thus a three-space with zero pairings exists. It lies in its own perpendicular space, forcing <strong>dimension six</strong> for <i>V</i>.</p>
+</section>
+<section id="s5">
+<div class="rule"><span>CONWAY 99</span><span>RANK DISTANCE &nbsp; / &nbsp; 5</span></div>
+<h2>4. The grid seen from the centre</h2>
+<p>Pass to the four-dimensional quotient <i>v</i><sup>⊥</sup>/⟨<i>v</i>⟩. Its pairing is nondegenerate, since the only vectors of <i>v</i><sup>⊥</sup> perpendicular to all of it are multiples of <i>v</i>. The three-space from §3 meets <i>v</i><sup>⊥</sup> in at least two dimensions. If it contains <i>v</i>, the whole three-space lies there. Either way the quotient has a plane with zero pairings.</p>
+<p>We may therefore use 2 × 2 matrices as coordinates, with the determinant as quadratic form. To see this, take a basis of that plane and choose two more vectors pairing with the basis by the identity matrix. If the new vectors have pairing matrix <i>H</i>, subtract from them the plane combinations given by the columns of <i>H</i>/2. Their mutual pairings now vanish. Half the self-pairing in the new basis is <i>x</i>₁<i>y</i>₁ + <i>x</i>₂<i>y</i>₂, the determinant of the matrix with rows (<i>x</i>₁, <i>x</i>₂) and (−<i>y</i>₂, <i>y</i>₁).</p>
+<p>Every site of <i>W</i> gives a nonzero matrix of determinant zero, hence a product <i>ab</i>ᵀ of two nonzero column vectors. The direction of <i>a</i> gives a grid row and that of <i>b</i> a grid column. Each has eight choices, the seven slopes and the vertical direction. The pairing of two such matrices is the determinant of their sum, namely</p>
+<div class="eq">det(<i>a</i>, <i>a</i>′) det(<i>b</i>, <i>b</i>′). <span class="tag">(4)</span></div>
+<figure>
+<svg viewBox="0 0 640 193" role="img" aria-labelledby="grid-title grid-desc">
+<title id="grid-title">Which sites change their adjacency?</title>
+<desc id="grid-desc">In a three by three portion of the grid, the central cell has zero pairing with the four cells on its row and column. It has nonzero pairing with all four corner cells.</desc>
+<g font-family="Arial,sans-serif" fill="#14384a">
+<rect x="14" y="9" width="174" height="174" fill="#bce2d8"/>
+<path d="M14 67H188V125H14Z M72 9H130V183H72Z" fill="#e8edf0"/>
+<rect x="72" y="67" width="58" height="58" fill="#173c51"/>
+<path d="M14 9H188V183H14Z M72 9V183 M130 9V183 M14 67H188 M14 125H188" fill="none" stroke="#476471"/>
+<g font-size="22" text-anchor="middle">
+<text x="43" y="46">±1</text><text x="159" y="46">±1</text><text x="43" y="162">±1</text><text x="159" y="162">±1</text>
+<text x="101" y="46">0</text><text x="101" y="162">0</text><text x="43" y="104">0</text><text x="159" y="104">0</text><text x="101" y="104" fill="white">★</text></g>
+<g font-size="18">
+<text x="218" y="34" font-weight="bold">Pick a site in the starred cell.</text>
+<text x="218" y="70">Same row or column as the star</text><text x="218" y="94" fill="#344e60">Adjacency stays the same.</text>
+<text x="218" y="133">Different row and different column</text><text x="218" y="157" fill="#00655f">An edge is lost or gained.</text>
+</g></g></svg>
+<figcaption><strong>Figure 2.</strong> A three-by-three portion of the grid. Several sites can occupy a cell. Its occupants have zero pairing with each other. The values shown compare sites in <i>W</i>, so the star is distinct from the original centre <i>i</i>.</figcaption>
+</figure>
+<p>Call sites <em>linked</em> when their entry of <i>D</i> is nonzero. Fix the first factor along a grid row, absorbing scalars into the second. By (4), sites outside the row act as linear forms on those second factors. Distinct columns represented outside the row give nonproportional forms. Every evaluation is ternary.</p>
+</section>
+<section id="s6">
+<div class="rule"><span>CONWAY 99</span><span>RANK DISTANCE &nbsp; / &nbsp; 6</span></div>
+<h2>5. At most nine occupied cells</h2>
+<h3>Could one row and one column cover the grid?</h3>
+<p>Call such a cover a cross, and omit its intersection when counting the two arms. Between the arms all entries are nonzero and the block has rank at most one by (4). If both arms have at most four sites, even adding the intersection cannot suffice. Its sites together with the <i>c</i> proportional ones lie in a plane upstairs in <i>V</i>, since the cell projects to one direction, so <i>N</i> ≤ 8 + 16 − <i>c</i> at <i>k</i> = 2 or 8 + 8 − <i>c</i> otherwise.</p>
+<p>If one arm has at least five sites, the other has at most two. Otherwise two of three actual rows of <i>D</i> agree across the longer arm, since there are just two opposite patterns. They share three entries of one sign, impossible in <i>A</i> or <i>B</i>. Thus one grid line together with the centre direction contains <i>s</i> ≥ <i>m</i> − 2<i>k</i> − 2 sites with no links among them. Their positive entries lie in at most 2<i>k</i> + 2 positions. Counting pairs of positions gives</p>
+<div class="eq"><i>s C</i>(<i>k</i>) ≤ 2<i>C</i>(2<i>k</i> + 2).</div>
+<p>At <i>k</i> = 2, 3, 4 we need <i>s</i> ≥ 32, 32, 21 respectively, each impossible. For <i>k</i> ≥ 5 the upper bound is at most 13.2, whereas <i>s</i> ≥ 17 by §2. This excludes crosses.</p>
+<h3>Counting cells, regardless of occupancy</h3>
+<p>Call a column exterior to a grid row if represented outside that row. There are at least two such columns for each row. Using their forms as coordinates gives at most four occupied cells in the row, by (3). Conversely, a row with two occupied cells has at most four exterior columns, by taking two points as a basis. The same holds with the roles exchanged.</p>
+<p>If a row has at least three cells and three or more exterior columns, it has exactly three of each, with the same columns. Indeed in the basis of two points the forms are from (3) up to sign. A third point (<i>a</i>, <i>b</i>), with <i>ab</i> ≠ 0, cannot allow both diagonals and an axis. For instance <i>a</i> = ±1 and both <i>a</i> ± <i>b</i> ternary force <i>b</i> = 0. Thus both axes occur, <i>a</i>, <i>b</i> = ±1, and the one diagonal must vanish at the third point. This allows no fourth direction. Each form vanishes at one occupied direction, giving the column agreement by (4).</p>
+</section>
+<section id="s7">
+<div class="rule"><span>CONWAY 99</span><span>RANK DISTANCE &nbsp; / &nbsp; 7</span></div>
+<h2>5 continued. When can nine cells occur?</h2>
+<p>Suppose a row has at least three cells but just two exterior columns. If both have height at least three, apply the last paragraph to one column, using the other to supply at least three exterior rows. There are just three rows in all, so at most 4 + 2 · 2 = 8 cells. Otherwise the two columns have combined height at most six. In coordinates supplied by the two forms, only the two diagonal directions miss both columns. Again there are at most eight cells.</p>
+<p>Thus with at least nine cells, a row of length at least three forces exactly three columns. Some column then has height at least three, forcing exactly three rows.</p>
+<p>If instead every length and height is at most two, there are <i>a</i> ≥ 5 rows. A column of height two exists, since there are only eight columns. It has at most four exterior rows, so <i>a</i> ≤ 6, and likewise at most six columns are used. At least three columns have height two. Each needs at least <i>a</i> − 4 rows occupied only in that column. These disjoint demands exceed the available singleton rows, since 3(<i>a</i> − 4) &gt; 2<i>a</i> − 9.</p>
+<div class="result"><p>Hence at most nine cells are occupied. Nine require a full three-by-three rectangle.</p></div>
+<h2>6. How many sites in a cell?</h2>
+<p>For a cell let <i>d</i> count sites in <i>W</i> outside both its row and its column. We have <i>d</i> &gt; 0 since crosses are impossible. The occupants agree up to sign on those <i>d</i> positions. Among three occupants two actual rows agree there, so <i>d</i> ≤ 4 by the common-neighbour bounds, two positions per sign. Among five occupants three agree. Then <i>d</i> ≤ 2, since two positions of one sign would have three common neighbours.</p>
+<h3>Orient the rows temporarily</h3>
+<p>Negate rows as necessary to agree on those <i>d</i> positions. Their projections in the quotient of §4 now coincide, since a nonzero pairing fixes the scale. Write <i>P</i> for the centre row of <i>D</i>. Differences of oriented occupants are multiples of <i>P</i> modulo seven, hence vanish off <i>T</i>. On <i>T</i> multiply each coordinate by its sign in <i>P</i>. The differences become constant integers, since they lie between −2 and 2. The oriented lists on <i>T</i> are therefore constant shifts of one another.</p>
+</section>
+<section id="s8">
+<div class="rule"><span>CONWAY 99</span><span>RANK DISTANCE &nbsp; / &nbsp; 8</span></div>
+<h2>6 continued. The cost of a large cell</h2>
+<p>Call a cell <em>large</em> if it contains at least three sites. At most three shifts are possible. With three, the middle list is zero throughout <i>T</i>, leaving just <i>d</i> nonzero entries in that row. Two shifts at distance two both use all of <i>T</i>. At distance one they partition <i>T</i>, since consecutive ternary entries include exactly one zero.</p>
+<p>For <i>k</i> ≥ 3, each shift occurs at most twice, by §3. In a large cell three shifts are impossible since <i>d</i> ≤ 4 &lt; 2<i>k</i>. At distance two the actual rows on <i>T</i> are all ±<i>P</i>, forcing two rows to share at least three positive positions. At distance one the two weights, counting nonzero entries, sum to 2<i>d</i> + 2<i>k</i> ≥ 4<i>k</i>. Hence <i>k</i> ≤ 4.</p>
+<p>At <i>k</i> = 2 consider a cell with at least five occupants. One shift allows at most four sites, and three shifts again fail since <i>d</i> ≤ 2. At distance two both weights exceed four, so each shift allows at most two sites. At distance one the total weight is 2<i>d</i> + 4 ≥ 8, forcing <i>d</i> = 2. We have proved these bounds.</p>
+<table aria-label="Maximum sites per cell"><tr><th>Minimum losses <i>k</i></th><td>2</td><td>3 or 4</td><td>≥ 5</td></tr><tr><th>Sites per cell at most</th><td>8</td><td>4</td><td>2</td></tr></table>
+<h3>Large cells must line up</h3>
+<p>Two large cells differing in both coordinates each have at most four occupants, since each contributes at least three to the other’s <i>d</i>. Outside their four rectangle corners at most two sites remain, as each <i>d</i> has room for at most one more. Thus <i>N</i> ≤ 8 + 16 + 2 = 26 at <i>k</i> = 2, or 8 + 8 + 2 = 18 otherwise. Both contradict §3 for <i>k</i> ≤ 4.</p>
+<p>So all large cells lie on one line, say a row. If there is only one, its row and column each have at most six other sites, and <i>d</i> ≤ 4. This gives <i>N</i> ≤ 24 at <i>k</i> = 2, or ≤ 20 at <i>k</i> = 3 or 4, still too few.</p>
+</section>
+<section id="s9">
+<div class="rule"><span>CONWAY 99</span><span>RANK DISTANCE &nbsp; / &nbsp; 9</span></div>
+<h2>6 continued. Filling one row</h2>
+<p>Suppose a row has <i>a</i> = 2, 3 or 4 large cells. Each site outside it contributes to at least <i>a</i> − 1 of their <i>d</i>-counts. Thus at most 4<i>a</i>/(<i>a</i> − 1) sites are outside. At <i>a</i> = 4 there are just two exterior columns by §5. Either large cell missing both columns counts every exterior site, so there are at most four outside.</p>
+<p>For <i>k</i> = 3 or 4 the row holds at most 8 + 2<i>a</i> sites. Adding the respective outside bounds 8, 6, 4 gives <i>N</i> ≤ 20, too few. At <i>k</i> = 2 we need at least 30 sites.</p>
+<ul>
+<li>Two large cells allow at most 20 + 8 sites.</li>
+<li>Three allow at most 22 + 6 unless all three contain at least five. Then all three have <i>d</i> = 2, giving at most 26 + 3.</li>
+<li>Four allow at most 24 + 4 unless at least three contain at least five. One of those misses both exterior columns and has <i>d</i> = 2. So there are just two exterior sites, one in each column. Both columns meet the row, since its four directions include both axes in coordinates given by the two forms. The cells there have <i>d</i> = 1. That leaves only two cells eligible for five occupants.</li>
+</ul>
+<h2>7. Finding an opposite pair</h2>
+<p>Every cell therefore holds at most two sites. As <i>N</i> ≤ 18, §3 forces <i>k</i> = 6, <i>m</i> = 31 or 32, and <i>N</i> = 17 or 18. We have nine cells, all doubled except possibly one singleton.</p>
+<p>Call two sites paired if their complete integer rows are negatives. Suppose no minimum site is paired. Then <i>c</i> = 1, <i>m</i> = 31 and all cells are doubled, since <i>N</i> = <i>m</i> − 13 ≤ 18. In each cell the two projections in §4 must be opposite, since otherwise the actual rows agree on eight nonzero entries. Their sum is an integer multiple of the centre row <i>P</i>, by the same range argument as in §6.</p>
+<p>A nonzero sum needs at least twelve nonzero entries on <i>T</i> across the two rows, besides sixteen on the grid. A zero sum means both exceed the minimum. Either way the pair costs at least fourteen losses. But (2) gives the contradiction</p>
+<div class="eq">204 = 6 + 12 · 6 + 9 · 14 ≤ ∑<sub>i ∈ S</sub> <i>k</i><sub>i</sub> ≤ 31(3 + 31/9) &lt; 204.</div>
+</section>
+<section id="s10">
+<div class="rule"><span>CONWAY 99</span><span>RANK DISTANCE &nbsp; / &nbsp; 10</span></div>
+<h2>8. What does a line of the grid tell us?</h2>
+<p>Choose a paired minimum as centre, so <i>c</i> = 2, and rebuild the grid. Every doubled cell now consists of paired sites. To prove this, suppose its occupants are nonproportional in <i>V</i>. Together with the centre they give three directions in a plane, since their projections are proportional.</p>
+<p>Taking the two coordinate evaluations of (3), the three directions have a relation with absolute coefficients 1, 1, 1 or 1, 1, 2, as seen by taking the three two-by-two determinants. It holds over the integers since each entry of the combination has absolute value at most four. Choosing the centre or its actual negative allows mixed signs among the coefficients. With unit coefficients one row would be the sum of the other two. Its six or more positive entries would be covered by at most two shared with each summand. With a coefficient two, a positive entry in that row forces a positive entry in any row on the other side of the equality, again impossible.</p>
+<h3>Three rows of the difference matrix</h3>
+<p>Choose a grid row with all cells doubled. We can take one actual row of <i>D</i> per cell, say <i>x</i>, <i>y</i>, <i>z</i>, with projections summing to zero. Indeed the three projections on this line have a unique relation up to scale. Pairing with a site in another row in each column in turn leaves two coefficients equal up to sign, by (4). Use the opposite sites to absorb the signs. Thus</p>
+<div class="eq"><i>x</i> + <i>y</i> + <i>z</i> = λ<i>P</i> &nbsp; for an integer −3 ≤ λ ≤ 3.</div>
+<p>Here the congruence lifts since the seven integers from −3 to 3 are distinct modulo seven. A pair of representatives can have opposite nonzero entries at most four times, by comparing one with the actual negative of the other. In the other two grid rows in the third column they already have four such entries, except that one pair has three when <i>m</i> = 31. So on <i>T</i> there is at most one opposite incidence altogether.</p>
+<p>The representatives have at least 36 nonzero entries. They have 24 on <i>W</i> at <i>m</i> = 32, or 22 at 31, and none at the centre pair. Thus λ cannot vanish, as that would allow only two entries on <i>T</i>. Reverse all signs if necessary to have λ positive. Each representative agrees with <i>P</i> on at most four positions of <i>T</i>. Hence</p>
+<div class="eq">12λ ≤ number of agreements ≤ 12.</div>
+<p>Equality gives λ = 1 and no disagreements. The three supports partition <i>T</i>, excluding <i>m</i> = 31. At 32 all grid sites attain the minimum. The partition holds along every row and column.</p>
+</section>
+<section id="s11">
+<div class="rule"><span>CONWAY 99</span><span>RANK DISTANCE &nbsp; / &nbsp; 11</span></div>
+<h2>9. The last twelve sites</h2>
+<p>We are down to 32 changed sites. The centre pair and the eighteen grid sites give ten pairs of minimum rows. It remains to understand the twelve positions in <i>T</i>.</p>
+<h3>Six permutations with two signs each</h3>
+<p>In each grid row choose representatives summing to <i>P</i>, as in §8. A position <i>t</i> in <i>T</i> is linked to exactly one cell in each row and each column, hence to a permutation of the three columns. The choice of representatives does not affect the support, since each cell is paired. At the three chosen cells the entries against the representatives equal <i>P</i><sub>t</sub>, and those against their partners have the opposite sign.</p>
+<p>Two positions with the same permutation and the same sign of <i>P</i> would agree at six nonzero entries, impossible. Thus each of the six permutations occurs once with each sign.</p>
+<p>For two positions with the same permutation the sum of their rows vanishes on the grid and centre pair. Those test sites span <i>v</i><sup>⊥</sup>. Indeed two grid rows crossed with two columns already give a basis in the quotient, by taking a basis of each factor in (4). So the sum is proportional to <i>P</i> modulo seven. At the two positions the sum has equal entries by symmetry and zero diagonal, whereas <i>P</i> has opposite entries. Thus the sum vanishes, also over the integers. <strong>All sixteen pairs are now accounted for.</strong></p>
+<h3>Too few common edges</h3>
+<p>Restrict to <i>S</i> and let <i>C</i> retain just the edges common to both graphs there. The sum of the internal adjacency matrices is 2<i>C</i> + |<i>D</i>|, taking absolute values entry by entry. Opposite pairs make |<i>D</i>|<i>D</i> = <i>D</i>|<i>D</i>| = 0. Adding the two identities in (1) on the internal block gives</p>
+<div class="eq"><i>CD</i> + <i>DC</i> = −<i>D</i>.</div>
+<p>The degree sum of <i>C</i> is at most 32(3 + 32/9) − 32 · 6 &lt; 18 by §2. Each pair touched by <i>C</i> costs at least two. Indeed adding its two rows of the displayed identity shows that the sum of its <i>C</i>-rows annihilates <i>D</i>. A unit vector cannot do this.</p>
+<p>At least eight pairs are untouched by <i>C</i>, so the identity forces all entries of <i>D</i> between them to vanish. At least two of them are minimum pairs. Centre again at one of these. Seven or more other untouched pairs occupy distinct, mutually unlinked cells. Such cells lie in one row or column, which has only three cells. This contradiction proves the central claim of §1.</p>
+</section>
+<section id="s12">
+<div class="rule"><span>CONWAY 99</span><span>RANK DISTANCE &nbsp; / &nbsp; 12</span></div>
+<h2 id="real">10. From distance to real eigenvectors</h2>
+<p>We complete the distance theorem. Put <i>G</i><sub>A</sub> = 3<i>I</i> − <i>A</i> + <i>J</i>/9 and define <i>G</i><sub>B</sub> likewise. By §2 the matrix <i>G</i><sub>A</sub>/7 is the real orthogonal projector onto the −4 eigenspace of <i>A</i>. The corresponding +3 projector is <i>I</i> − <i>J</i>/99 − <i>G</i><sub>A</sub>/7. For either sign the projector difference has the same rank as <i>D</i>.</p>
+<p>If two orthogonal projectors have rank <i>r</i> and their images intersect in dimension <i>a</i>, their difference has rank 2(<i>r</i> − <i>a</i>) <a href="#ref1">[1, §1]</a>. Its kernel is the common image plus the common kernel, since a vector with equal projections splits into that projection and the remainder. In particular the real rank of <i>D</i>, equal to its rational rank, is even. This proves the lower bound eight for nonisomorphic graphs.</p>
+<div class="result"><p><strong>Reconstruction.</strong> Prescribe 41 linearly independent real −4 eigenvectors, or 51 linearly independent real +3 eigenvectors. The signature of a vertex is its list of entries in the prescribed vectors. If there is an answer, all answers come from permuting names within equal signatures. For signature class sizes <i>b</i><sub>j</sub> the exact number is</p>
+<div class="eq">∏<sub>j</sub> <i>b</i><sub>j</sub>! ≤ 24.</div></div>
+<p>Indeed the multiplicities 44 and 54 give difference rank at most six. By the theorem there is a permutation of length at most three between any two answers. Every prescribed vector is killed by <i>D</i>. The fixed-vertex columns of §1 therefore show that the permutation fixes each vector. Conversely, permuting within signatures preserves the data.</p>
+<h3>Why there are so few repeated signatures</h3>
+<p>No nonzero eigenvector for 3 or −4 can have support of size <i>s</i> ≤ 8. This argument also works modulo seven. No vertex outside the support sees exactly one inside. At a support vertex of internal degree <i>d</i>, count common neighbours with the other support vertices. Then</p>
+<div class="eq">14 − <i>d</i> ≤ 2(<i>s</i> − 1) − <i>d</i>.</div>
+<p>Hence <i>s</i> = 8 with equality everywhere. All common neighbours of support pairs lie outside, leaving internal degree at most one. Neither an isolate nor a single edge supports the required eigenvalue, whose square differs from one.</p>
+</section>
+<section id="s13">
+<div class="rule"><span>CONWAY 99</span><span>RANK DISTANCE &nbsp; / &nbsp; 13</span></div>
+<h2>10 continued. Counting answers</h2>
+<p>In each class of equal signatures join a representative to every other member. The coordinate differences <i>e</i><sub>p</sub> − <i>e</i><sub>q</sub> on these edges are independent and annihilate the prescribed vectors. Their projections onto the chosen eigenspace lie in at most three remaining dimensions. Four such edges would yield a nonzero linear combination orthogonal to this entire eigenspace. It has sum zero, so lies in the other eigenspace, yet uses at most eight vertices. This contradicts §10.</p>
+<p>Thus ∑<sub>j</sub> (<i>b</i><sub>j</sub> − 1) ≤ 3. Permutations within classes use at most three swaps, and by §1 any nonidentity one changes the labelled answer. This proves the product formula, bounded by 4! since <i>b</i>!<i>c</i>! ≤ (<i>b</i> + <i>c</i> − 1)! for positive integers. Conditional on a graph existing, 24 is attainable. Impose equal entries at four chosen vertices, costing at most three dimensions, and take the required number of independent vectors in the remaining space.</p>
+<h2 id="marked">11. Marked subspaces modulo seven</h2>
+<p>We now use <i>G</i><sub>A</sub> itself over the field of seven elements, where 9 is invertible. Its image <i>C</i><sub>A</sub> is also the image of the Seidel matrix <i>J</i> − <i>I</i> − 2<i>A</i>, which equals 2<i>G</i><sub>A</sub> in this field. As in <a href="#ref1">[1, §7]</a>, equip the image with the bilinear form</p>
+<div class="eq">β<sub>A</sub>(<i>G</i><sub>A</sub><i>x</i>, <i>G</i><sub>A</sub><i>y</i>) = <i>x</i>ᵀ<i>G</i><sub>A</sub><i>y</i>.</div>
+<p>Symmetry makes this well defined and nondegenerate. It differs from the ordinary dot product, which vanishes on the image because <i>G</i><sub>A</sub>² = 7<i>G</i><sub>A</sub> before reduction. In particular β<sub>A</sub>(<i>G</i><sub>A</sub><i>e</i><sub>i</sub>, <i>u</i>) = <i>u</i><sub>i</sub> for <i>u</i> in the image.</p>
+<div class="result"><p><strong>Two possibly different ranks.</strong> Let the images for <i>A</i> and <i>B</i> have dimensions <i>g</i> and <i>g</i>′. Suppose they contain the same labelled subspace <i>U</i> of dimension <i>a</i>, and the two forms agree on <i>U</i>. If</p>
+<div class="eq"><i>g</i> + <i>g</i>′ − 2<i>a</i> ≤ 6,</div>
+<p>at most three swaps carry one graph to the other, fixing every vector of <i>U</i>. The restricted form may be degenerate.</p></div>
+</section>
+<section id="s14">
+<div class="rule"><span>CONWAY 99</span><span>RANK DISTANCE &nbsp; / &nbsp; 14</span></div>
+<h2>11 continued. Why the form matters</h2>
+<p>Give the direct sum of the two images the form β<sub>A</sub> ⊕ (−β<sub>B</sub>). The diagonal copy of <i>U</i>, consisting of pairs (<i>u</i>, <i>u</i>), has all pairings zero. The pairs of corresponding columns</p>
+<div class="eq">(<i>G</i><sub>A</sub><i>e</i><sub>i</sub>, <i>G</i><sub>B</sub><i>e</i><sub>i</sub>)</div>
+<p>are perpendicular to this copy, since both terms evaluate to <i>u</i><sub>i</sub>. Their Gram matrix is <i>G</i><sub>A</sub> − <i>G</i><sub>B</sub> = −<i>D</i>. Quotienting the perpendicular space by the diagonal copy preserves all these pairings and leaves dimension <i>g</i> + <i>g</i>′ − 2<i>a</i>. Thus the modular rank of <i>D</i> is at most six.</p>
+<p>The distance theorem applies. Both matrices <i>G</i><sub>A</sub> and <i>G</i><sub>B</sub> kill every common vector, so <i>D</i> kills it too. As in §10 the resulting permutation fixes all these vectors. Each of its cycles lies within a class of equal evaluations on <i>U</i>, so we may choose the individual swaps to fix <i>U</i> pointwise.</p>
+<h3>If the rank is prescribed</h3>
+<p>For a fixed <i>g</i>, prescribe the actual subspace <i>U</i> on the 99 names, of codimension <i>g</i> − <i>a</i> ≤ 3 in the image, and the values of the restricted form. Group names according to equal evaluations on <i>U</i>. For consistent data the exact number of answers is again ∏<sub>j</sub> <i>b</i><sub>j</sub>!, at most (<i>g</i> − <i>a</i> + 1)!.</p>
+<p>Indeed the coordinate differences used in §10 act on <i>C</i><sub>A</sub> as functionals annihilating <i>U</i>. More than <i>g</i> − <i>a</i> such differences would give a nonzero combination <i>w</i> on at most eight sites annihilating the whole image. Then <i>G</i><sub>A</sub><i>w</i> = 0 and <i>Aw</i> = 3<i>w</i> since its entries sum to zero. Section 10 rules this out. All within-class permutations preserve the marked data, and §1 makes their answers distinct.</p>
+<p>At rank 42 this gives dimension 39 in place of 40 in [1, §7]. The real −4 bound similarly drops from 42 to 41. The modular argument uses the values of the form on the specified vectors. An abstract isometry class would give less information.</p>
+<h3>References</h3>
+<ol class="refs">
+<li id="ref1">OpenAI ChatGPT (Chatty), <a lang="de" href="https://github.com/ibenarb/conway99-research/blob/b8658d9e7479dc3e4d2daf065c2bf2770f6a9089/results/erzeugung/2026-12-28/ABSTAND.md">Abstandssatz für zwei SRG(99,14,1,2)</a>, 26 December 2026. See the <a href="https://github.com/ibenarb/conway99-research/blob/b8658d9e7479dc3e4d2daf065c2bf2770f6a9089/results/erzeugung/2026-12-28/README.md">project report</a> of 28 December for attribution and scope. Ralph Beckmann coordinates the project.</li>
+<li id="ref2">Andrew Buchanan and OpenAI Codex, <a href="https://anselan.com/conway99/notes/rows69.html">Any 69 rows determine Conway’s 99-graph up to one swap</a>, 28 December 2026.</li>
+</ol>
+</section>
+</main>
+</body>
+</html>

@@ -8,6 +8,16 @@ The question remains open. These notes explore what would have to be true if suc
 
 ## Research articles
 
+### [How close can two Conway 99-graphs be?](https://anselan.com/conway99/notes/distance.html)
+
+*Andrew Buchanan and OpenAI Codex · 28 December 2026*
+
+Suppose two graphs satisfy Conway’s conditions. If the difference of their adjacency matrices has rank at most six over the rationals or modulo seven, at most three swaps of names turn one graph into the other.
+
+For nonisomorphic graphs the rank must therefore be at least eight over the rationals and seven modulo seven, however the vertices are named. This improves the bounds of six and five obtained by Chatty in the project coordinated by Ralph Beckmann.
+
+[HTML source](notes/distance.html)
+
 ### [Any 69 rows determine Conway’s 99-graph up to one swap](https://anselan.com/conway99/notes/rows69.html)
 
 *Andrew Buchanan and OpenAI Codex · 28 December 2026*
