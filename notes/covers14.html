@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>At most 14 classes of closed walks in Conway’s 99-graph after filling triangles and squares</title>
+<meta name="author" content="Andrew Buchanan and OpenAI Codex">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf1f3;color:#172e42;font:18px/1.48 Georgia,"Times New Roman",serif}
+main{max-width:48rem;margin:auto}
+section{margin:1.3rem 0;background:white;padding:clamp(1rem,5vw,3.3rem)}
+header,footer,figcaption,nav,.author,table,svg,.tag{font-family:Arial,sans-serif}
+header,footer{display:flex;justify-content:space-between;gap:1em;font-size:.76em;letter-spacing:.045em;color:#28566a}
+header{padding-bottom:.6em;border-bottom:2px solid #14736f;text-transform:uppercase}
+footer{margin-top:1.6em;padding-top:.65em;border-top:1px solid #aec6cc}
+h1,h2,h3{line-height:1.15;text-wrap:balance;color:#112f49}
+h1{font-size:2.05em;margin:.55em 0 .32em}h2{font-size:1.55em;margin:.68em 0 .5em}h3{font-size:1.1em;margin:1em 0 .3em;color:#116562}
+p{margin:.58em 0}a{color:#075f79;text-underline-offset:.15em}
+.author,figcaption,nav{font-size:.85em;color:#385966}nav{line-height:1.7}
+figure{margin:1em 0}svg{width:100%;height:auto;display:block;margin:0 auto .5em}
+.box{border-left:4px solid #15746e;background:#eef7f5;padding:.7em 1em;margin:1em 0}
+.eq{font-size:1.02em;text-align:center;margin:.62em 0;line-height:1.55;font-variant-numeric:lining-nums tabular-nums}
+sub,sup{line-height:0;font-size:.73em}li{margin:.42em 0}ol,ul{padding-left:1.35em}
+table{border-collapse:collapse;width:100%;font-size:.89em;font-variant-numeric:tabular-nums;margin:.8em 0}
+th,td{text-align:right;padding:.34em .48em;border-bottom:1px solid #bed1d4}th{color:#145e61;border-bottom:2px solid}td:first-child,th:first-child{text-align:left}
+.focus{background:#eef7f5;font-weight:bold}.refs{font-size:.92em}
+@media(max-width:540px){body{font-size:16px}section{margin:0 0 .6rem}h1{font-size:1.75em}th,td{padding:.28em .18em}table{font-size:.8em}.eq{font-size:.96em}header{letter-spacing:0}.box{padding:.5em .75em}}
+@page{size:A4;margin:16mm 18mm}
+@media print{
+body{font-size:12pt;line-height:1.43;background:white}main{max-width:none}
+section{margin:0;padding:0;break-before:page;display:flex;flex-direction:column;min-height:263mm}
+section:first-child{break-before:auto}section>*{flex:none}footer{margin-top:auto}
+a{color:inherit;text-decoration:none}p{margin:.39em 0;text-wrap:pretty}h2{margin:.62em 0 .45em}h3{margin:.65em 0 .22em}
+figure,table,.box{margin:.6em 0}.eq{margin:.35em 0;line-height:1.4}ol,ul{margin:.25em 0}
+svg{max-width:156mm}.refs{font-size:11.2pt}nav{margin-top:1em}}
+</style>
+</head>
+<body>
+<main>
+<section id="p1">
+<header><span>Conway99 · Closed walks</span><span>The result</span></header>
+<h1>At most 14 classes of closed walks in Conway’s 99-graph after filling triangles and squares</h1>
+<p class="author">Andrew Buchanan and OpenAI Codex &nbsp; · &nbsp; 28 December 2026</p>
+<p>Suppose a simple undirected graph <i>G</i> on 99 vertices has degree 14 everywhere. Suppose also that each adjacent pair has one common neighbour and each distinct nonadjacent pair has two. Whether such a graph exists is Conway’s question.</p>
+<p>Start at any vertex. Take a walk and return to the start. We allow three changes, anywhere in the walk and in either direction.</p>
+<ul><li>Erase an immediate backtrack.</li><li>Replace two edges of a triangle by its third edge.</li><li>Replace two successive edges of a square by the other two, keeping the same endpoints.</li></ul>
+<div class="box" id="theorem"><b>Theorem.</b> These changes leave at most <b>14 classes</b> of closed walks based at the chosen vertex, including the stationary walk. Triangular prisms are allowed.</div>
+<p>Equivalently, after attaching a disk to each triangle and square, the fundamental group has order at most 14. This leaves open whether there is even a second class.</p>
+<h3>Why count walks that do not return?</h3>
+<p>Each vertex, wherever it lies, has the same number of classes of walks ending there. We count all these classes by the length of a shortest representative. Fifteen classes per vertex would require 1,485 in total. We shall get a strict upper bound just below that number.</p>
+<p>Cinna Davis’s project gave 22 in general and 14 without prisms [1]. Our earlier bound was 16 [2]. We keep the comparison along an edge from [1] and the labels from [2]. The improvement comes from counting how many walks share an endpoint at distance three and following the effect of those coincidences through the later levels.</p>
+<nav><a href="#p2">Distances</a> · <a href="#p3">Arrays</a> · <a href="#p4">Choosing the root</a> · <a href="#p6">Level three</a> · <a href="#p7">Small defects</a> · <a href="#p8">Counting all levels</a> · <a href="#p10">Final bounds</a> · <a href="#p11">Sources</a></nav>
+<footer><a href="#p1">Buchanan &amp; OpenAI Codex</a><span>1 / 11</span></footer>
+</section>
+<section id="p2">
+<header><span>Conway99 · Closed walks</span><span>Counting by distance</span></header>
+<h2>1. A graph of walks</h2>
+<p>Fix a start in <i>G</i>. Make a new graph Λ with one point for each class of walks from that start, using the same moves as above. Appending one edge gives a neighbour. Erasing a backtrack makes this reversible. A point projects to its endpoint in <i>G</i>. We call the points over a vertex its <em>lifts</em>.</p>
+<p>Appending a fixed path between any two vertices bijects their sets of lifts, with inverse given by the reverse path. Changing the start also gives an isomorphism, by prepending a fixed path. Thus we may choose the start later. If there are <i>q</i> classes returning to the start, Λ has <i>V</i> = 99<i>q</i> points. We first show it is finite.</p>
+<p>Neighbours project bijectively to neighbours. Triangles and squares lift to closed walks by the defining moves. Consequently any two distinct points have at most two common neighbours. Indeed, if they share a neighbour they project to distinct vertices, and common neighbours project injectively.</p>
+<h3>What changes across one edge?</h3>
+<p>For example, going around a filled square brings us back to the very same point of Λ. A longer circuit in <i>G</i> could instead end over its starting vertex at a different point of Λ.</p>
+<p>Measure distance from the stationary walk <i>o</i>. For a point at level <i>i</i> let <i>c</i> count neighbours one level nearer (predecessors) and <i>b</i> those one level farther. Call neighbours at the same level horizontal. Define the <em>defect</em> δ and the <em>excess</em> <i>u</i> by</p>
+<div class="eq">δ = 14 − 3<i>i</i> − <i>b</i> + <i>c</i>, &emsp; <i>u</i> = <i>c</i> − <i>i</i>.</div>
+<p>Consider an outward edge <i>xy</i>. The closed neighbourhoods of <i>x</i> and <i>y</i> share those points and their triangle third. The other twelve neighbours on each side match along edges. For each remaining neighbour of <i>x</i>, its projection and that of <i>y</i> have a second common neighbour besides the projection of <i>x</i>. Lift the resulting square. The reverse construction gives the inverse matching.</p>
+<p>The distance sum on a closed neighbourhood is 15<i>i</i> + <i>b</i> − <i>c</i> = 12<i>i</i> + 14 − δ. It increases by at most twelve, so δ cannot decrease. Every predecessor of <i>x</i> matches to a predecessor of <i>y</i> distinct from <i>x</i>, so <i>u</i> cannot decrease either. Both start at zero. Thus 3<i>i</i> ≤ 14 + <i>c</i> ≤ 28, giving finitely many levels of finite size.</p>
+<p>Call a point <em>tight</em> if δ = 0. All its predecessors are tight. On every edge into it, each of the twelve matches increases distance by exactly one.</p>
+<footer><a href="#p1">Buchanan &amp; OpenAI Codex</a><span>2 / 11</span></footer>
+</section>
+<section id="p3">
+<header><span>Conway99 · Closed walks</span><span>The first two levels</span></header>
+<h2>2. Four corners from two triangles</h2>
+<p>The neighbours of the root form seven pairs, since each has exactly one neighbour among the others. Call the partners mates and write <i>p′</i> for the mate of <i>p</i>. Two nonmates <i>p,q</i> have a second common neighbour [<i>p,q</i>] besides the root. The square identifies the two paths to it. Conversely any shortest two-step walk arises this way, since triangles close. So the first three levels have sizes 1, 14, 84 and together project bijectively onto <i>G</i>.</p>
+<p>Choose two mate pairs. Their four corners form an <em>array</em>. An edge between corners changing just one label is a <em>side</em>, and one changing both is a <em>diagonal</em>. Count these edges in <i>G</i>. All sides lift horizontally, since the endpoints share a parent and their triangle closes.</p>
+<figure>
+<svg viewBox="0 0 580 194" role="img" aria-labelledby="arrayTitle arrayDesc">
+<title id="arrayTitle">A side gives a triangular prism</title>
+<desc id="arrayDesc">The top two rows are triangles joined by three vertical edges. The third row shows the other possible corners. The dashed side is optional.</desc>
+<g fill="none" stroke="#155d65" stroke-width="3">
+<path d="M54 28H302M54 94H302M54 28V161M178 28V94M302 28V94"/>
+<path d="M54 161H178M178 94V161M302 94V161" stroke="#155d65"/><path d="M178 161H302" stroke="#8a9dae" stroke-dasharray="5 5"/>
+<path d="M178 94H302" stroke="#bd5323" stroke-width="5"/>
+</g>
+<g fill="white" stroke="#155d65" stroke-width="1.7"><rect x="15" y="11" width="78" height="34" rx="8"/><rect x="139" y="11" width="78" height="34" rx="8"/><rect x="263" y="11" width="78" height="34" rx="8"/><rect x="15" y="77" width="78" height="34" rx="8"/><rect x="139" y="77" width="78" height="34" rx="8"/><rect x="263" y="77" width="78" height="34" rx="8"/><rect x="15" y="144" width="78" height="34" rx="8"/><rect x="139" y="144" width="78" height="34" rx="8"/><rect x="263" y="144" width="78" height="34" rx="8"/></g>
+<g fill="#102f46" font-size="18" text-anchor="middle"><text x="54" y="34">root</text><text x="178" y="34">q</text><text x="302" y="34">q′</text><text x="54" y="101">p</text><text x="178" y="101">[p,q]</text><text x="302" y="101">[p,q′]</text><text x="54" y="167">p′</text><text x="178" y="167">[p′,q]</text><text x="302" y="167">[p′,q′]</text></g>
+<g font-size="16" fill="#155d65"><text x="370" y="33">First triangle</text><text x="370" y="99">Second triangle</text><text x="370" y="166" fill="#526878">Remaining corners</text></g>
+</svg>
+<figcaption>Figure 1. Each of the top two rows stands for a triangle, including the edge between the first and last entries. The orange side completes the second triangle. The three vertical links between those rows give a prism. The dashed side may be absent. The drawing does not show the other possible edges between corners.</figcaption>
+</figure>
+<p>Write <i>P</i> for the number of induced triangular prisms, each a pair of disjoint triangles joined by a perfect matching. Count vertex sets once. There are <b>6<i>P</i> sides</b> over all roots. In reverse, choose any of the six prism vertices as root. Its triangle gives one mate pair, its matching edge gives the first member of the other pair, and the opposite triangle recovers the side.</p>
+<p>Write <i>R</i> for the number of induced rooks, the nine-point graphs with adjacency exactly in a common row or column of a 3 × 3 array. A diagonal rules out every side. For instance, if [<i>p,q</i>] sees both [<i>p′,q′</i>] and [<i>p′,q</i>], then it shares those two points and <i>p</i> with <i>p′</i>. Four sides therefore give a rook, counted once at each of its nine vertices.</p>
+<footer><a href="#p1">Buchanan &amp; OpenAI Codex</a><span>3 / 11</span></footer>
+</section>
+<section id="p4">
+<header><span>Conway99 · Closed walks</span><span>Two counts of the same edges</span></header>
+<h2>3. Finding a root with few array edges</h2>
+<p>Let <i>D</i> count all present diagonals, summed over the 99 · 21 arrays. We prove both bounds of Note 7 [3] here, replacing its finite certificate with a count of paths. The first bound increases with <i>R</i> and the second decreases.</p>
+<div class="box eq">6<i>P</i> + <i>D</i> ≤ 4,158 + 18<i>R</i>, &emsp; 6<i>P</i> + <i>D</i> ≤ 5,544 − 8<i>R</i>.</div>
+<h3>Why three sides force four</h3>
+<p>Three sides alone would give a rook missing just one edge <i>pq</i>. Here is the exclusion of Lou and Murin [4]. In a rook all common-neighbour counts are already filled internally. On deleting <i>pq</i>, the only pairs with room for an outside common neighbour are <i>pq</i> and the six pairs formed by one endpoint and a remaining neighbour of the other. Among these seven pairs the only triangle consists of <i>p,q</i> and their line mate. An outside point meeting all three would share two neighbours with that mate. Thus an outside point meets at most two rook vertices.</p>
+<p>If an outside point misses the rook completely, its 14 neighbours supply 18 contacts into the rook by counting two-step walks. At least four neighbours therefore have two contacts. Each such pair uses <i>p</i> or <i>q</i>, and each endpoint occurs only twice. None can use both. Now the missing pair <i>pq</i> needs an outside common neighbour <i>w</i>. By what we just proved, every neighbour of <i>w</i> meets the rook. The two-step walks from <i>w</i> into it number 16 by the parameters, yet <i>p,q</i> supply three each and the other twelve neighbours at least one each. This contradiction proves the exclusion.</p>
+<p>Thus the 9<i>R</i> complete arrays contribute four edges each and the rest at most two, giving the first bound.</p>
+<h3>Six witnesses for the second bound</h3>
+<p>Following <i>Prism moments</i> [5], take an ordered triple <i>x,y,z</i> of independent vertices with no common neighbour. Each pair has two witnesses, its common neighbours. These six points are distinct. Within each pair the witnesses are nonadjacent, since otherwise their edge has two triangle thirds. Between groups the edges form a matching, since they lie among the neighbours of the shared centre.</p>
+<p>There is no witness triangle, since each edge already has its centre as third. Any cycle must visit the groups in repeating order, as it cannot turn back into the same group. Hence the witnesses induce paths, including isolated points, or a six-cycle.</p>
+<footer><a href="#p1">Buchanan &amp; OpenAI Codex</a><span>4 / 11</span></footer>
+</section>
+<section id="p5">
+<header><span>Conway99 · Closed walks</span><span>The witness count</span></header>
+<h2>4. Counting the lost diagonals exactly</h2>
+<p>Write <i>rₓ</i> for the edge count between the witness groups of <i>xy</i> and <i>xz</i>, and similarly at the other centres. Let <i>sₓ</i> count those edges whose endpoints both have degree two among the witnesses. Put <i>m</i> = <i>rₓ</i> + <i>r<sub>y</sub></i> + <i>r</i><sub>z</sub> and</p>
+<div class="eq"><i>H</i> = (<i>m</i> − 1)(<i>m</i> − 2)/2 − <i>sₓ</i> − <i>s<sub>y</sub></i> − <i>s</i><sub>z</sub>.</div>
+<p>Paths subtract at most max(0, <i>m</i> − 2), so <i>H</i> ≥ 0. A six-cycle gives 10 − 6 = 4. Its alternate edges with their centres give three rows and the other three give columns of a rook. No extra edges are possible by the witness conditions. Conversely each rook gives six choices of three centres, one in each row and column, and six orders. Their pair witnesses are all internal and recover the rook. Thus Σ<i>H</i> ≥ 144<i>R</i>.</p>
+<p>Fix an ordered nonedge <i>x,y</i>, with square <i>x,a,y,b</i>. There are 51 eligible <i>z</i>, those missing the square. Indeed its 48 outgoing edges reach 44 vertices, since just the four edge thirds are hit twice and opposite vertices already share two neighbours. Let <i>X</i> consist of the triangle thirds on <i>xa,xb</i>, and <i>Y</i> those on <i>ya,yb</i>. Only thirds on opposite edges can link. Let <i>p</i> count such links, one per prism through the square. Mark a vertex <i>v</i> of the square (<i>h<sub>v</sub></i> = 1, otherwise 0) if the opposite vertex is incident with a diagonal in its array rooted at <i>v</i>.</p>
+<p>Over these 51 choices of <i>z</i>, the following four sums suffice.</p>
+<ul>
+<li><b>Σ<i>rₓ</i> = 20 + <i>p</i>.</b> This counts contacts of <i>z</i> with <i>X</i>. The third on <i>xa</i> has twelve further neighbours, none seeing <i>x</i> or <i>a</i>. One sees <i>y</i>, one sees <i>b</i>. They coincide exactly for a link to the third on <i>yb</i>.</li>
+<li><b>Σ<i>s</i><sub>z</sub> = <i>p</i>.</b> A witness edge at <i>z</i> has both ends of degree two exactly when they belong to <i>X,Y</i> respectively. Each link’s third misses the square by uniqueness of edge triangles.</li>
+<li><b>Σ[<i>rₓ</i> = 2] = 1 − <i>hₓ</i>.</b> The two thirds at <i>x</i> share <i>x</i> and the corner diagonally opposite <i>y</i> in the array. Only adjacency to <i>y</i> can disqualify that corner. Brackets denote indicators.</li>
+<li><b>Σ<i>rₓr<sub>y</sub></i> = 6 − <i>p</i> − <i>hₐ</i> − <i>h</i><sub>b</sub>.</b> Count common neighbours for <i>X</i> × <i>Y</i>. Thirds through <i>a</i> share <i>a</i> and one corner, contributing 1 − <i>hₐ</i>, likewise at <i>b</i>. The two pairs of opposite thirds contribute 4 − <i>p</i> together, since a link reduces the number of common neighbours from two to one. Their common neighbours miss every square vertex since each third already has its triangle there.</li>
+</ul>
+<footer><a href="#p1">Buchanan &amp; OpenAI Codex</a><span>5 / 11</span></footer>
+</section>
+<section id="p6">
+<header><span>Conway99 · Closed walks</span><span>The third level</span></header>
+<h2>5. How many lifts can one vertex have at level three?</h2>
+<p>Expand <i>H</i> and sum over ordered triples. Cyclic symmetry allows us to replace the three linear terms by −3<i>rₓ</i>, and similarly for each type of term. Since <i>rₓ</i> ≤ 2, its binomial coefficient of order two equals [<i>rₓ</i> = 2]. Applying §4 gives</p>
+<div class="eq">Σ<i>H</i> = Σ(1 − 3<i>rₓ</i> + 3<i>rₓr<sub>y</sub></i> + 3[<i>rₓ</i> = 2] − 3<i>s</i><sub>z</sub>)<br>
+= Σ<sub>x,y</sub> (12 − 9<i>p</i> − 3<i>hₐ</i> − 3<i>h</i><sub>b</sub> − 3<i>hₓ</i>)<br>
+= 99,792 − 108<i>P</i> − 18<i>D</i> ≥ 144<i>R</i>.</div>
+<p>The second sum runs over 8,316 ordered nonedges. Each prism has three squares with four ordered diagonals each. Each array diagonal marks two squares at its root, one per endpoint. Each mark occurs twice at <i>a</i> or <i>b</i> and once at <i>x</i>. This proves the second bound in §3.</p>
+<p>Use the first bound for <i>R</i> ≤ 53 and the second for <i>R</i> ≥ 54. Either gives 6<i>P</i> + <i>D</i> ≤ 5,112 &lt; 99 · 52. <b>Fix a root with at most 51 array edges.</b></p>
+<h3>Missing sides force horizontal edges</h3>
+<p>Call the 84 base vertices at distance two remote. At a level-two corner <i>y</i> = [<i>p,q</i>] we have <i>c</i> = 2. Two horizontal neighbours complete the triangles on the parent edges. Call these the arm neighbours. The remaining ten neighbours have labels disjoint from {<i>p,q</i>}. Exactly δ = 10 − <i>b</i> of them are horizontal.</p>
+<p>Among horizontal neighbours, <i>p′</i> occurs exactly once. Indeed <i>y,p′</i> have one common neighbour <i>p</i> and the square gives the other on level two. If the side to [<i>p′,q</i>] is absent, this costs a disjoint horizontal neighbour. Likewise for <i>q′</i>. The two costs can coincide only on the array diagonal. In particular tight corners need both sides, so their number <i>T</i> is at most 51 by counting side endpoints.</p>
+<p><b>Counting over one base vertex.</b> Level three projects only to remote vertices, since a return in four or fewer steps contracts. Over the projection of <i>y</i> exactly <i>b</i>(<i>y</i>) edges arrive from level two. Indeed a remote edge either joins the two level-two lifts or leads outwards from each in reverse directions.</p>
+<p>Thus the number <i>m<sub>y</sub></i> of level-three lifts there is at most ⌊<i>b</i>(<i>y</i>)/3⌋ ≤ 3. A corner with no incident array edge has <i>b</i> ≤ 8, hence <i>m<sub>y</sub></i> ≤ 2. This is where the choice of root will save us lifts.</p>
+<footer><a href="#p1">Buchanan &amp; OpenAI Codex</a><span>6 / 11</span></footer>
+</section>
+<section id="p7">
+<header><span>Conway99 · Closed walks</span><span>Pairing the small defects</span></header>
+<h2>6. Where can a defect of one occur?</h2>
+<p>Let <i>M</i> count level-three points and <i>K</i> = 252 − <i>M</i> = Σ<i>k<sub>y</sub></i>, where <i>k<sub>y</sub></i> = 3 − <i>m<sub>y</sub></i>. At most 102 array edge endpoints occur. Each tight corner uses two, so at least 84 − (102 − <i>T</i>) corners have no incident edge. Hence <i>K</i> ≥ <i>T</i> − 18. We need a second estimate when <i>T</i> is small.</p>
+<p><b>Why labels repeat.</b> At <i>y</i> = [<i>p,q</i>] every label outside <i>p,q,p′,q′</i> occurs zero or twice among horizontal neighbours. If it occurs, the two-step path to that direction closes in a square. The second common neighbour is also at level two, since no parent of <i>y</i> sees that direction. These counts refer to lifted edges.</p>
+<p>For defect one there is just one disjoint horizontal neighbour <i>d</i>. Both sides cannot occur, as neither label of <i>d</i> could then repeat. The single occurrences of <i>p′,q′</i> and the paired occurrences of other labels give two possibilities.</p>
+<p><b>No side.</b> Then <i>d</i> = [<i>p′,q′</i>] and the arm neighbours are [<i>p,r</i>] and [<i>q,r</i>] for some <i>r</i>. Neither arm neighbour can itself have defect one with no side. At [<i>p,r</i>], for example, the arm neighbour through <i>r</i> would have to be [<i>q,r</i>]. Yet these two points already share <i>r</i> and <i>y</i>, so cannot be adjacent.</p>
+<p><b>One side.</b> Up to relabelling, the arm neighbours are [<i>p,r</i>] and [<i>p′,q</i>], and <i>d</i> = [<i>q′,r</i>]. Its side to [<i>q,r</i>] is absent since <i>d,q</i> already share <i>q′</i> and <i>y</i>. Its defect is at least two. Otherwise its sole disjoint horizontal neighbour is <i>y</i>. The no-side case would require <i>y</i> = [<i>q,r′</i>]. The one-side case requires the arm neighbour through <i>r</i> to be [<i>p,r</i>] to repeat <i>p</i>. But <i>d</i> and [<i>p,r</i>] share <i>r</i> and <i>y</i>.</p>
+<p><b>Counting the two cases.</b> Denote their counts by <i>W,L</i> respectively. Let <i>B</i> count corners of defect at least two and <i>Q</i> sum their defects. Each of the <i>L</i> uses a distinct disjoint horizontal incidence at those <i>B</i> corners. Each of the <i>W</i> uses two arm incidences that are not sides, with at most one available at each of the <i>L</i>, two at each of the <i>B</i> and none at tight corners. Thus</p>
+<div class="eq"><i>L</i> ≤ <i>Q</i>, &emsp; 2<i>W</i> ≤ <i>L</i> + 2<i>B</i>,<br>84 − <i>T</i> = <i>W</i> + <i>L</i> + <i>B</i> ≤ 2<i>B</i> + 3<i>Q</i>/2.</div>
+<footer><a href="#p1">Buchanan &amp; OpenAI Codex</a><span>7 / 11</span></footer>
+</section>
+<section id="p8">
+<header><span>Conway99 · Closed walks</span><span>From local counts to volume</span></header>
+<h2>7. Counting the remaining levels</h2>
+<p>Write <i>z</i> = max(δ − 1, 0) at each point, and <i>J</i> = Σ<sub>level 2</sub> <i>bz</i>. A corner of defect <i>a</i> has <i>k<sub>y</sub></i> ≥ ⌈(<i>a</i> − 1)/3⌉ by §5. Thus <i>B</i> ≤ <i>K</i> and <i>Q</i> ≤ 4<i>K</i>. For <i>a</i> from 2 through 10 we also have</p>
+<div class="eq">(<i>a</i> − 1)(10 − <i>a</i>) ≥ (15/2)(2 + 3<i>a</i>/2 − 17<i>k<sub>y</sub></i>/3).</div>
+<p>Use the minimum <i>k<sub>y</sub></i> of 1, 2, 3 on the ranges 2–4, 5–7, 8–10 respectively. The difference is concave on each range and nonnegative at both ends. For example, at defect four the corner pays 18 on the left against at most 17½ on the right. Summing and using §6 gives</p>
+<div class="box eq">8<i>K</i> ≥ 84 − <i>T</i>, &emsp; <i>J</i> ≥ (15/2)(84 − <i>T</i> − 17<i>K</i>/3). &nbsp; (1)</div>
+<h3>Why the later levels matter less</h3>
+<p>At level <i>i</i> let <i>nᵢ</i> count points, <i>tᵢ</i> tight points and <i>eᵢ</i> edges to the next level. Let <i>Uᵢ,Zᵢ</i> sum <i>u,z</i> there. Since δ equals 1 + <i>z</i> off the tight set, counting incoming and outgoing edges gives, for <i>i</i> ≥ 1,</p>
+<div class="eq"><i>i nᵢ</i> = <i>e</i><sub>i−1</sub> − <i>Uᵢ</i>, &emsp; <i>eᵢ</i> = <i>e</i><sub>i−1</sub> + (13 − 3<i>i</i>)<i>nᵢ</i> + <i>tᵢ</i> − <i>Zᵢ</i>.</div>
+<p>We show in §9 that no tight points occur beyond level seven. Summing the second identity from seven onwards therefore gives 8Σ<sub>i≥7</sub> <i>nᵢ</i> ≤ <i>e</i>₆ + <i>t</i>₇. Multiply by eight. To include level six add 64<i>n</i>₆ and substitute for <i>e</i>₆. This leaves (64 − 8 · 5)<i>n</i>₆ = 24<i>n</i>₆ = 4(<i>e</i>₅ − <i>U</i>₆), giving a total coefficient of 12 on <i>e</i>₅. Drop the deduction 8<i>Z</i>₆.</p>
+<p>Repeat for levels five and four. The coefficients on <i>n</i>₅ and <i>n</i>₄ before division are 64 − 12 · 2 = 40 and 64 + 20 = 84. This leaves 41<i>e</i>₃. Substitute for <i>e</i>₃ and add 64(99 + <i>M</i>) for levels zero through three. With <i>C</i> = 41<i>t</i>₃ + 20<i>t</i>₄ + 12<i>t</i>₅ + 8(<i>t</i>₆ + <i>t</i>₇) we obtain</p>
+<div class="eq">64<i>V</i> ≤ 6,336 + 228<i>M</i> + 41<i>e</i>₂ + <i>C</i> − 41<i>Z</i>₃<br>− 21<i>U</i>₄ − 20<i>Z</i>₄ − 8<i>U</i>₅ − 12<i>Z</i>₅ − 4<i>U</i>₆. &nbsp; (2)</div>
+<footer><a href="#p1">Buchanan &amp; OpenAI Codex</a><span>8 / 11</span></footer>
+</section>
+<section id="p9">
+<header><span>Conway99 · Closed walks</span><span>Excess predecessors</span></header>
+<h2>8. Following a loss through the layers</h2>
+<p>A point with four predecessors at level three uses up one more incoming edge than the minimum. Its successors must each carry at least the same excess. We use this persistence to recover part of the deductions in (2) from information at level three alone.</p>
+<p>Divide each successor’s excess equally among its incoming edges. Along an edge from a point of excess <i>u</i> at level <i>i</i>, the share is at least <i>u</i>/(<i>i</i> + 1 + <i>u</i>), by monotonicity from §1. Also <i>b</i> ≥ 13 − 2<i>i</i> + <i>u</i> − <i>z</i>. Thus</p>
+<div class="eq"><i>U</i><sub>i+1</sub> ≥ Σ<sub>level i</sub> <i>ub</i> / (<i>i</i> + 1 + <i>u</i>).</div>
+<p>For <i>i</i> = 5, use (3 + <i>u</i>)/(6 + <i>u</i>) ≥ 4/7 when <i>u</i> ≥ 1. For <i>i</i> = 4 the corresponding ratio is one. Hence <i>U</i>₆ ≥ 4<i>U</i>₅/7 − <i>Z</i>₅ and <i>U</i>₅ ≥ <i>U</i>₄ − <i>Z</i>₄. The last five deductions in (2) total at least 21<i>U</i>₄ + 20<i>Z</i>₄ + 10<i>U</i>₅ ≥ 31<i>U</i>₄.</p>
+<p>Now use <i>e</i>₂ = 3<i>M</i> + <i>U</i>₃ and apply the share estimate at level three. We get</p>
+<div class="eq">64<i>V</i> ≤ 6,336 + 351<i>M</i> + <i>C</i> − Σ<sub>level 3</sub> <i>F</i>(<i>u,z</i>),<br>
+<i>F</i>(<i>u,z</i>) = 41(<i>z</i> − <i>u</i>) + 31<i>u</i>(7 + <i>u</i> − <i>z</i>)/(4 + <i>u</i>).</div>
+<p>Here 0 ≤ <i>u</i> ≤ 7 since at most ten edges arrive over one base point. Also <i>z</i> ≥ 2<i>u</i> − 4 by <i>b</i> + <i>c</i> ≤ 14. In this range</p>
+<div class="eq"><i>F</i> ≥ 5<i>u</i> + 3(3 + <i>u</i>)<i>z</i>/2 + (7/2)[<i>u</i> = 1].</div>
+<p>Subtract the first two terms and multiply by 2(4 + <i>u</i>). This gives (292 − <i>u</i> − 3<i>u</i>²)<i>z</i> + 2<i>u</i>(33 − 15<i>u</i>), sufficient through two, including the extra 7/2 at one. For 3 to 7 substitute 2<i>u</i> − 4 for <i>z</i>. The result is twice −3<i>u</i>³ − 10<i>u</i>² + 327<i>u</i> − 584, concave and positive at both ends.</p>
+<p>Over each tight corner ten edges arrive. Three lifts split them 4,3,3, paying 17/2 from the terms independent of <i>z</i>. Fewer lifts have total excess at least four. Also Σ<sub>level 3</sub> <i>cz</i> ≥ <i>J</i>, since defects never decrease outwards. With <i>M</i> = 252 − <i>K</i> we have proved</p>
+<div class="box eq">64<i>V</i> ≤ 94,788 − 351<i>K</i> + <i>C</i> − 17<i>T</i>/2 − 3<i>J</i>/2. &nbsp; (3)</div>
+<footer><a href="#p1">Buchanan &amp; OpenAI Codex</a><span>9 / 11</span></footer>
+</section>
+<section id="p10">
+<header><span>Conway99 · Closed walks</span><span>Bounding the tight levels</span></header>
+<h2>9. Which labels can stay tight?</h2>
+<p>Make a graph on the fourteen directions at the root, joining <i>p,q</i> if [<i>p,q</i>] is tight. It has <i>T</i> edges and seven colours given by the mate pairs. We recall the argument from [2] that tight points at level <i>i</i> inject into its cliques of size <i>i</i>. In particular there are none beyond level seven.</p>
+<p>First a tight point at level <i>i</i> has precisely <i>i</i> predecessors. They are pairwise nonadjacent, and the horizontal neighbours are just the triangle thirds on incoming edges. This holds at level one. Induct along an incoming edge <i>xy</i>. Its triangle third cannot be at the level of <i>x</i>, for then that horizontal edge at <i>x</i> already has a third below. So it is at the level of <i>y</i>. Every match increases distance by one. Thus <i>x</i> and the matches of its predecessors give exactly <i>i</i> predecessors of <i>y</i>. Applying this to every incoming edge proves nonadjacency and gives <i>i</i> distinct horizontal thirds. The defect equation leaves no other horizontal places.</p>
+<p>Give tight points labels that are sets of directions, with predecessor labels exactly the one-element deletions. This holds through level two. At level <i>i</i> ≥ 3 fix one predecessor with label <i>S</i>. Each other predecessor shares a predecessor with it by the matching, deleting a different member of <i>S</i> and adding a direction outside <i>S</i>. Any two such new labels intersect in at least <i>i</i> − 2 directions by the same matching argument. Different additions would give only <i>i</i> − 3. Their common addition therefore extends <i>S</i> to the desired clique. Every pair occurs in a predecessor label. Equal labels would give identical predecessors by induction. Two of those predecessors would then have three common neighbours, including one below.</p>
+<p><b>Counting cliques.</b> By the Frankl–Füredi–Kalai coloured shadow theorem [6], the clique counts are bounded by those from the first <i>T</i> allowable edges in coloured colex order. Colour successive integers cyclically in seven colours. List pairs of different colours by increasing larger endpoint, breaking ties by increasing smaller endpoint. The clique complex is seven-colourable, so the theorem replaces it by a coloured initial segment complex with the same face counts. Every face of size three or more must use only the first <i>T</i> edges.</p>
+<table aria-label="Upper bounds on tight points and their weighted count">
+<thead><tr><th>T</th><th>t₃</th><th>t₄</th><th>t₅</th><th>t₆</th><th>t₇</th><th>C</th></tr></thead>
+<tbody>
+<tr><td>26</td><td>45</td><td>45</td><td>26</td><td>8</td><td>1</td><td>3,129</td></tr>
+<tr class="focus"><td>27–28</td><td>50</td><td>55</td><td>36</td><td>13</td><td>2</td><td>3,702</td></tr>
+<tr><td>34</td><td>70</td><td>85</td><td>61</td><td>24</td><td>4</td><td>5,526</td></tr>
+<tr><td>42</td><td>96</td><td>129</td><td>102</td><td>44</td><td>8</td><td>8,156</td></tr>
+<tr><td>51</td><td>129</td><td>192</td><td>168</td><td>80</td><td>16</td><td>11,913</td></tr>
+</tbody></table>
+<footer><a href="#p1">Buchanan &amp; OpenAI Codex</a><span>10 / 11</span></footer>
+</section>
+<section id="p11">
+<header><span>Conway99 · Closed walks</span><span>The final count</span></header>
+<h2>10. Ruling out a fifteenth class</h2>
+<p>At 27, 34, 42 and 51 edges the clique counts are the coefficients of (1 + 2<i>x</i>)<sup>j</sup>(1 + <i>x</i>)<sup>7−j</sup> for <i>j</i> = 1, 2, 3, 4 respectively. Each colour supplies at most one vertex. At 26 edges join an eighth vertex to five of the first seven. The 28th edge makes no new triangle.</p>
+<p>Between successive complete rows the bound on <i>C</i> is convex. Indeed each edge to the newest vertex adds cliques by choosing earlier neighbours of distinct colours other than the colour being added. These neighbours arrive in six colours cyclically. Excluding the next colour leaves the other five as equally populated as possible, with nondecreasing total. Thus each successive increment is at least the previous one.</p>
+<p>Apply (3), keeping <i>K</i> ≥ <i>T</i> − 18 and (1) in view. The target is 64 · 99 · 15 = 95,040.</p>
+<ul>
+<li>Through <i>T</i> = 19, <i>K</i> ≥ 9 and <i>C</i> ≤ 3,129 give at most 94,758. From 20 to 26 use <i>K</i> ≥ 8 and subtract at least 170 for <i>T</i>, giving at most 94,939.</li>
+<li>At 27, <i>K</i> ≥ 9. Ten or more suffices directly. For nine, (1) gives <i>J</i> ≥ 45, so the bound is <b>94,788 − 3,159 + 3,702 − 229.5 − 67.5 = 95,034</b>.</li>
+<li>From 28 through 51 substitute <i>K</i> ≥ <i>T</i> − 18 and drop the <i>J</i> term. Convexity reduces the check to 28, 34, 42 and 51. The respective bounds are 94,742, 94,409, 94,163 and 94,684.5.</li>
+</ul>
+<p>In every case 64<i>V</i> &lt; 95,040. Since <i>V</i> = 99<i>q</i>, we conclude <b><i>q</i> ≤ 14</b>. ∎</p>
+<h3>Sources and acknowledgements</h3>
+<ol class="refs">
+<li>Cinna Davis’s project, <a href="https://github.com/1337isnot1337/solved-conjectures/blob/56d5adbfe47def63c077c7daab74a20d5c783ebe/research/conway-99-holonomy/covers.md">Square and triangle loops in a hypothetical Conway graph</a>, §§6–7, gives the matching and both bounds (22 in general, 14 without prisms). Davis directed the research and Codex developed and checked the proof. See the <a href="https://github.com/1337isnot1337/solved-conjectures/issues/1352#issuecomment-7653034786">announcement</a>.</li>
+<li>Andrew Buchanan and OpenAI Codex, <a href="https://github.com/andrew-buchanan/Conway99/blob/d951b0000eff6ffeb146dd770370ba32f788965d/notes/covers.md">At most 16 classes of closed walks</a>, §§1–3.</li>
+<li>Andrew Buchanan and OpenAI Codex, <a href="https://anselan.com/conway99/notes/crossings1602.html#p3">Note 7, §§2–6</a>, for both array bounds.</li>
+<li>Suzy Lou and Max Murin, <a href="https://math.mit.edu/research/highschool/primes/materials/2014/Lou-Murin.pdf#page=2">On the strongly regular graph of parameters (99, 14, 1, 2)</a>, Theorem 2.1.</li>
+<li>adambetka2 project, <a href="https://github.com/adambetka2/solved-conjectures/blob/e429dbba4848207c9be46fa30330632402759a5d/conjectures/partial/conway-99-graph/docs/prism_moments.md">Prism moments</a>, crediting <a href="https://github.com/mxym/math/blob/main/research/conway-99-involution/uncovered-squares/covered-root/Theorem.md">Yongxian Zhang</a>. We use its independent triples and quantity <i>H</i> (there <i>K</i>), retaining the diagonal losses in both final sums of §4.</li>
+<li>Andy Frohmader, <a href="https://pi.math.cornell.edu/~froh/flagcomp.pdf">Face vectors of flag complexes</a>, §3, Theorem 3.7 and Definition 3.8.</li>
+</ol>
+<footer><a href="#p1">Buchanan &amp; OpenAI Codex</a><span>11 / 11</span></footer>
+</section>
+</main>
+</body>
+</html>

@@ -8,6 +8,16 @@ The question remains open. These notes explore what would have to be true if suc
 
 ## Research articles
 
+### [At most 14 classes of closed walks in Conway’s 99-graph after filling triangles and squares](https://anselan.com/conway99/notes/covers14.html)
+
+*Andrew Buchanan and OpenAI Codex · 28 December 2026*
+
+Start at a vertex, follow edges and return to the start. Allow backtracking to be erased, two sides of a triangle to be replaced by the third, and two sides of a square to be exchanged for the other two. All three changes are reversible.
+
+At most 14 classes of walks remain. This improves our previous bound of 16 and extends the bound of 14 from Cinna Davis’s project to graphs that may contain triangular prisms.
+
+[HTML source](notes/covers14.html)
+
 ### [How close can two Conway 99-graphs be?](https://anselan.com/conway99/notes/distance.html)
 
 *Andrew Buchanan and OpenAI Codex · 28 December 2026*
