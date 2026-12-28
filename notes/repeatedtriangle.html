@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six triples through one vertex of Conway’s 99-graph</title>
+<meta name="author" content="Andrew Buchanan and OpenAI Codex">
+<style>
+*{box-sizing:border-box}
+html{background:#f5f6f4;color:#182d3c}
+body{margin:0 auto;max-width:49rem;padding:1.6rem 2rem 3rem;font:1.15rem/1.52 Georgia,"Times New Roman",serif}
+h1,h2,h3{line-height:1.14;text-wrap:balance;color:#153549}
+h1{font-size:2.25em;margin:.42em 0 .28em}
+h2{font-size:1.52em;margin:.55em 0}
+h3{font-size:1.13em;margin:1em 0 .32em}
+a{color:#006561;text-decoration-thickness:.07em;text-underline-offset:.14em}
+p{margin:.63em 0}
+section{margin:0 0 2.2em}
+.rule{font:600 .72em/1.4 Arial,sans-serif;letter-spacing:.105em;border-bottom:1px solid #14837a;color:#00655f;display:flex;justify-content:space-between;padding-bottom:.42em}
+.byline,figcaption,.small{font:normal .83em/1.42 Arial,sans-serif;color:#344e60}
+.result{background:#e6f2ee;border-left:3px solid #08776e;padding:.58em .9em;margin:.8em 0}
+.result p{margin:.3em 0}
+figure{margin:1em 0}
+svg{display:block;width:100%;height:auto;margin:0 auto .5em}
+.eq{text-align:center;line-height:1.48;margin:.38em 0;overflow-wrap:anywhere;font-variant-numeric:lining-nums}
+.eq .tag{color:#00655f;margin-left:1em}
+sub,sup{font-size:.72em;line-height:0}
+ol{padding-left:1.55em}
+li{margin:.45em 0;padding-left:.18em}
+.refs{font-size:.91em;line-height:1.37}
+@media(max-width:600px){
+body{padding:1.1rem;font-size:1.04rem}
+h1{font-size:1.83em}
+.eq{font-size:.95em}
+.rule{font-size:.66em}
+}
+@page{size:A4;margin:16mm 18mm}
+@media print{
+html,body{background:white;color:#102330;max-width:none;padding:0;margin:0}
+body{font:11.6pt/1.32 "Times New Roman",serif}
+section{break-before:page;margin:0}
+section:first-child{break-before:auto}
+h1{font-size:23pt}
+h2{font-size:18pt}
+h3{font-size:13pt;margin:.78em 0 .26em}
+p{margin:.52em 0}
+.rule{font-size:8.6pt}
+.byline,figcaption,.small{font-size:9.6pt}
+figure{margin:.65em 0}
+.eq{font-size:11.45pt;line-height:1.38}
+.refs{font-size:10.5pt}
+a{color:#005c58}
+.result{print-color-adjust:exact}
+}
+table{width:100%;border-collapse:collapse;font:normal .87em/1.35 Arial,sans-serif}td,th{padding:.5em .24em;text-align:center;border-bottom:1px solid #a7c6c1}td:first-child,th:first-child{text-align:left}th{color:#065e57}p,li{overflow-wrap:anywhere}.refs li{margin-bottom:1em}@media print{body{font-size:11.4pt}.eq{font-size:11.25pt}}
+</style>
+</head>
+<body>
+
+<main>
+<section id="s1">
+<div class="rule"><span>CONWAY 99</span><span>REPEATED TRIANGLE &nbsp; / &nbsp; 1</span></div>
+<h1>Six triples through one vertex of Conway’s 99-graph</h1>
+<p class="byline">Andrew Buchanan and OpenAI Codex &nbsp; · &nbsp; 29 December 2026</p>
+<p>Suppose a simple undirected graph has 99 vertices, each of degree 14. Two adjacent vertices have one common neighbour and two distinct nonadjacent vertices have two.</p>
+<p>Call triangles <em>far</em> if they are disjoint with no edge between them. A <em>triple</em> is an unordered set of three pairwise far triangles. Its <em>height</em> is the number of <em>common contacts</em>, vertices with a neighbour in each of the three triangles. Call a triple <em>high</em> if its height is at least seven.</p>
+<div class="result"><p><strong>Theorem.</strong> Some vertex x belongs to at least six different high triples. Moreover, we can choose six of them so that two contain the same triangle T through x.</p></div>
+<p>Here x belongs to a triple when it is one of the nine vertices of its triangles. Each triple through x has exactly one triangle containing x. We count each triple once, however many common contacts it has.</p>
+<figure><svg viewBox="0 0 600 188" role="img" aria-labelledby="twice"><title id="twice">The same triangle T through x occurs in two high triples. The other two triangles form a different pair each time.</title>
+<rect x="7" y="7" width="171" height="174" rx="10" fill="#e6f2ee"/>
+<g stroke="#08776e" stroke-width="3" fill="#fff"><path d="M48 128L92 52L136 128Z"/></g>
+<g fill="#08776e"><circle cx="48" cy="128" r="5"/><circle cx="136" cy="128" r="5"/></g>
+<circle cx="92" cy="52" r="6" fill="#b65117"/>
+<g font-family="Georgia,serif" font-size="25" fill="#153549" text-anchor="middle"><text x="92" y="36" fill="#a64b17">x</text><text x="92" y="110">T</text></g>
+<path d="M178 94H209V47H243M209 94V141H243" fill="none" stroke="#708b99" stroke-width="2.5"/>
+<g fill="#f1f5f7" stroke="#aac0ca"><rect x="244" y="12" width="349" height="70" rx="8"/><rect x="244" y="106" width="349" height="70" rx="8"/></g>
+<g fill="#173a50" font-family="Georgia,serif" font-size="25" text-anchor="middle"><text x="419" y="56">{ <tspan fill="#00655f" font-weight="bold">T</tspan>, A, B }</text><text x="419" y="150">{ <tspan fill="#00655f" font-weight="bold">T</tspan>, C, D }</text></g>
+</svg><figcaption>Two of the six. The pairs {A, B} and {C, D} are different. They may have a triangle in common. The other four triples need only pass through x.</figcaption></figure>
+<p>Our <a href="triangles34.html">earlier paper</a> gave at least 34 high triples. Since 34 × 9 &gt; 3 × 99, some vertex belongs to at least four. But a vertex lies on seven triangles, so even six occurrences could in principle use six different triangles there. The repetition is the point of the theorem.</p>
+</section>
+<section id="s2">
+<div class="rule"><span>CONWAY 99</span><span>REPEATED TRIANGLE &nbsp; / &nbsp; 2</span></div>
+<h2>1. What the earlier count gives us</h2>
+<p>Every edge belongs to exactly one triangle. In particular the fourteen neighbours of any vertex form seven disjoint edges. Write N(T) for the <em>cloud</em> of a triangle T, the set of vertices outside it with a neighbour in T. Here and below, a vertex sees a triangle if it has a neighbour in it. No exterior vertex sees two vertices of T, so the cloud has 3 × 12 = 36 vertices.</p>
+<p>We use <a href="triangles34.html#s2">§1 of the earlier paper</a>. Distinct triangles have cloud intersection at most 18, with equality exactly for a far pair. Indeed, for adjacency matrix A and triangle indicators T, V the two cloud indicators are (A−2I)T and (A−2I)V. The graph equation A²+A = 12I+2J, where J is all ones, gives</p>
+<div class="eq">|N(T) ∩ N(V)| = 18 + 16 TᵀV − 5 TᵀAV.</div>
+<p>If T and V meet, TᵀAV = 4, giving 14. If they are disjoint, each joining edge costs five.</p>
+<h3>Counting families of four</h3>
+<p>Let n count the high triples and let W be the sum of h−6 over them, with h the height. Among sets of four pairwise far triangles let N₀, N₁ and m count those containing zero, one and at least two high triples respectively. We drop the stars on the earlier N₀* and N₁*. We use three bounds from that paper.</p>
+<table><thead><tr><th>Bound</th><th>Source</th></tr></thead><tbody>
+<tr><td>1516 ≤ W + 3(N₀ + N₁ + m)</td><td><a href="triangles34.html#s8">§7</a></td></tr>
+<tr><td>W + 3N₁ ≤ 12n</td><td><a href="triangles34.html#s9">§8</a></td></tr>
+<tr><td>N₀ ≤ 3n</td><td><a href="triangles34.html#s10">§§9–12</a></td></tr>
+</tbody></table>
+<p>In particular,</p>
+<div class="eq">1516 ≤ 12n + 3N₀ + 3m ≤ 21n + 3m. <span class="tag">(1)</span></div>
+<p>The proof of the third bound distributes one unit from each family counted by N₀ among high triples. Each high triple receives at most three units altogether. We will follow those same payments to see how much goes to triples containing a repeated triangle. Then we will count how often two high triples can share a pair of triangles, to control m.</p>
+</section>
+<section id="s3">
+<div class="rule"><span>CONWAY 99</span><span>REPEATED TRIANGLE &nbsp; / &nbsp; 3</span></div>
+<h2>2. Finding a third replacement</h2>
+<p>Consider a family of four counted by N₀. First suppose there is no fifth triangle far from all four. We need a refinement of <a href="triangles34.html#s10">§9 of the earlier paper</a>. We recall the local counts there in enough detail to state it.</p>
+<p>Call the twelve vertices of the four triangles the roots. Each of the four triples has height six. Every vertex outside the roots sees zero, two or three of the four triangles. For each vertex write c for its number of neighbours in the set C below.</p>
+<table><thead><tr><th>Set</th><th>Triangles seen</th><th>Size</th><th>Possible c</th></tr></thead><tbody>
+<tr><td>Z</td><td>0</td><td>27</td><td>0, 2, 4, 6, 8</td></tr>
+<tr><td>B</td><td>2</td><td>36</td><td>0, 2, 4, 6</td></tr>
+<tr><td>C</td><td>3</td><td>24</td><td>1, 3</td></tr>
+</tbody></table>
+<p>The graph on Z contains no triangle. If an edge zz′ there has its third triangle vertex b in B, keep the two original triangles missed by b and add bzz′. Call the edge high if the new triple is high and low otherwise. Different such edges give different triples.</p>
+<div class="result"><p><strong>Claim.</strong> At least three edges completed in B are high. The earlier argument gave two.</p></div>
+<p>Let bᵢ and zᵢ count vertices in B and Z with c = i. Let v count vertices in C with c = 3. Put</p>
+<div class="eq">r = 3 + v/4, &emsp; E = b₆ + z₆ + 3z₈.</div>
+<p>By that §9 there are 51 + v/4 edges in Z, of which at most 48 are completed in C. Hence r is an integer and at least r edges are completed in B. Its equation (7) and the sum of c on Z give</p>
+<div class="eq">b₀ + z₀ + E = r, &emsp; z₂ = 6 − v/2 − 2z₀ + z₆ + 2z₈. <span class="tag">(2)</span></div>
+<p>For the second identity, subtract 96 + v, the sum of c on Z, from 4 × 27 and group the differences by c.</p>
+<p>We also use two facts <a href="triangles34.html#s11">proved there</a>. On a low edge completed in B, the c values of the two ends and the completer sum to at most two. A vertex of Z with c = 0 has just two neighbours in Z and lies on at least one high edge.</p>
+</section>
+<section id="s4">
+<div class="rule"><span>CONWAY 99</span><span>REPEATED TRIANGLE &nbsp; / &nbsp; 4</span></div>
+<h2>3. Why two replacements cannot suffice</h2>
+<p>Suppose at most two edges completed in B are high. Let ℓ be the number completed in B that are low, so ℓ ≥ r−2. Each low edge needs an end with c = 0. Such an end can serve only one low edge. If just one end has c = 0 then the completer must also have c = 0.</p>
+<p>For a vertex of B the degrees into Z and B are 3+c/2 and 9−3c/2 respectively, by the local counts of the earlier §9. Thus a completer with c = 0 sees just three vertices in Z. It can complete at most one edge there, since its neighbours form a matching. Consequently</p>
+<div class="eq">z₀ ≥ ℓ, &emsp; z₀ ≥ 2ℓ − b₀.</div>
+<p>By (2), r−E = b₀+z₀ ≥ 2(r−2), so r+E ≤ 4.</p>
+<h3>If r = 4</h3>
+<p>Then v = 4 and E = 0. Now z₂ = 4−2z₀ ≥ 0 and z₀ ≥ ℓ ≥ 2. Hence z₀ = 2 and z₂ = 0. Both ends of each low edge must have c = 0. Two such ends cannot supply two low edges.</p>
+<h3>If r = 3</h3>
+<p>Then v = 0 and E ≤ 1. The sum of c on B is 144, so 2b₀+b₂ = b₆ ≤ 1. A low edge exists and requires a completer with c ≤ 2. Hence b₀ = 0, b₂ = b₆ = 1 and E = 1. Equation (2) gives z₀ = z₂ = 2.</p>
+<p>The two vertices of Z with c = 0 must be adjacent, with the sole c = 2 vertex of B as completer. This accounts for the only low edge. Each of these ends needs a high edge. Each vertex of Z with c = 2 has three neighbours in Z by §9, but only two in C. It too needs an edge completed in B and that edge must be high. Thus the two high edges must each join an end with c = 0 to one with c = 2.</p>
+<p>At either zero end the two neighbours in Z are paired with their completers. The remaining ten neighbours pair in B. All ten have c = 4, since the sole c = 2 vertex is taken and a vertex with c = 6 has no neighbour in B. The sum of neighbour c values is 48 by A² applied to the indicator of C. The ten contribute 40, the two ends in Z contribute 0+2, and the low completer contributes 2. Thus each high completer has c = 4.</p>
+<p>But the vertex of B with c = 6 sees six vertices in C, six in Z and two nonadjacent roots. Each root must pair with a vertex in C. This leaves at most four in C to pair with the six in Z. Two in Z must pair together, giving a further high edge. This proves the claim.</p>
+</section>
+<section id="s5">
+<div class="rule"><span>CONWAY 99</span><span>REPEATED TRIANGLE &nbsp; / &nbsp; 5</span></div>
+<h2>4. How much goes to repeated triangles?</h2>
+<p>Let a<sub>T</sub> count high triples containing T. A triangle is <em>repeated</em> if a<sub>T</sub> ≥ 2. Let q count repeated triangles and let s be the sum of a<sub>T</sub> over them. Mark each high triple containing at least one repeated triangle. There are at most s marked triples, since a triple with two repeated triangles contributes twice to s.</p>
+<div class="result"><p>At least two thirds of the N₀ units go to marked triples. Since each high triple receives at most three units by <a href="triangles34.html#s14">the earlier §12</a>, this gives</p>
+<div class="eq">2N₀/3 ≤ 3s, &emsp; N₀ ≤ 9s/2. <span class="tag">(3)</span></div></div>
+<p>Here is the accounting, retaining the distribution used in the earlier proof.</p>
+<h3>No fifth triangle</h3>
+<p>The unit is divided equally over the high edges of §2. Each resulting triple retains two of the original four triangles. If two resulting triples are unmarked, the pairs they retain must be disjoint. Together the pairs use all four, so a third triple would repeat a triangle in one of the first two. Since there are at least three replacements, at most one is unmarked.</p>
+<h3>With a fifth triangle</h3>
+<p>Use <a href="triangles34.html#s12">the earlier §10</a>. For each possible fifth triangle V, count the vertices in its cloud that miss all four originals. If this count is positive for every V, each V occurs in at least two high triples with original pairs. These are the recipients, so every payment goes to a marked triple.</p>
+<p>If the count vanishes for some V, the four belong to a unique group of five. All five subfamilies of four contribute a unit each to a common pool. The following two rules account for the entire pool once.</p>
+<ul>
+<li>With no sixth triangle far from the group, the five units go equally to 48 distinct high triples, each retaining two of the five. At most two recipients are unmarked, since their retained pairs would have to be disjoint.</li>
+<li>If sixth triangles are available, each occurs in at least five high triples with pairs from the group. All payments go to such triples, each marked by its sixth triangle.</li>
+</ul>
+<p>This proves (3). It will rule out the possibility that very few of the high triples use a repeated triangle.</p>
+</section>
+<section id="s6">
+<div class="rule"><span>CONWAY 99</span><span>REPEATED TRIANGLE &nbsp; / &nbsp; 6</span></div>
+<h2>5. Counting shared pairs</h2>
+<p>Suppose the theorem fails. Let U be the union of the repeated triangles and put u = |U|, so u ≤ 3q. Write t(x) for the number of high triples through x. It is the sum of a<sub>T</sub> over the seven triangles through x.</p>
+<p>At every x in U we must have t(x) ≤ 5. Otherwise we could take two triples using the same triangle there and add four more. Outside U we have t(x) ≤ 7, since each of the seven triangles is used at most once. In particular a<sub>T</sub> ≤ 5 for every T.</p>
+<h3>Choose one edge per family</h3>
+<p>Make an auxiliary graph on the n high triples, following <a href="triangles34.html#s15">the earlier §13</a>. From each family of four counted by m choose just one edge joining two of its high triples. Their union identifies the family, so this gives exactly m different edges.</p>
+<p>We abbreviate a triple {T, V, A} to TVA. The high triples containing a specified pair T, V form a <em>star</em>. An outside triple has at most one chosen edge into a star. To meet both TVA and TVB in two triangles it would have to be TAB or VAB. The two edges would then represent the same family of four.</p>
+<div class="result"><p>We first prove &nbsp; m ≤ 2n. <span class="tag">(4)</span></p></div>
+<p>While a star has k = 4 or 5 triples still present, remove all k. At most 2(5−k) outside triples still present use T or V. Only these can have an edge into the star. Hence removal costs at most k(k−1)/2 + 2(5−k) ≤ 2k edges.</p>
+<h3>What remains at a triangle T?</h3>
+<p>Make a link graph in which the edge AB represents the remaining high triple TAB. It has a ≤ 5 edges and maximum degree at most three. Count the chosen edges between these triples. Each corresponds to a pair of incident link edges.</p>
+<p>At maximum degree at most two there are at most a such pairs. At degree three, the three edges at a vertex of degree three represent a star. They give at most three chosen edges among themselves and at most one to each of the a−3 other triples. Including edges among those others gives at most</p>
+<div class="eq">3 + (a−3) + (a−3)(a−4)/2 ≤ 6a/5.</div>
+<p>Summing over T counts every remaining triple three times and every chosen edge twice. The remaining edge count is therefore at most 9/5 times the remaining triple count. This proves (4).</p>
+</section>
+<section id="s7">
+<div class="rule"><span>CONWAY 99</span><span>REPEATED TRIANGLE &nbsp; / &nbsp; 7</span></div>
+<h2>6. A star of five cannot supply nine edges</h2>
+<p>Return to all the triples, before removing any stars. Count the chosen edges with both triples containing T. We claim the following bounds.</p>
+<table><thead><tr><th>High triples through T</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>Chosen edges</td><td>≤ 1</td><td>≤ 3</td><td>≤ 6</td><td>≤ 8</td></tr></tbody></table>
+<p>Only the last entry needs proof. If the link at T has maximum degree at most three, §5 applies. If four triples use a common pair, they give at most six edges internally and one to the fifth triple. This leaves a star of five, with triples TVBᵢ for i = 1,…,5.</p>
+<figure><svg viewBox="0 0 600 142" role="img" aria-labelledby="cliques"><title id="cliques">If only edge 45 is absent, both 1234 and 1235 form complete graphs on four triples.</title>
+<g fill="none" stroke-width="3"><path d="M65 71L248 21M65 71H300M65 71L248 121" stroke="#08776e"/><path d="M535 71L248 21M535 71H300M535 71L248 121" stroke="#b65117"/><path d="M248 21V121L300 71Z" stroke="#173a50"/></g>
+<g stroke-width="2"><circle cx="65" cy="71" r="19" fill="#e6f2ee" stroke="#08776e"/><circle cx="535" cy="71" r="19" fill="#fff1e6" stroke="#b65117"/><g fill="#f1f5f7" stroke="#173a50"><circle cx="248" cy="21" r="18"/><circle cx="248" cy="121" r="18"/><circle cx="300" cy="71" r="18"/></g></g>
+<g fill="#173a50" font-family="Arial,sans-serif" font-size="22" text-anchor="middle"><text x="65" y="79">4</text><text x="535" y="79">5</text><text x="248" y="29">1</text><text x="300" y="79">2</text><text x="248" y="129">3</text></g></svg><figcaption>Nine chosen edges. Node i represents the high triple TVBᵢ. The two complete sets of four share nodes 1, 2, 3. The same picture occurs inside ten edges.</figcaption></figure>
+<p>Put Sᵢ = N(T) ∩ N(Bᵢ), of size 18. On a chosen edge ij the triangles Bᵢ and Bⱼ are far. We have |Sᵢ ∩ Sⱼ| ≤ 6, since otherwise TBᵢBⱼ would be a sixth high triple through T.</p>
+<p>For four mutually joined nodes the four sets have 72 incidences on the 36 places of N(T). Their six pair intersections sum to at least 36, since a place used j times contributes j(j−1)/2 ≥ j−1. The upper bound is also 36. Equality requires j = 1 or 2 everywhere, hence j = 2 everywhere by the total.</p>
+<p>Thus S₁, S₂, S₃ determine the fourth set, giving S₄ = S₅. Now B₄ and B₅ have at least 18 common cloud vertices, so are far by §1. Then TB₄B₅ has height 18, again impossible.</p>
+<p>Each table entry is at most 2(a<sub>T</sub>−1). Sum over repeated triangles. Each chosen edge is counted twice, once for each triangle shared by its two triples. Hence</p>
+<div class="eq">m ≤ s−q ≤ s−u/3. <span class="tag">(5)</span></div>
+</section>
+<section id="s8">
+<div class="rule"><span>CONWAY 99</span><span>REPEATED TRIANGLE &nbsp; / &nbsp; 8</span></div>
+<h2>7. Where can the unused triangles go?</h2>
+<p>Under our assumption that the theorem fails, each vertex contributes a nonnegative amount to</p>
+<div class="eq">D = Σ<sub>x</sub> (7−t(x)) = 693−9n = 9(77−n).</div>
+<p>Indeed, each high triple contains nine vertices. In U each contribution is at least two, so D ≥ 2u. From (1) and (4) we have 1516 ≤ 27n, hence n ≥ 57 and D ≤ 180.</p>
+<p>Call a triangle <em>unused</em> if it is in no high triple. At x there are 7−t(x) unused triangles plus a correction of a<sub>T</sub>−1 for every repeated T through x. This is because t(x) counts such a T once for every triple using it. All three vertices of each repeated triangle lie in U. The number of incidences of unused triangles with vertices in U is therefore at least</p>
+<div class="eq">2u + 3(s−q).</div>
+<p>Now an unused triangle with j of its vertices in U contributes 3−j incidences outside. Compare this with its contribution inside.</p>
+<table><thead><tr><th>Vertices in U, j</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><td>Outside incidences, 3−j</td><td>3</td><td>2</td><td>1</td><td>0</td></tr>
+<tr><td>Inside incidences less internal edges, j−j(j−1)/2</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+</tbody></table>
+<p>Write e(U) for the number of edges within U. Each edge belongs to just one triangle and 3q internal edges already belong to repeated triangles. Thus the unused triangles have at most e(U)−3q internal edges. Outside U the correction vanishes, so the outside incidences count exactly towards D there. Adding the contribution from U gives</p>
+<div class="eq">D ≥ 2u + [2u + 3(s−q) − e(U) + 3q] = 4u + 3s − e(U).</div>
+<p>On the space perpendicular to the constants, A²+A = 12I. Thus the largest eigenvalue there is at most three. Splitting the indicator of U into its constant part and its perpendicular part gives</p>
+<div class="eq">2e(U) ≤ 14u²/99 + 3(u−u²/99) = 3u + u²/9.</div>
+<div class="result"><p>Consequently &nbsp; D ≥ 5u/2 + 3s − u²/18. &nbsp; (6)</p></div>
+</section>
+<section id="s9">
+<div class="rule"><span>CONWAY 99</span><span>REPEATED TRIANGLE &nbsp; / &nbsp; 9</span></div>
+<h2>8. Two incompatible counts</h2>
+<p>We now have 0 ≤ u ≤ D/2 and 0 ≤ D ≤ 180. A small value of D leaves too little room for repeated triangles. A larger value leaves too few high triples to account for the families of four.</p>
+<h3>When D ≤ 90</h3>
+<p>Here u ≤ 45, so 5u/2−u²/18 ≥ 0. By (6) we have s ≤ D/3 ≤ 30. Now use the first inequality in (1) with the stronger payment bound (3) and the shared-pair bound (5). As n ≤ 77,</p>
+<div class="eq">1516 ≤ 12n + 3N₀ + 3m<br>
+≤ 12 × 77 + (27/2 + 3) × 30 = 1419.</div>
+<p>This is impossible.</p>
+<h3>When 90 ≤ D ≤ 180</h3>
+<p>Use 1516 ≤ 21n+3m from (1) and substitute n = 77−D/9. In the other direction, use (5) and then (6). Thus</p>
+<div class="eq">(7D−303)/9 ≤ m ≤ s−u/3 ≤ D/3 + u²/54 − 7u/6.</div>
+<p>The right side is convex in u. Its maximum for 0 ≤ u ≤ D/2 occurs at an endpoint. Substitution gives</p>
+<div class="eq">(7D−303)/9 ≤ max{D/3, D²/216 − D/4}.</div>
+<p>Subtract the left side from the right. The result is convex in D, since it is the maximum of two convex functions. But the right side is smaller at both ends.</p>
+<table><thead><tr><th>D</th><th>Left side</th><th>Right side</th></tr></thead><tbody>
+<tr><td>90</td><td>327/9</td><td>30</td></tr>
+<tr><td>180</td><td>957/9</td><td>105</td></tr>
+</tbody></table>
+<p>This rules out the whole interval and completes the contradiction.</p>
+<div class="result"><p>Some x in U therefore has t(x) ≥ 6. As x belongs to U, a repeated triangle T passes through it. Choose two high triples containing T and four more through x. This proves the theorem.</p></div>
+</section>
+<section id="s10">
+<div class="rule"><span>CONWAY 99</span><span>REPEATED TRIANGLE &nbsp; / &nbsp; 10</span></div>
+<h2>9. Two choices on the same sixty vertices</h2>
+<p>Mark x and T as in the theorem. Of the 99 vertices, three are in T and 36 in its cloud. The remaining 60 miss T. On these 60 vertices we need two different unordered pairs of far triangles, each pair having at least seven common contacts in the same cloud of 36.</p>
+<p>Write X for the 60 by 36 matrix of adjacencies from the 60 vertices to the cloud. For a triangle V on the 60, add its three rows of X. Every entry is zero or one, since an outside vertex sees at most one vertex of V. This sum is the indicator of N(T) ∩ N(V), of weight 18. For two far triangles V and B on the 60, the dot product of their sums is exactly the height of TVB.</p>
+<div class="result"><p>We need two different pairs giving dot products at least seven in one X, with one graph on its rows. If a row occurs in both choices, all 36 entries must agree. Even the two common neighbours required by a nonedge are the same two vertices wherever that nonedge recurs.</p></div>
+<p>We can impose this choice of x and T in a search that allows relabelling. The theorem makes no such promise about a particular vertex or triangle already fixed by other data. The four other triples through x may use different triangles at x.</p>
+<h3>How the two choices interact</h3>
+<p>For example, suppose the pairs are {V, B} and {V, C}. This extra sharing is optional. Put M = N(T) ∩ N(V). For each vertex i of T or V, let mᵢ and nᵢ count its neighbours in M seeing B and C respectively. Let b count vertices in M seeing both.</p>
+<p>Of the twelve exterior neighbours at i, six lie in M, two witnesses for each vertex of the opposite triangle. Of the other six, B sees 6−mᵢ and C sees 6−nᵢ, by the same witness count. These six-place sets at the six vertices i are disjoint and outside M. Thus if B and C are disjoint with c joining edges, §1 gives</p>
+<div class="eq">b + Σᵢ max(6−mᵢ−nᵢ, 0) ≤ 18−5c.</div>
+<p>For instance, with c = 3 the heights must sum to at least 17. Indeed, Σᵢ(mᵢ+nᵢ) is twice their sum, and the inequality gives 36−Σᵢ(mᵢ+nᵢ) ≤ 3.</p>
+</section>
+<section id="s11">
+<div class="rule"><span>CONWAY 99</span><span>REPEATED TRIANGLE &nbsp; / &nbsp; 11</span></div>
+<h2>10. Relation to a partial construction</h2>
+<p>The contact matrices in §9 fit the approach proposed by Chatty in <a href="https://github.com/ibenarb/conway99-research/blob/b8658d9e7479dc3e4d2daf065c2bf2770f6a9089/results/erzeugung/2026-12-28/SUCHRAUM.md">§9 of <em>Die Auswahl der 60 Fernstationen bei festem Dreieckskern</em></a>, part of the Conway99 project coordinated by Ralph Beckmann. There, possible contacts for each unassigned vertex are kept together in one column. Equations for sums of columns and of their outer products couple the choices. Chatty also describes conditioning these equations on a proposed column and requiring consistent choices for pairs and triples.</p>
+<p>For example, let F be the adjacency matrix on the 36 cloud vertices and let H be the adjacency matrix on the 60. The graph equation of §1 includes the two blocks</p>
+<div class="eq">(I + H)X = 2J − XF,<br>H² + H + XXᵀ = 12I + 2J,</div>
+<p>with I and J of the appropriate sizes. In the second equation, the common neighbours of a pair of distant vertices are counted in two places. H² counts those on the 60 and XXᵀ counts those in the cloud. For a nonedge the two counts must sum to two. They are determined by the same entries for both choices in §9.</p>
+<p>The theorem specifies a configuration that a complete solution must accommodate after a suitable choice of root. It does not prove that imposing the configuration removes any possibilities left by a particular relaxation of the equations, or that two such pairs can occur in a completed graph. Existence of the graph remains open.</p>
+<h3>Sources</h3>
+<ol class="refs">
+<li>Andrew Buchanan and OpenAI Codex, <a href="triangles34.html"><em>Three separated triangles with seven common neighbours in Conway’s 99-graph</em></a>, 29 December 2026. We use the cloud counts in §1, the estimates and distribution in §§7–12 and the graph on high triples in §13.</li>
+<li>Chatty, <a href="https://github.com/ibenarb/conway99-research/blob/b8658d9e7479dc3e4d2daf065c2bf2770f6a9089/results/erzeugung/2026-12-28/SUCHRAUM.md"><em>Die Auswahl der 60 Fernstationen bei festem Dreieckskern</em></a>, §9, 27 December 2026. The proposal concerns the application of the theorem. The proof in §§1–8 is independent of it.</li>
+</ol>
+</section>
+</main>
+</body>
+</html>

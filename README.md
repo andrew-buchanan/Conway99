@@ -8,6 +8,16 @@ The question remains open. These notes explore what would have to be true if suc
 
 ## Research articles
 
+### [Six triples through one vertex of Conway’s 99-graph](https://anselan.com/conway99/notes/repeatedtriangle.html)
+
+*Andrew Buchanan and OpenAI Codex · 29 December 2026*
+
+Call a triple of disjoint triangles qualifying if there are no edges between the triangles and at least seven outside vertices each see all three triangles.
+
+In any graph satisfying Conway’s conditions, some vertex lies on triangles in at least six qualifying triples. At least two of those triples use the same triangle through that vertex.
+
+[HTML source](notes/repeatedtriangle.html)
+
 ### [Three separated triangles with seven common neighbours in Conway’s 99-graph](https://anselan.com/conway99/notes/triangles34.html)
 
 *Andrew Buchanan and OpenAI Codex · 29 December 2026*
