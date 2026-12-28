@@ -8,6 +8,16 @@ The question remains open. These notes explore what would have to be true if suc
 
 ## Research articles
 
+### [Any 69 rows determine Conway’s 99-graph up to one swap](https://anselan.com/conway99/notes/rows69.html)
+
+*Andrew Buchanan and OpenAI Codex · 28 December 2026*
+
+Suppose we know the full neighbour lists of any 69 of the 99 vertices. Only the edges among the other 30 remain undecided. There are at most two ways to complete the graph. If there are two, swapping the labels of two of those 30 vertices turns one answer into the other.
+
+This extends the 73-row result of Chatty in the project coordinated by Ralph Beckmann. If every label must be fixed, the sharp bound remains 74 rows, assuming a graph exists.
+
+[HTML source](notes/rows69.html)
+
 ### [Reconstruction from 26 rooted eigenvectors](notes/reconstruction-26.pdf)
 
 *Andrew Buchanan and OpenAI Codex · 28 December 2026*

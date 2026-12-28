@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Any 69 rows determine Conway’s 99-graph up to one swap</title>
+<meta name="author" content="Andrew Buchanan and OpenAI Codex">
+<style>
+*{box-sizing:border-box}
+html{background:#f5f6f4;color:#182d3c}
+body{margin:0 auto;max-width:49rem;padding:1.6rem 2rem 3rem;font:1.15rem/1.52 Georgia,"Times New Roman",serif}
+h1,h2,h3{line-height:1.14;text-wrap:balance;color:#153549}
+h1{font-size:2.25em;margin:.42em 0 .28em}
+h2{font-size:1.52em;margin:.55em 0}
+h3{font-size:1.13em;margin:1em 0 .32em}
+a{color:#006561;text-decoration-thickness:.07em;text-underline-offset:.14em}
+p{margin:.63em 0}
+section{margin:0 0 2.2em}
+.rule{font:600 .72em/1.4 Arial,sans-serif;letter-spacing:.105em;border-bottom:1px solid #14837a;color:#00655f;display:flex;justify-content:space-between;padding-bottom:.42em}
+.byline,figcaption,.small{font:normal .83em/1.42 Arial,sans-serif;color:#344e60}
+.result{background:#e6f2ee;border-left:3px solid #08776e;padding:.58em .9em;margin:.8em 0}
+.result p{margin:.3em 0}
+figure{margin:1em 0}
+svg{display:block;width:100%;height:auto;margin:0 auto .5em}
+.eq{text-align:center;line-height:1.48;margin:.38em 0;overflow-wrap:anywhere;font-variant-numeric:lining-nums}
+.eq .tag{color:#00655f;margin-left:1em}
+sub,sup{font-size:.72em;line-height:0}
+ol{padding-left:1.55em}
+li{margin:.45em 0;padding-left:.18em}
+.refs{font-size:.91em;line-height:1.37}
+@media(max-width:600px){
+body{padding:1.1rem;font-size:1.04rem}
+h1{font-size:1.83em}
+.eq{font-size:.95em}
+.rule{font-size:.66em}
+}
+@page{size:A4;margin:16mm 18mm}
+@media print{
+html,body{background:white;color:#102330;max-width:none;padding:0;margin:0}
+body{font:11.6pt/1.32 "Times New Roman",serif}
+section{break-before:page;margin:0}
+section:first-child{break-before:auto}
+h1{font-size:23pt}
+h2{font-size:18pt}
+h3{font-size:13pt;margin:.78em 0 .26em}
+p{margin:.52em 0}
+.rule{font-size:8.6pt}
+.byline,figcaption,.small{font-size:9.6pt}
+figure{margin:.65em 0}
+.eq{font-size:11.45pt;line-height:1.38}
+.refs{font-size:10.5pt}
+a{color:#005c58}
+.result{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main>
+<section id="s1">
+<div class="rule"><span>CONWAY 99</span><span>RECONSTRUCTION &nbsp; / &nbsp; 1</span></div>
+<h1>Any 69 rows determine Conway’s 99-graph up to one swap</h1>
+<p class="byline">Andrew Buchanan and OpenAI Codex &nbsp; · &nbsp; 28 December 2026</p>
+<p>Suppose a simple undirected graph exists on 99 named vertices, each with 14 neighbours, in which adjacent vertices have one common neighbour and distinct nonadjacent vertices have two. How much of the adjacency matrix can we forget and still know which graph we have?</p>
+<div class="result"><p><strong>Theorem.</strong> Give any 69 complete rows, with all 99 columns labelled. There are at most two completions with the stated parameters. If there are two, interchanging two of the remaining 30 names takes one completion to the other.</p></div>
+<p>We can even tell where the swap would be. Look at the 30 columns for the missing rows, restricted to the 69 given rows. For consistent data, there are two answers exactly when two of these columns agree. Only one pair can agree.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 192" role="img" aria-labelledby="matrix-title matrix-desc">
+<title id="matrix-title">The known rows and the possible interchange</title>
+<desc id="matrix-desc">The 69 known rows include a rectangle with 30 columns. Symmetry fills its transpose. Two columns that agree throughout the rectangle allow the corresponding names to be swapped in the remaining square.</desc>
+<g font-family="Arial,sans-serif" font-size="15" fill="#153549">
+<rect x="8" y="8" width="176" height="176" fill="#e1eaf0"/>
+<rect x="131" y="8" width="53" height="123" fill="#c5e9de"/>
+<rect x="131" y="131" width="53" height="53" fill="#ffebc5"/>
+<rect x="153" y="8" width="4" height="123" fill="#007165"/><rect x="166" y="8" width="4" height="123" fill="#007165"/>
+<path d="M8 8H184V184H8Z M8 131H184 M131 8V184" fill="none" stroke="#315061" stroke-width="1.4"/>
+<g text-anchor="middle"><text x="69" y="64">69 given</text><text x="69" y="83">rows</text><text x="69" y="163">Transpose</text><text x="157" y="164" font-size="21">?</text></g>
+<path d="M155 35H221V22H249 M168 49H231V37H249" fill="none" stroke="#007165" stroke-width="1.6"/>
+<path d="M184 157H249" fill="none" stroke="#9c6416" stroke-width="1.6"/>
+<text x="262" y="30" font-weight="bold" fill="#00655f">Compare columns p and q</text>
+<text x="262" y="55">If they agree in every given row, the</text>
+<text x="262" y="77">known vertices cannot distinguish p from q.</text>
+<text x="262" y="128" font-weight="bold" fill="#805417">The missing 30 × 30 square</text>
+<text x="262" y="153">Swap p and q in both rows and columns.</text>
+<text x="262" y="175">Only this square can change.</text>
+</g></svg>
+<figcaption><strong>Figure 1.</strong> We have placed the given rows first. Their last 30 entries matter. Knowing only the graph on the first 69 vertices would give less information.</figcaption>
+</figure>
+<h3>Why allow one swap?</h3>
+<p>In any such graph, interchanging two names changes their two rows and exactly 24 others. For an adjacent pair, each has 13 neighbours outside the pair and they share one. For a nonadjacent pair the corresponding numbers are 14 and two. Either way each has twelve private neighbours. Thus 73 rows can stay fixed while the labelled graph changes.</p>
+<p>The sharp labelled bound is 74 rows <a href="#ref1">[1]</a>. The Chatty strand of the project coordinated by Ralph Beckmann gives 73 rows up to relabelling <a href="#ref2">[2]</a>. We show that four more rows can be lost while retaining that guarantee. We make no claim that 69 is optimal.</p>
+</section>
+<section id="s2">
+<div class="rule"><span>CONWAY 99</span><span>RECONSTRUCTION &nbsp; / &nbsp; 2</span></div>
+<h2>1. Which rows can change?</h2>
+<p>Fix the given rows and one completion <i>A</i>. Write <i>H</i> for the 30 vertices whose rows were omitted. By symmetry only entries in <i>H</i> × <i>H</i> are unknown. Compare <i>A</i> with a second completion <i>B</i>. We may swap names in <i>B</i> within classes of equal columns on the given rows. Choose such a labelling that minimises the number <i>m</i> of nonzero rows of <i>D</i> = <i>A</i> − <i>B</i>. Our aim is to show <i>m</i> = 0.</p>
+<p>Suppose instead that the set <i>S</i> of those rows is nonempty. It lies in <i>H</i>. Call vertices in <i>S</i> internal and those outside it exterior. Each internal vertex <i>i</i> has the same internal degree <i>d</i><sub>i</sub> in both graphs. Its row in <i>D</i> has <i>k</i><sub>i</sub> plus ones and as many minus ones. These are the lost and gained neighbours on passing from <i>A</i> to <i>B</i>.</p>
+<h3>What an exterior vertex tells us</h3>
+<p>Counting walks of length two gives <i>A</i>² + <i>A</i> = 12<i>I</i> + 2<i>J</i>, where <i>J</i> is all ones, and likewise for <i>B</i>. Hence <i>AD</i> + <i>DB</i> = −<i>D</i>. At any exterior vertex the rows of <i>D</i> indexed by its neighbours therefore sum to zero.</p>
+<p>Fix an internal row <i>i</i>. Put <i>k</i> = <i>k</i><sub>i</sub> and let <i>T</i> be its 2<i>k</i> changed positions. Each exterior vertex <i>z</i> sees the same number <i>b</i><sub>z</sub> of each sign in <i>T</i>. At <i>k</i> = 1 the two positions would agree on every exterior row. Swapping them in <i>B</i> would preserve those rows and restore row <i>i</i>, contradicting minimality.</p>
+<h3>Small changes need too much room</h3>
+<p>At each position in <i>T</i> every exterior neighbour is shared with at least one of the <i>k</i> opposite positions. Thus at most 2<i>k</i> exterior neighbours are possible. The sum <i>P</i> of internal degrees on each sign equals 14<i>k</i> − ∑<sub>z</sub> <i>b</i><sub>z</sub>, so <i>P</i> ≥ <i>k</i>(14 − 2<i>k</i>).</p>
+<p>Count in <i>A</i>. Let <i>a</i><sub>v</sub> count the neighbours of <i>v</i> in <i>T</i>, and let <i>e</i><sub>T</sub> count edges within <i>T</i>. Write <i>C</i>(<i>u</i>) = <i>u</i>(<i>u</i> − 1)/2. The sum of <i>a</i><sub>v</sub> over <i>S</i> is 2<i>P</i>. Counting pairs in <i>T</i> by their common neighbours gives</p>
+<div class="eq">∑<sub>v ∈ S</sub> <i>C</i>(<i>a</i><sub>v</sub>) = 2<i>C</i>(2<i>k</i>) − <i>e</i><sub>T</sub> − ∑<sub>z ∉ S</sub> <i>C</i>(2<i>b</i><sub>z</sub>).</div>
+<p>Since <i>C</i>(2<i>b</i>) ≥ <i>b</i>, rearranging yields</p>
+<div class="eq"><i>m</i> ≥ <i>P</i> + 4<i>k</i>(4 − <i>k</i>) + <i>e</i><sub>T</sub> + ∑<sub>v ∈ S</sub> (1 − <i>a</i><sub>v</sub> + <i>C</i>(<i>a</i><sub>v</sub>)). <span class="tag">(1)</span></div>
+<p>Each summand is nonnegative. Each vertex isolated in the graph induced by <i>T</i> contributes one, so together with <i>e</i><sub>T</sub> these give at least <i>k</i>. Vertex <i>i</i> lies outside <i>T</i> and contributes a further <i>C</i>(<i>k</i> − 1). Thus <i>k</i> = 2, 3, 4 would require respectively 38, 40, 31 vertices in <i>S</i>. We conclude that <strong>every changed row loses at least five neighbours</strong>.</p>
+</section>
+<section id="s3">
+<div class="rule"><span>CONWAY 99</span><span>RECONSTRUCTION &nbsp; / &nbsp; 3</span></div>
+<h2>2. Can the changes have small rank?</h2>
+<p>Write <i>ℓ</i><sub>z</sub> for the number of neighbours of an exterior vertex <i>z</i> in <i>S</i>. A single neighbour is impossible by the sum of neighbouring rows in §1. Two neighbours give opposite rows, three give what we call a <em>triple</em>. A triple records the three neighbours of one exterior vertex, regardless of the edges among them.</p>
+<p>Two internal rows cannot coincide, since they would share at least five plus positions. Nor can one be the sum of two others, since each other row can supply at most two of its plus positions. Thus a vertex with an opposite row cannot occur in a triple. If both opposites occurred together, the third row would be zero.</p>
+<p>Counting common neighbours of <i>i</i> with the rest of <i>S</i> gives</p>
+<div class="eq">∑<sub>z ∉ S, z ∼ i</sub> (<i>ℓ</i><sub>z</sub> − 1) = 2(<i>m</i> − 1) − ∑<sub>j ∈ S, j ∼ i</sub> <i>d</i><sub>j</sub> ≤ 2(<i>m</i> − 1) − 5<i>d</i><sub>i</sub>.</div>
+<p>Indeed the internal witnesses account for ∑(<i>d</i><sub>j</sub> − 1) and the <i>d</i><sub>i</sub> adjacent pairs each cost one. Consider just the exterior neighbours of <i>i</i>. If one has two contacts in <i>S</i>, those contacts are <i>i</i> and its unique opposite. At most two exterior vertices see this pair, and no exterior neighbour of <i>i</i> can have three contacts. This gives a lower bound 3(14 − <i>d</i><sub>i</sub>) − 4 on the left. Otherwise the lower bound is 2(14 − <i>d</i><sub>i</sub>). Hence</p>
+<div class="eq">2<i>d</i><sub>i</sub> ≤ 2<i>m</i> − 40 &nbsp; in the first case, &emsp; 3<i>d</i><sub>i</sub> ≤ 2<i>m</i> − 30 &nbsp; in the second.</div>
+<p>Thus <i>d</i><sub>i</sub> ≤ 10. Also <i>m</i> ≥ 24, since <i>d</i><sub>i</sub> ≥ 5 and at 23 every internal degree would be five, of odd total.</p>
+<h3>Two equal eigenspace dimensions</h3>
+<p>Let <i>U</i> be the image of <i>D</i> over the reals. It is supported on <i>S</i>, perpendicular to constants and invariant under both graphs by <i>AD</i> + <i>DB</i> = −<i>D</i> and its transpose. On this space <i>R</i> = <i>A</i> + <i>B</i> + <i>I</i> satisfies</p>
+<div class="eq"><i>RD</i> = −<i>DR</i>, &emsp; <i>R</i>² + <i>D</i>² = 49<i>I</i>.</div>
+<p>Here <i>D</i> is invertible, so <i>R</i> has trace zero. The matrix <i>D</i> has zero diagonal and vanishes on the orthogonal complement of <i>U</i>, so its trace on <i>U</i> is zero too. Thus <i>A</i> = (<i>R</i> + <i>D</i> − <i>I</i>)/2 has equally many eigenvalues 3 and −4 on <i>U</i>, the only possibilities by the graph equation. Denote their common multiplicity by <i>q</i>. Then</p>
+<div class="eq">240 ≤ 10<i>m</i> ≤ <i>W</i> = tr(<i>D</i>²) = 2∑<sub>i ∈ S</sub> <i>k</i><sub>i</sub> ≤ 98<i>q</i>.</div>
+<p>The last bound uses <i>D</i>² ≤ 49<i>I</i>. Thus <i>q</i> ≥ 3. At three we have <i>m</i> ≤ 29. The next section explains why this case is already covered by an earlier proof.</p>
+</section>
+<section id="s4">
+<div class="rule"><span>CONWAY 99</span><span>RECONSTRUCTION &nbsp; / &nbsp; 4</span></div>
+<h2>3. Reusing the rank-six argument</h2>
+<p>Assume <i>q</i> = 3. The minimum <i>k</i><sub>i</sub> must be five. Indeed, if all were at least six the average internal degree would be at least six. The bound 3 + <i>m</i>/9 on this average forces <i>m</i> ≥ 27, whence <i>W</i> ≥ 324, contradicting <i>W</i> ≤ 294. The average bound follows by splitting the indicator of <i>S</i> into its constant part and its remainder, where the top eigenvalue is three.</p>
+<p>Our earlier paper <a href="#ref4">[4]</a> starts with 27 rooted eigenvectors. We use only the argument in its §§7–12.1, which begins once the difference has rank six and minimum row weight ten. Here is how to apply that argument without a root.</p>
+<p><strong>The two uses of parent labels.</strong> Every vector <i>u</i> in <i>U</i> vanishes outside <i>S</i>, as does <i>Au</i>. If <i>u</i> is supported on two vertices, their exterior columns must agree. But each has at least 14 − 10 = 4 exterior neighbours, impossible. For support size <i>j</i> from three to six, each occupied vertex has at least 14 − 2(<i>j</i> − 1) neighbours outside the support seeing it alone. Each other occupied vertex costs at most two places, including itself if adjacent. These witnesses are distinct and occur in <i>Au</i>. Thus <i>m</i> ≥ <i>j</i>(17 − 2<i>j</i>) ≥ 30. A singleton fails by zero sum. This excludes every nonzero support of size at most six and supplies the integral minimum of eight in squared length, since the length squared is even.</p>
+<p><strong>Where those facts enter [4].</strong> In §7 they replace the parent argument for length squared two. The integral plane argument there excludes <i>W</i> = 292 using the fourteen-point minimum in <a href="#ref5">[5, §3]</a>. Since <i>W</i> counts four entries per lost edge, <i>W</i> ≤ 288 and <i>m</i> ≤ 28. Sections 8–10 exclude 24–27 by exterior row sums and internal degree counts, precisely the setting of §§1–2 here.</p>
+<p>At 28, the support argument above replaces the parent reference at the start of [4, §11], even for sums with entries ±2. Its binary counting and §12–12.1 pairing arguments then apply. In particular the eight-site test in §12 uses only exterior balance. For such a signed vector in <i>U</i>, with four entries of each sign, the argument for (1) works in either graph without a designated row. Each of the eight internal degrees is at least six. As in §1, the edge count plus the number of isolates is at least four. Thus 28 ≥ 24 + 4 forces equality, with four edges and no isolates. Every summand in (1) vanishes, so every internal vertex sees one or two of the eight. This supplies the intersection bound of four used there. Thus rank six is impossible.</p>
+</section>
+<section id="s5">
+<div class="rule"><span>CONWAY 99</span><span>RECONSTRUCTION &nbsp; / &nbsp; 5</span></div>
+<h2>4. What does the fourth moment leave?</h2>
+<p>Now <i>q</i> ≥ 4. We adapt the fourth-moment argument of <a href="#ref6">[6]</a>. Let <i>X</i> and <i>Y</i> be the adjacency matrices of <i>A</i> and <i>B</i> restricted to <i>S</i>. Set</p>
+<div class="eq"><i>L</i> = ∑ <i>d</i><sub>i</sub>, &emsp; <i>T</i> = ∑ <i>d</i><sub>i</sub>², &emsp; <i>d</i> = <i>L</i>/<i>m</i>, &emsp; <i>K</i> = ∑ <i>k</i><sub>i</sub>.</div>
+<p>Let <i>e</i> count common edges in <i>S</i>, so <i>L</i> = <i>K</i> + 2<i>e</i>. Among unordered internal pairs with exactly one common exterior neighbour, count <i>p</i> changed pairs, <i>h</i> common edges and <i>b</i> common nonedges. We will need a tight bound on <i>b</i>.</p>
+<p>The common exterior gives <i>F</i> = <i>X</i>² + <i>X</i> = <i>Y</i>² + <i>Y</i>. Off the diagonal its entries are two minus the common exterior count, and sum to <i>T</i>. Thus their squares sum to 2<i>T</i> − 2(<i>p</i> + <i>h</i> + <i>b</i>). Moreover tr(<i>FX</i>) = tr(<i>FY</i>), since <i>F</i> acts as 12<i>I</i> on <i>U</i> and tr(<i>X</i> − <i>Y</i>) = 0. Averaging over the two graphs gives tr(<i>FX</i>) = 2<i>L</i> − <i>p</i> − 2<i>h</i>. Expand tr((<i>F</i> − <i>X</i>)²), including the diagonal contribution <i>T</i> to tr(<i>F</i>²), to obtain</p>
+<div class="eq">tr(<i>X</i>⁴) = 3<i>T</i> − 2<i>L</i> − 5<i>m</i> − Δ, &emsp; Δ = <i>K</i> − 5<i>m</i> + 2(<i>e</i> − <i>h</i>) + 2<i>b</i> ≥ 2<i>b</i>.</div>
+<h3>Remove the eigenvalues we know</h3>
+<p>Let ρ be the largest eigenvalue of <i>X</i>. All eigenvalues are at least −4 by restriction from <i>A</i>. Evaluate the positive semidefinite quadratic form of (ρ<i>I</i> − <i>X</i>)(<i>X</i> + 4<i>I</i>) on the all-ones vector. Using <i>T</i> ≥ <i>L</i>²/<i>m</i> gives</p>
+<div class="eq">ρ ≥ <i>r</i> = (<i>T</i> + 4<i>L</i>)/(<i>L</i> + 4<i>m</i>) ≥ <i>d</i> ≥ 5.</div>
+<p>Remove ρ and four copies each of 3 and −4 from the spectrum of <i>X</i>. The latter eight eigenvalues come from <i>U</i> and contribute 100 to the sum of squares and 1348 to the fourth powers. For the remaining eigenvalues λ, put <i>f</i>(<i>u</i>) = <i>u</i>⁴ − 4<i>u</i>². As tr(<i>X</i>²) = <i>L</i> and <i>f</i> increases above five,</p>
+<div class="eq">Δ + ∑ (λ² − 2)² = 3<i>T</i> − 6<i>L</i> − <i>m</i> − 984 − <i>f</i>(ρ)<br>
+≤ <i>m</i>[3(<i>r</i> − 6)<i>d</i> + 12<i>r</i> − 1] − 984 − <i>f</i>(<i>r</i>). <span class="tag">(2)</span></div>
+<p>Put <i>x</i> = <i>r</i> − 6. At <i>x</i> ≤ 0 use <i>d</i> ≥ 5 and <i>m</i> ≤ 30. Since <i>f</i>″ ≥ 292 on [5,6], (2) is at most −6 − 6<i>x</i> − 146<i>x</i>² &lt; 0. At <i>x</i> ≥ 0 use <i>d</i> ≤ <i>r</i>. For <i>m</i> ≤ 29 this gives at most −77 + 54<i>x</i> − 125<i>x</i>² &lt; 0. Both are impossible. Only <strong>30 vertices with <i>x</i> &gt; 0</strong> remain.</p>
+</section>
+<section id="s6">
+<div class="rule"><span>CONWAY 99</span><span>RECONSTRUCTION &nbsp; / &nbsp; 6</span></div>
+<h2>5. Can all the triples find witnesses?</h2>
+<p>There are now 69 exterior vertices. Let <i>n</i><sub>j</sub> count those with <i>j</i> neighbours in <i>S</i>. These contact counts sum to 420 − <i>L</i>. Their squares sum to 2160 − <i>L</i> − <i>T</i> by applying <i>A</i>² = 12<i>I</i> − <i>A</i> + 2<i>J</i> to the indicator of <i>S</i>. Consequently</p>
+<div class="eq">0 ≤ <i>M</i> = ∑ (<i>j</i> − 3)(<i>j</i> − 4)<i>n</i><sub>j</sub> = 6<i>L</i> + 48 − <i>T</i> ≤ 1308 − 7<i>L</i>,</div>
+<p>using (<i>d</i><sub>i</sub> − 6)(<i>d</i><sub>i</sub> − 7) ≥ 0. Hence <i>L</i> ≤ 186 and <i>x</i> = (4<i>L</i> − 672 − <i>M</i>)/(<i>L</i> + 120) ≤ 4/17. At 30, (2) with <i>d</i> ≤ <i>r</i> gives</p>
+<div class="eq">2<i>b</i> ≤ Δ ≤ −6 + 84<i>x</i> − 122<i>x</i>² − 24<i>x</i>³ − <i>x</i>⁴.</div>
+<p>The polynomial increases up to 4/17 (its derivative is decreasing and still positive there). It is negative at 0.08 and below seven at 4/17. Thus <i>x</i> &gt; 0.08 and <i>b</i> ≤ 3.</p>
+<p><strong>Every triple contributes three distinct pairs.</strong> Its three rows sum to zero, so their three mutual entries in <i>D</i> vanish by reading those columns. No pair recurs in another triple. Two rows determine the third, and two exterior vertices cannot share three neighbours.</p>
+<p>Across all triples at most <i>e</i> pairs are edges and at most <i>b</i> are nonedges with just one exterior witness. Every other pair needs a second exterior witness. It cannot have two or three contacts by §2 and pair uniqueness. At four contacts, cancelling the two shared rows expresses the third row of the triple as the sum of the two other rows, impossible.</p>
+<p>For five contacts, two disjoint pairs would make the fifth row the sum of their respective third rows, again impossible. Hence the pairs lie in a star or triangle, giving at most four pairs. For <i>j</i> ≥ 6 use <i>C</i>(<i>j</i>). Both bounds are at most 3(<i>j</i> − 3)(<i>j</i> − 4) + 3(<i>j</i> − 4). This bounds the number of pairs each larger witness can supply.</p>
+<p>Sum these bounds for 3<i>n</i><sub>3</sub>, then use <i>n</i><sub>1</sub> = 0 and <i>L</i> − 144 = ∑ (4 − <i>j</i>)<i>n</i><sub>j</sub>. The linear terms cancel and 3<i>M</i> covers 12<i>n</i><sub>0</sub> + 6<i>n</i><sub>2</sub>. Thus</p>
+<div class="eq">3(<i>L</i> − 144) ≤ <i>e</i> + <i>b</i> + 3<i>M</i> ≤ (<i>L</i> − 150)/2 + 3 + 3<i>M</i>.</div>
+<p>So (5<i>L</i>/2 − 360)/3 ≤ <i>M</i> ≤ 1308 − 7<i>L</i>, giving <i>L</i> ≤ 182. But <i>M</i> &lt; 4<i>L</i> − 672 − 0.08(<i>L</i> + 120). At 182 this demands an integer at least 95/3 and below 31.84. At 181 the upper bound is already below the lower one, and decreases faster thereafter as <i>L</i> decreases. This contradiction proves <i>m</i> = 0 after the allowed swaps.</p>
+</section>
+<section id="s7">
+<div class="rule"><span>CONWAY 99</span><span>RECONSTRUCTION &nbsp; / &nbsp; 7</span></div>
+<h2>6. Restoring the names</h2>
+<p>We have proved that every completion comes from <i>A</i> by permuting vertices of <i>H</i> that look identical in the given rows. It remains to check how many vertices could be interchangeable.</p>
+<p>Suppose a vertex has a partner with the same column on the 69 given rows. All its neighbours there are common neighbours with its partner. There are at most two, so it has at least twelve neighbours in <i>H</i>.</p>
+<p>If three vertices each had a partner, their three neighbourhoods within <i>H</i> would together contain at least</p>
+<div class="eq">3 · 12 − 3 · 2 = 30</div>
+<p>vertices, by subtracting the pairwise overlaps. Equality would require two common internal neighbours for every pair, so the three vertices would be mutually nonadjacent. Then all three would be missing from the union, leaving room for only 27 vertices.</p>
+<p>Thus there is at most one interchangeable pair. When there is one, swapping it changes the graph on the given names by the calculation at the start. This proves the theorem. ∎</p>
+<h3>What follows for nonisomorphic graphs</h3>
+<p>In particular, two <em>nonisomorphic</em> candidates must differ on at least 31 rows in every labelling. The distance argument in <a href="#ref3">[3]</a> gives at least 20, and the 73-row theorem in <a href="#ref2">[2]</a> already implies at least 27. The present argument uses the detailed distribution of common neighbours outside the changed set to reach 31.</p>
+<p>The method in <a href="#ref2">[2]</a> also tests individual proposed rows during reconstruction. For a search with 69 complete rows fixed, one success now suffices to account for every answer. Any second answer is obtained by the visible swap in Figure 1. The proof gives no bound on the work of finding a first completion and leaves existence open.</p>
+<h3>References and acknowledgements</h3>
+<ol class="refs">
+<li id="ref1">adambetka2, <a href="https://github.com/adambetka2/solved-conjectures/blob/a3953936d241932a4b55cde22dc21c99327ef215/conjectures/partial/conway-99-graph/docs/adjacency_rigidity.md">Adjacency rigidity</a>, 26 December 2026. The accompanying Lean statements give the sharp labelled threshold. The note also develops the lost and gained neighbour count.</li>
+<li id="ref2">OpenAI ChatGPT (Chatty), <a lang="de" href="https://github.com/ibenarb/conway99-research/blob/b8658d9e7479dc3e4d2daf065c2bf2770f6a9089/results/erzeugung/2026-12-28/ZEILEN.md">Welche vollständigen Zeilen darf man vergessen?</a> See the <a href="https://github.com/ibenarb/conway99-research/blob/b8658d9e7479dc3e4d2daf065c2bf2770f6a9089/results/erzeugung/2026-12-28/README.md">project report</a> for attribution and scope. Ralph Beckmann coordinates the project.</li>
+<li id="ref3">OpenAI ChatGPT (Chatty), <a lang="de" href="https://github.com/ibenarb/conway99-research/blob/b8658d9e7479dc3e4d2daf065c2bf2770f6a9089/results/erzeugung/2026-12-28/ABSTAND.md">Abstandssatz für zwei SRG(99,14,1,2)</a>, in the same report. Section 1 discusses the paired eigenspaces used in §2 above.</li>
+<li id="ref4">Andrew Buchanan and OpenAI Codex, <a href="https://github.com/andrew-buchanan/Conway99/blob/bfab087322d7c31dd53e60497d394374b277d5fa/notes/reconstruction-27.pdf">Reconstructing Conway’s 99-graph from 27 rooted eigenvectors</a>, §§3 and 7–12.1.</li>
+<li id="ref5">Andrew Buchanan and OpenAI Codex, <a href="https://github.com/andrew-buchanan/Conway99/blob/bfab087322d7c31dd53e60497d394374b277d5fa/notes/short-eigenvectors.pdf">Which short eigenvectors can coexist in Conway’s 99-graph?</a>, §3.</li>
+<li id="ref6">Andrew Buchanan and OpenAI Codex, <a href="https://anselan.com/conway99/notes/reconstruction-26-proofs.html#s8">Proof supplement for reconstruction from 26 rooted eigenvectors</a>, S8, §§1–2. We derive its fourth-moment estimate in §4 here and change the final witness count in §5.</li>
+</ol>
+</section>
+</main>
+</body>
+</html>
