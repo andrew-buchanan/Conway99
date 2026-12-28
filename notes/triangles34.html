@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three separated triangles with seven common neighbours in Conway’s 99-graph</title>
+<meta name="author" content="Andrew Buchanan and OpenAI Codex">
+<style>
+*{box-sizing:border-box}
+html{background:#f5f6f4;color:#182d3c}
+body{margin:0 auto;max-width:49rem;padding:1.6rem 2rem 3rem;font:1.15rem/1.52 Georgia,"Times New Roman",serif}
+h1,h2,h3{line-height:1.14;text-wrap:balance;color:#153549}
+h1{font-size:2.25em;margin:.42em 0 .28em}
+h2{font-size:1.52em;margin:.55em 0}
+h3{font-size:1.13em;margin:1em 0 .32em}
+a{color:#006561;text-decoration-thickness:.07em;text-underline-offset:.14em}
+p{margin:.63em 0}
+section{margin:0 0 2.2em}
+.rule{font:600 .72em/1.4 Arial,sans-serif;letter-spacing:.105em;border-bottom:1px solid #14837a;color:#00655f;display:flex;justify-content:space-between;padding-bottom:.42em}
+.byline,figcaption,.small{font:normal .83em/1.42 Arial,sans-serif;color:#344e60}
+.result{background:#e6f2ee;border-left:3px solid #08776e;padding:.58em .9em;margin:.8em 0}
+.result p{margin:.3em 0}
+figure{margin:1em 0}
+svg{display:block;width:100%;height:auto;margin:0 auto .5em}
+.eq{text-align:center;line-height:1.48;margin:.38em 0;overflow-wrap:anywhere;font-variant-numeric:lining-nums}
+.eq .tag{color:#00655f;margin-left:1em}
+sub,sup{font-size:.72em;line-height:0}
+ol{padding-left:1.55em}
+li{margin:.45em 0;padding-left:.18em}
+.refs{font-size:.91em;line-height:1.37}
+@media(max-width:600px){
+body{padding:1.1rem;font-size:1.04rem}
+h1{font-size:1.83em}
+.eq{font-size:.95em}
+.rule{font-size:.66em}
+}
+@page{size:A4;margin:16mm 18mm}
+@media print{
+html,body{background:white;color:#102330;max-width:none;padding:0;margin:0}
+body{font:11.6pt/1.32 "Times New Roman",serif}
+section{break-before:page;margin:0}
+section:first-child{break-before:auto}
+h1{font-size:23pt}
+h2{font-size:18pt}
+h3{font-size:13pt;margin:.78em 0 .26em}
+p{margin:.52em 0}
+.rule{font-size:8.6pt}
+.byline,figcaption,.small{font-size:9.6pt}
+figure{margin:.65em 0}
+.eq{font-size:11.45pt;line-height:1.38}
+.refs{font-size:10.5pt}
+a{color:#005c58}
+.result{print-color-adjust:exact}
+}
+table{width:100%;border-collapse:collapse;font:normal .87em/1.35 Arial,sans-serif}td,th{padding:.5em .24em;text-align:center;border-bottom:1px solid #a7c6c1}td:first-child,th:first-child{text-align:left}th{color:#065e57}p,li{overflow-wrap:anywhere}.refs li{margin-bottom:1em}@media print{body{font-size:11.4pt}.eq{font-size:11.25pt}}
+</style>
+</head>
+<body>
+
+<main>
+<section id="s1">
+<div class="rule"><span>CONWAY 99</span><span>SEPARATED TRIANGLES &nbsp; / &nbsp; 1</span></div>
+<h1>Three separated triangles with seven common neighbours in Conway’s 99-graph</h1>
+<p class="byline">Andrew Buchanan and OpenAI Codex &nbsp; · &nbsp; 29 December 2026</p>
+<p>Suppose a simple undirected graph has 99 vertices, each of degree 14. Each adjacent pair has one common neighbour and each distinct nonadjacent pair has two. Call two triangles <em>far</em> if they are disjoint with no edge between them. A <em>family</em> consists of pairwise far triangles.</p>
+<div class="result"><p><strong>Theorem.</strong> There are at least 34 unordered families of three triangles for which at least seven vertices are adjacent to a vertex of each triangle.</p></div>
+<figure><svg viewBox="0 0 600 200" role="img" aria-labelledby="contacts"><title id="contacts">Three separate triangles. A contact x joins one vertex in each. Six more contacts are required.</title>
+<g fill="#e4f2ed" stroke="#07746d" stroke-width="3"><path d="M50 28H150L100 95Z M250 28H350L300 95Z M450 28H550L500 95Z"/></g>
+<path d="M100 95L300 166L500 95 M300 95V166" fill="none" stroke="#bd5818" stroke-width="3"/>
+<g fill="#14374a"><circle cx="50" cy="28" r="7"/><circle cx="150" cy="28" r="7"/><circle cx="100" cy="95" r="7"/><circle cx="250" cy="28" r="7"/><circle cx="350" cy="28" r="7"/><circle cx="300" cy="95" r="7"/><circle cx="450" cy="28" r="7"/><circle cx="550" cy="28" r="7"/><circle cx="500" cy="95" r="7"/></g>
+<circle cx="300" cy="166" r="16" fill="#93410d"/><g font-family="Georgia,serif" text-anchor="middle" font-size="22" fill="#14374a"><text x="100" y="58">T</text><text x="300" y="58">U</text><text x="500" y="58">V</text><text x="300" y="172" fill="white">x</text></g></svg>
+<figcaption>One common contact x. Each contact sees exactly one vertex of each triangle, since an edge belongs to only one triangle. Different contacts may use the same vertex. We count the triple of triangles once, however many ways we can choose seven of its contacts.</figcaption></figure>
+<p>Thus any search may start with nine vertices in this pattern and seven distinct contacts. The theorem leaves their attachments to be found. It also gives some vertex lying on a triangle in at least four qualifying triples, since 34 × 9 &gt; 3 × 99. Those triples may all use the same triangle through that vertex.</p>
+<p>We first count the common contacts of triples and the ways of extending a triple by a fourth triangle. We then show that even a family of four with few contacts forces a triple with many contacts nearby. Finally we bound how often the same triple can serve this purpose.</p>
+</section>
+<section id="s2">
+<div class="rule"><span>CONWAY 99</span><span>SEPARATED TRIANGLES &nbsp; / &nbsp; 2</span></div>
+<h2>1. The three counts we need</h2>
+<p>The <em>cloud</em> N(T) of a triangle T is its set of 36 exterior neighbours. We use the same letter for a vertex set and its indicator. Write A for adjacency, I for the identity, J for an all-ones matrix. We have</p>
+<div class="eq">A² = 12I−A+2J, &emsp; N(T) = (A−2I)T.</div>
+<p>For distinct triangles T,U this gives</p>
+<div class="eq">|N(T) ∩ N(U)| = 16|T ∩ U|−5TᵀAU+18.</div>
+<p>This is 18 for a far pair, 14 if they meet (four ordered adjacencies), and at most 13 otherwise. In particular, the common cloud of a far pair consists of the two witnesses for each of nine pairs of vertices.</p>
+<p>Let h be the number of common contacts of a family of three, called a triple for short. Call a triple <em>high</em> if h ≥ 7. Write n for the number of high triples and W = Σ max(h−6,0) for their total excess. Write N₄ for the number of families of four, and split them into counts N₀*, N₁* and m according as they contain zero, one or at least two high triples.</p>
+<table><thead><tr><th>Estimate</th><th>Argument</th></tr></thead><tbody>
+<tr><td>W + 3N₄ ≥ 1516</td><td>Count over far pairs (§§2–7)</td></tr>
+<tr><td>W + 3N₁* ≤ 12n</td><td>Fix one high triple (§8)</td></tr>
+<tr><td>N₀* ≤ 3n</td><td>Distribute one unit per family (§§9–12)</td></tr></tbody></table>
+<p>These imply 1516 ≤ 21n+3m. If n ≤ 33, we will show m ≤ 272 by representing each of those m families by one edge between high triples (§§13–14). That would give 1516 ≤ 1509.</p>
+<h3>Local structure</h3>
+<p>The cloud splits into three arms of twelve according to the vertex of T seen. Each cloud vertex has one mate in its own arm by the triangle through its edge to T, and one neighbour in each other arm by the two-witness rule. Each of the sixty vertices outside T and its cloud has six cloud neighbours, two for each vertex of T.</p>
+</section>
+<section id="s3">
+<div class="rule"><span>CONWAY 99</span><span>SEPARATED TRIANGLES &nbsp; / &nbsp; 3</span></div>
+<h2>2. A matrix on the triangles</h2>
+<p>Each vertex lies on seven triangles. The 693 edges split into 231 triangles. Let N be the vertex by triangle incidence matrix, with columns Tᵢ. Thus NNᵀ = 7I+A. Put P = 3I−A+J/9. Then AP = −4P and P² = 7P, so the pairing ⟨x,y⟩ = xᵀPy is positive semidefinite. Write |x|² for ⟨x,x⟩ and ‖x‖² for the ordinary sum of squares.</p>
+<p>For j = 0,1,2,3 let Cⱼ record disjoint triangle pairs with j joining edges. Those edges form a matching. Put F = C₀ and L = C₂+2C₃. Direct multiplication gives</p>
+<div class="eq">G = NᵀPN = 4I+F−L, &emsp; G² = 21G.<br>V = F−L, &emsp; V² = 13V+68I.</div>
+<p>In particular triangles meeting at a vertex give entry 3−4+1 = 0. Call the partners counted by C₃ full. At triangle i let tᵢ count full partners and qᵢ count far partners. Of the 230 other triangles, 18 meet Tᵢ. On the 212 disjoint ones the sum of j is 216, counting six further triangles at each cloud vertex. The sum of j(j−1)/2 is 36, counting cross-arm edges. Thus</p>
+<div class="eq">0 ≤ tᵢ ≤ 12, &emsp; Σⱼ(C₂)ᵢⱼ = 36−3tᵢ, &emsp; qᵢ = 32−tᵢ.</div>
+<h3>Two ways to count triples</h3>
+<p>Write a = tr F³, b = tr(F²L), d = tr L³. Thus a counts ordered triples. For coordinate vector eᵢ put xᵢ = NF eᵢ−(qᵢ/4)Tᵢ and Eᵢ = |xᵢ|² = (FGF)ᵢᵢ−qᵢ²/4. Suppressing i inside sums gives</p>
+<div class="eq">a = Σ(128−12t+t²/4+E)+b<br>= Σ(20+3t+3t²/4+3E)+d. &emsp; (1)</div>
+<p>The first line sums the formula for E. For the second, expand tr V³ = 884·231 and tr(FV²) = 13Σ q. Eliminating tr(FL²) gives d = 39Σ q−2a+3b−884·231. Substitute the first line.</p>
+</section>
+<section id="s4">
+<div class="rule"><span>CONWAY 99</span><span>SEPARATED TRIANGLES &nbsp; / &nbsp; 4</span></div>
+<h2>3. Comparing full and far partners</h2>
+<p>Set yᵢ = NC₃eᵢ+(tᵢ/2)Tᵢ, uᵢ = ⟨xᵢ,yᵢ⟩ and Mᵢ = |yᵢ|². The full partners are mutually disjoint because the cross-arm matchings are fixed. Only mate edges join them. If e mate edges are inside their union, expansion gives</p>
+<div class="eq">Mᵢ = 4t+t(t−1)−2e−t² = 3t−2e ≤ min(3t,36−3t).</div>
+<p>This counts mate edges leaving the union. On the cloud Pyᵢ has entries +1 at their inside ends, −1 at their outside ends and zero elsewhere, by the two cross-arm neighbours and one mate.</p>
+<p>We need the following inequality, where Bᵢ is local to triangle i.</p>
+<div class="eq">924 ≤ b/4+d/3+Σ Bᵢ, &emsp; Bᵢ = 4−(tᵢ−6)²+2Eᵢ/3−7uᵢ/3. &emsp; (2)</div>
+<p>Put Z = G(F−diag(qᵢ)/4), with zero diagonal. Wherever Lᵢⱼ &gt; 0 we have</p>
+<div class="eq">Lᵢⱼ(tᵢ+tⱼ−12) = 4((F²)ᵢⱼ−(L²)ᵢⱼ−Zᵢⱼ−Zⱼᵢ).</div>
+<p>Indeed Zᵢⱼ+Zⱼᵢ there is (2F²−LF−FL)ᵢⱼ+Lᵢⱼ(qᵢ+qⱼ)/4. Use V² = 13V+68I.</p>
+<p>Multiply by the corresponding entry of H = C₃/4−C₂/6 = 7C₃/12−L/6 and sum over ordered pairs. The entrywise product of H and L has row sums tᵢ−6. Write (U,V) for the sum of entrywise products. Then (C₃,Z) = Σ uᵢ by definition and (L,Z) = Σ Eᵢ since GZ = 21Z gives LZ = (F−17I)Z and we can take traces.</p>
+<p>Using −L/6 ≤ H ≤ L/8 entrywise on the two square terms and dividing by two yields</p>
+<div class="eq">Σ(t−6)² ≤ b/4+d/3+2Σ E/3−7Σ u/3.</div>
+<p>Rearranging gives (2), since 4·231 = 924.</p>
+</section>
+<section id="s5">
+<div class="rule"><span>CONWAY 99</span><span>SEPARATED TRIANGLES &nbsp; / &nbsp; 5</span></div>
+<h2>4. How many edges lie in two clouds?</h2>
+<p>Fix a far pair T,U and write X for its common cloud. Let e count edges inside X. We will need a lower bound summed over <em>ordered</em> far pairs.</p>
+<div class="eq">Σ<sub>ord</sub> e ≥ Σᵢ (144+15tᵢ−tᵢ²). &emsp; (3)</div>
+<p>Each such edge has a unique completing vertex, the third vertex of its triangle. First count completions inside U. Fix T. For a vertex x outside T and its cloud, let ρ count pairs among its six cloud neighbours completing a triangle with x. At x the fourteen neighbours are paired, so 6−ρ of the seven triangles through x use the cloud. The remaining 1+ρ triangles are far from T.</p>
+<p>Each of those can serve as U, with ρ edges completed at x. Summing over the sixty possible x gives</p>
+<div class="eq">Σₓ ρ(1+ρ) ≥ 2Σₓ ρ = 2(36−3t).</div>
+<p>Indeed the edges counted by Σₓ ρ are precisely the cross-arm edges outside full partners. Reversing T and U counts completions inside T as well, giving at least Σᵢ(144−12tᵢ) altogether.</p>
+<h3>Completions outside both triangles</h3>
+<p>Now let the triangle W on the edge be disjoint from T and U. If W is a full partner of T and has j vertices in N(U), it contributes j(j−1)/2 = L<sub>WU</sub>+(C₃)<sub>WU</sub> edges. Also count the separate case with two contacts to T and three to U, which contributes one. Cases with two to each can be omitted. By cyclic trace and symmetry these contributions sum to</p>
+<div class="eq">(C₃,F(L+C₃))+(C₂,FC₃) = 2(C₃,FL)−(C₃,FC₃).</div>
+<p>Pair the identity for (F−L)² with C₃. Since (C₃,L) = 2Σ t,</p>
+<div class="eq">2(C₃,FL) = 26Σ t+(C₃,F²+L²) ≥ 26Σ t.</div>
+<p>Also (C₃,FC₃) ≤ Σ t(t−1) by counting ordered far pairs among full partners. Combining the contributions proves (3).</p>
+</section>
+<section id="s6">
+<div class="rule"><span>CONWAY 99</span><span>SEPARATED TRIANGLES &nbsp; / &nbsp; 6</span></div>
+<h2>5. Using all third triangles at once</h2>
+<p>Return to one unordered far pair T,U. List the r triangles far from both and let f be the sum of their indicators. On this list let K count unordered far pairs and B be the sum of L over unordered pairs. Write s for the sum of h over the r extensions, and δ for the sum of max(6−h,0).</p>
+<p>Project X and f off T,U in the pairing of §2. The two by two Gram matrix has diagonal 4 and off-diagonal 1. X pairs to −12 with each root triangle and to 6−h with each extension. Its squared length is 90−2e. Thus after projection the squared lengths and mutual product are</p>
+<div class="eq">H = 162/5−2e, &emsp; D = 4r−2r²/5+2K−2B,<br>I₀ = 54r/5−s.</div>
+<p>Let R be the projected squared length of f−X/2. Then</p>
+<div class="eq">R = H/4+D−I₀ = s+8.1−6.8r−0.4r²−e/2+2K−2B.</div>
+<p>We retain the rounding information in R. Put</p>
+<div class="eq">g = P(2f−X−2(r+6)(T+U)/5), &emsp; ‖g‖² = 28R.</div>
+<p>The vector vanishes at the six roots by substitution. On the remaining vertices the values have prescribed fractional parts. For a vertex seeing j of the two triangles,</p>
+<div class="eq">gᵢ ≡ 2(r+1)(j+1)/5 (mod 1).</div>
+<p>The constant from J/9 is 2(r−9)/5. The classes j = 0,1,2 have sizes 39,36,18. Their sums are k,−2k,k because g is centred and orthogonal to both clouds by Ag = −4g and vanishing on the roots. In particular</p>
+<div class="eq">k = Xᵀg = 2I₀−H = 2D−H/2−2R<br>= 8r−0.8r²−16.2+e+4K−4B−2R.</div>
+<p>For any representative α of an entry modulo one we can use</p>
+<div class="eq">gᵢ² ≥ (2α−1)gᵢ+α(1−α). &emsp; (4)</div>
+<p>The difference is the product of consecutive integers gᵢ−α and gᵢ−α+1.</p>
+</section>
+<section id="s7">
+<div class="rule"><span>CONWAY 99</span><span>SEPARATED TRIANGLES &nbsp; / &nbsp; 7</span></div>
+<h2>6. Rounding the three classes</h2>
+<p>Set L₀ = R+0.4(r−2)(r−3)+2B. Our local estimate is</p>
+<div class="eq">L₀+δ ≥ 0.5+0.2r+K/2. &emsp; (5)</div>
+<p>This is immediate for r = 0,1. All decimals below are exact.</p>
+<p><strong>Two.</strong> Representatives (0.2,0.4,0.6) in (4) give 28R ≥ 19.2. Since R is 0.9 modulo ½, R ≥ 0.9. Failure needs K = 1, R = 0.9 and δ = B = 0. The two extensions are far and their six vertices in class zero have g sum 2D−I₀ = s−4.8 ≥ 7.2. But the slack 28R−19.2 = 6 allows at most three above 6·0.2, since a positive integer increase j costs j(j+1) ≥ 2j.</p>
+<p><strong>Three.</strong> Representatives (0.6,0.2,0.8) give 28R ≥ 18+2k. Thus for Y = R+2B+δ,</p>
+<div class="eq">Y ≥ 0.6+e/16+K/4, &emsp; Y ≥ 2.1−e/2+2K,</div>
+<p>the second by s+δ ≥ 18. Averaging with weights 8 and 1 gives Y ≥ (6.9+4K)/9. As Y is 0.1 modulo ½, for K = 0,1,2 this gives 1.1,1.6,2.1. At K = 3 equality at 2.1 would require equality in both bounds, so B = δ = 0, e = 12 and k = 20.4. Equality in (4) on X allows at most 18·0.8 = 14.4. Hence Y ≥ 2.6.</p>
+<p><strong>Four.</strong> Integrality gives 28R ≥ Σ |gᵢ| ≥ 4k. Thus Y ≥ (3+4K)/9. Rounding to half-integers gives Y ≥ (1+K)/2 for K = 0 through 5. At K = 6 equality at 3 forces e = B = δ = 0 and k = 21, impossible since equality permits at most one per site on X.</p>
+<p><strong>Five or more.</strong> Use gᵢ² ≥ |gᵢ|−1/4 on the 93 exterior sites. Substituting 28R ≥ 4k−93/4 in (5), 36 times the difference between the two sides, left minus right, is at least</p>
+<div class="eq">11.2r²−47.2r−19.65−2K ≥ 10.2r²−46.2r−19.65 &gt; 0,</div>
+<p>using 2K ≤ r(r−1). This proves (5) without an upper bound on h.</p>
+</section>
+<section id="s8">
+<div class="rule"><span>CONWAY 99</span><span>SEPARATED TRIANGLES &nbsp; / &nbsp; 8</span></div>
+<h2>7. The total excess</h2>
+<p>Rearrange §5 as s+2K = 44r/5−12/5−H/4+L₀. By (5),</p>
+<div class="eq">s+δ−6r+3K/2 ≥ 3r−10+e/2.</div>
+<p>Sum over unordered far pairs. Each triple occurs three times and Σ K = 6N₄. There are Σ qᵢ/2 pairs and Σ r = a/2. By (3), writing Y = W+3N₄,</p>
+<div class="eq">3Y ≥ 1.5a−Σ(124−35t/4+t²/4).</div>
+<p>Use (1) with multipliers 1.2−η and 0.3+η, where η = 29/420. Add 9/25 times the nonpositive quantity 924−b/4−d/3−Σ Bᵢ from (2). Dropping the remaining positive coefficients of b,d gives</p>
+<div class="eq">3Y ≥ Σ(18+11/25+13(t−6)²/42+47E/21−9Bᵢ/25). &emsp; (6)</div>
+<h3>Why each triangle contributes enough</h3>
+<p>Put z = Pxᵢ. It vanishes on Tᵢ, since each far triangle contributes 1/3 there and PTᵢ contributes 4/3. The entries on its cloud and the other sixty vertices are congruent modulo one to q/2 and q/4 respectively. The cloud sum is zero by Az = −4z. Also ‖z‖² = 7E and E ≡ −q²/4 modulo two by the even diagonal of G. Now u sums z over the full partners and |u| ≤ √(ME) by Cauchy.</p>
+<p>We show the last three terms in (6) sum to at least 26/21.</p>
+<p><strong>When 4 divides t</strong>, the square alone suffices. Here M ≤ 12 and E is a nonnegative even integer. For E = 2 use integrality of u and √24 &lt; 5. Otherwise Cauchy directly gives −u ≤ 2E. Thus Bᵢ ≤ 16E/3.</p>
+<p><strong>For odd t</strong>, 7E ≥ 36/4+60/16, so E ≥ 15/4 by congruence. When E = 15/4, M ≤ 15 gives −u ≤ 15/2. Equality requires M = 15 and z = −Pyᵢ/2. Yet Pyᵢ vanishes on six cloud vertices by §3, where z has half-integral entries. Thus −u ≤ 13/2 and Bᵢ ≤ 62/3.</p>
+</section>
+<section id="s9">
+<div class="rule"><span>CONWAY 99</span><span>SEPARATED TRIANGLES &nbsp; / &nbsp; 9</span></div>
+<h2>7. The total excess, continued</h2>
+<p>For odd t and E ≥ 23/4 we have −u ≤ √(15E) ≤ 5E/3 and Bᵢ ≤ 3+41E/9. In both odd cases 47E/21−9Bᵢ/25 ≥ 13/14, and the square supplies at least 13/42.</p>
+<p><strong>For t ≡ 2 modulo four</strong>, E is odd and 7E ≥ 60/4. At E = 3 the integral cloud entries of z have squares summing to at most 21−15 = 6. Their positive sum is at most three since they sum to zero, so |u| ≤ 3 and Bᵢ ≤ 13.</p>
+<p>At E = 5 use the 2M half-integral entries on the ends of the mate edges of §3. They give</p>
+<div class="eq">7(E+M/4+u) = ‖P(xᵢ+yᵢ/2)‖² ≥ 2M/4.</div>
+<p>Thus −u ≤ 5+5M/28 &lt; 9, so by integrality −u ≤ 8 and Bᵢ ≤ 26. For E ≥ 7 we have −u ≤ √(18E) ≤ 5E/3 and Bᵢ ≤ 4+41E/9. Each bound gives at least 26/21 as required. Hence</p>
+<div class="eq">3Y ≥ 231(404/21+11/25) = 4545.64, &emsp; W+3N₄ ≥ 1516.</div>
+<h2>8. Families with one high triple</h2>
+<p>Fix a high triple. Exactly 3h exterior vertices see one triangle and 54−3h see two by counting cloud incidences and pairs. For any fourth triangle V giving just one high triple, its 36 cloud vertices have 54 incidences with the three original clouds and at most 18 pairs. Subtracting pairs from incidences counts vertices seeing one or two. Hence all 36 see one or two, eighteen of each.</p>
+<p>Inside the same 54 vertices these 36-sets have disjoint complements by §1. There are at most three choices. Three cover each vertex twice, so 6h = 54. Even one choice requires 54−3h ≥ 18. With none, h ≤ 18. Thus h−6 plus three times the number of choices is at most twelve. Summing gives W+3N₁* ≤ 12n.</p>
+</section>
+<section id="s10">
+<div class="rule"><span>CONWAY 99</span><span>SEPARATED TRIANGLES &nbsp; / &nbsp; 10</span></div>
+<h2>9. When none of the four triples is high</h2>
+<p>Give each family counted by N₀* one unit to distribute among high triples. We will record which two original triangles are retained in each payment.</p>
+<p>Write H for the sum of the four heights h, and x for the number of vertices seeing all four triangles. By inclusion and exclusion, the number seeing exactly one is</p>
+<div class="eq">4·36−2·6·18+3H−4x = 3H−72−4x.</div>
+<p>Since H ≤ 24, every height is six, x = 0 and there are no single contacts. Call this an <em>all-six family</em>. Outside its twelve vertices, the roots, are sets B,C,Z of sizes 36,24,27 seeing respectively two, three and zero triangles.</p>
+<h3>If there is no fifth triangle</h3>
+<p>Here Z contains no triangle. Write c = A1<sub>C</sub> and d for degree into Z. Each root has c = 6 because its twelve exterior neighbours have eighteen incidences with the other three clouds. For an exterior vertex seeing ℓ triangles, §1 gives</p>
+<div class="eq">2d<sub>B</sub>+3c = 24−3ℓ, &emsp; d = 2+(ℓ+c)/2,</div>
+<p>where d<sub>B</sub> counts neighbours in B. Thus c is even on B and Z, at most six and eight respectively. On C it is one or three, as each neighbour in C uses at least two of the nine incidences with the three clouds seen.</p>
+<p>Let u count vertices in C with c = 3. Then Σ<sub>Z</sub> c = 96+u and Z has 51+u/4 edges. Each vertex of C has at most five neighbours in Z, so completes at most two edges there. At least 3+u/4 edges are completed in B.</p>
+<p>Let bⱼ,zⱼ count vertices of B,Z with c = j. The identity for A² gives ‖c‖² = 1416−2u. Removing the roots and C and using Σ<sub>B∪Z</sub> c = 240−2u gives Σ<sub>B∪Z</sub> (c−4)(c−2) = 24+2u. Thus</p>
+<div class="eq">b₀+z₀+b₆+z₆+3z₈ = 3+u/4. &emsp; (7)</div>
+</section>
+<section id="s11">
+<div class="rule"><span>CONWAY 99</span><span>SEPARATED TRIANGLES &nbsp; / &nbsp; 11</span></div>
+<h2>9. Finding two high triples</h2>
+<p>Consider an edge zz′ of Z completed at b in B. Number the triangles so that b sees the first two, and write B₁₂ for vertices seeing precisely these two. Retain the last two triangles and take bzz′ as a new third. We call the edge high or low according to the resulting triple.</p>
+<p>For each v in {b,z,z′} count its neighbours seeing both retained triangles. The two clouds each contain six neighbours of v and their union among those neighbours consists of the ones in B or C outside B₁₂. The count is therefore</p>
+<div class="eq">12−d<sub>B</sub>(v)−cᵥ+d<sub>B₁₂</sub>(v).</div>
+<p>Before the last term this is 3+c<sub>b</sub>/2 at b and cᵥ/2 at either endpoint. Each endpoint also counts b in the last term. No common contact can see two vertices of the new triangle. Thus</p>
+<div class="eq">h ≥ 5+(c<sub>b</sub>+c<sub>z</sub>+c<sub>z′</sub>)/2.</div>
+<p>On a low edge the three c values therefore sum to at most two. In particular at least one endpoint has value zero.</p>
+<h3>A zero endpoint must also lie on a high edge</h3>
+<p>A vertex z of Z with c = 0 lies on two edges of Z, both completed in B. If both edges were low, the two corresponding pairs in its neighbourhood would each contribute at most two to the sum of neighbour c values. The other ten neighbours pair among themselves in B. Each thus has d<sub>B</sub> ≥ 1 and c ≤ 4. But A² gives 48 as this sum, exceeding 2·2+10·4 = 44.</p>
+<p>With only one high edge there could therefore be at most two low edges, one at each endpoint of that high edge. Since we have at least 3+u/4 edges, equality requires u = 0 and exactly two zero endpoints. Each low edge has its other endpoint positive, so its completer has c = 0. Yet (7) gives b₀+b₆ ≤ 1, while Σ<sub>B</sub> c = 144 gives 2b₀+b₂ = b₆. This contradicts b₀ ≥ 1.</p>
+<p>Divide the unit equally over all high edges. Each gives a different new triangle and receives at most half.</p>
+</section>
+<section id="s12">
+<div class="rule"><span>CONWAY 99</span><span>SEPARATED TRIANGLES &nbsp; / &nbsp; 12</span></div>
+<h2>10. If a fifth triangle is available</h2>
+<p>For a fifth triangle V put z = |N(V) ∩ Z|. The four clouds have 72 incidences on N(V), so it contains 2z vertices of C and 36−3z of B. If z &gt; 0, let cᵢ count those of the 2z missing triangle i. Sum h−6 for triples using V, i and one other original triangle. This gives 2z−cᵢ, since each of the eighteen common contacts of V and i contributes once to the height sum and those in C contribute again. At least three of the four sums are positive. Thus at least two triples are high.</p>
+<p>If all w fifth triangles have z &gt; 0, give each 1/w of the unit, divided equally among its high triples. Each payment is at most 1/(2w).</p>
+<h3>Pooling five units</h3>
+<p>When z = 0 the fifth cloud contains all of B. Such a fifth is unique by §1. The five triangles have sixty exterior vertices seeing three and 24 seeing none. Call the five a group. Each three of them have height six, since each original pair has eighteen contacts of which twelve already see another original triangle. Each constituent four belongs to this group alone. Pool their five units.</p>
+<p>If there is no sixth triangle, each miss sees ten triple contacts by its thirty cloud incidences. Each triple contact sees seven triple contacts by its 21 incidences. Thus the misses have 48 edges. Each is completed by a triple contact v. Retain the two group triangles missed by v. At each endpoint at least three of its nine triple contacts besides v see both retained triangles, since six see each. Of the seven triple contacts adjacent to v each sees at least one of the three triangles seen by v. With nine incidences at least five see just one, hence both retained triangles. This gives h ≥ 3+3+5. Pay 5/48 to each distinct triple so obtained.</p>
+<p>If there are q sixth triangles, each sees thirty triple contacts by its ninety incidences. Record each by its missed pair on the five. Each member is missed twelve times. Hence the height with the sixth and any pair is 30−24 plus the pair multiplicity. Multiplicities are at most six by the complementary triple. At least five pairs give high triples. Split 5/q equally among those for each sixth.</p>
+</section>
+<section id="s13">
+<div class="rule"><span>CONWAY 99</span><span>SEPARATED TRIANGLES &nbsp; / &nbsp; 13</span></div>
+<h2>11. How many families can use one pair?</h2>
+<p>Fix a far pair T,U. On the triangles far from both, join A to B when T,U,A,B form an all-six family. Discard isolated vertices and call the remaining triangles active.</p>
+<p>For such an edge AB, any other triangle far from T,U,A must be far from B. Otherwise it would give a single contact to B, even if it met B at a vertex. So A and B have identical closed neighbourhoods in the far relation on this list.</p>
+<p>If AB and AC are edges, both B and C see all eighteen single contacts of T,U,A and eighteen of its 36 double contacts by the incidence count in §8, which only uses that the three triples through the fourth triangle have height at most six. Since their clouds meet in at most eighteen vertices, they partition the doubles. Thus the five triangles form a group as in §10 and BC is an edge. No third alternative can take another eighteen doubles. Components are therefore single edges or triangles. Between two components either every pair is far or none is.</p>
+<h3>Two restrictions from the common cloud X</h3>
+<p>Use the projection of §5. The projected X has squared length at most 162/5 and product 24/5 with each active triangle since h = 6. Their Gram matrix has diagonal four and off-diagonal entries at most zero except for ones at far pairs, before subtracting 2J/5.</p>
+<p>Suppose one component had two others with no far pair to it. Taking an edge in each gives six triangles with at most seven far pairs. Cauchy applied to their sum would give</p>
+<div class="eq">(6·24/5)² ≤ (162/5)(24+14−72/5),</div>
+<p>which fails. Moreover a three-vertex component is far from every other component. Otherwise take its three members with weights 5/4 and an edge of the other with weights 3/2. Their weighted sum f has projected squared length at most</p>
+<div class="eq">18(5/4)²+10(3/2)²−(2/5)(27/4)² = 162/5.</div>
+<p>Its projected product with X equals 162/5. Equality forces e = 0 and P(X−f+(15/4)(T+U)) = 0 by the projection formula. On X this gives (Af)ᵢ = 9/4, impossible since nine is no nonnegative integer combination of five and six.</p>
+</section>
+<section id="s14">
+<div class="rule"><span>CONWAY 99</span><span>SEPARATED TRIANGLES &nbsp; / &nbsp; 14</span></div>
+<h2>12. Limiting repeated payments</h2>
+<p>Fix a high triple T,U,V and consider only payments retaining T,U. Let r count the active triangles of §11. A payment from a group is counted once for the group, using the component formed by the other three members. The retained pair belongs to the group even when it need not lie in every one of the five original four-families whose units were pooled.</p>
+<h3>A component of size two</h3>
+<p>One such component represents a single all-six family. Without a fifth triangle each new triangle comes from just one edge of Z, so at most half a unit goes to T,U,V. With fifth triangles there cannot be a group, which would put the edge in a component of size three. Thus §10 gives at most 1/(2w) from w fifths, since the fifth would have to be V.</p>
+<p>If r &gt; 4, there are at least r−4 fifths. Indeed we need exclude only the two members and possibly one further two-vertex component by §11. The payment is at most 1/(2(r−4)).</p>
+<h3>A component of size three</h3>
+<p>In a group with no sixth triangle the payment is at most 5/48 since each new triangle contains exactly two misses. With q sixths the payment is at most 1/q, since again the outside triangle must be V. For r &gt; 3 there are at least r−3 sixths by §11.</p>
+<table><thead><tr><th>Active triangles</th><th>Maximum total payment through T,U</th></tr></thead><tbody>
+<tr><td>At most four</td><td>Two halves, or one group contributing at most one</td></tr>
+<tr><td>Five</td><td>One edge and one group, each paying at most half</td></tr>
+<tr><td>Six or more</td><td>Each component pays at most its size divided by r, since 1/(2(r−4)) ≤ 2/r and 1/(r−3) ≤ 3/r</td></tr></tbody></table>
+<p>Thus at most one unit reaches any given high triple via each of its three pairs. Every unit has been distributed, proving N₀* ≤ 3n.</p>
+</section>
+<section id="s15">
+<div class="rule"><span>CONWAY 99</span><span>SEPARATED TRIANGLES &nbsp; / &nbsp; 15</span></div>
+<h2>13. Families with several high triples</h2>
+<p>For each four-family containing at least two high triples, choose one pair of these high triples as an edge. This defines a simple graph with n vertices and m edges because an edge determines the four-family.</p>
+<p>Call all vertices containing a fixed far pair T,U a <em>star</em>. Each vertex belongs to three stars and each edge to one. A vertex outside a star has at most one edge into it. Indeed a triple outside meeting both TUV and TUW in two triangles must be TVW or UVW. The two edges would come from the same four-family.</p>
+<p>A star has size t ≤ 25. At most 32 triangles are far from T by §2. They cover all sixty vertices outside T and its cloud by the count 1+ρ in §4. One triangle is U. At least six others must cover the eighteen vertices of N(U) outside N(T). None of these can be the third triangle in the star.</p>
+<h3>Four mutually joined vertices in a star</h3>
+<p>We claim that the star has at most t²/3+n−t internal edges. Suppose four vertices with third triangles V₁,…,V₄ form a clique. With T,U these give a family of six. Some high triple among the six must use at least two of the Vᵢ.</p>
+<p>Indeed, otherwise sum the ten heights through one Vᵢ within this family. Its 36 cloud vertices have ninety incidences with the five other clouds. A vertex with j incidences contributes j(j−1)/2 ≥ 2j−3 to the sum. The sum is at least 72 and at most 9·6+18 = 72. Thus every TUVᵢ has height eighteen. The common cloud of T,U then sees every Vᵢ, giving further high triples, a contradiction.</p>
+<p>For each high triple outside the star containing at least two third triangles of star vertices, mark one such pair. Delete the corresponding star edge if present. This removes every clique of four because the triple just found uses only Vᵢ as possible third triangles of the star. By Turán’s theorem the remaining graph on the star has at most t²/3 edges. Restoring at most n−t edges proves the claim.</p>
+</section>
+<section id="s16">
+<div class="rule"><span>CONWAY 99</span><span>SEPARATED TRIANGLES &nbsp; / &nbsp; 16</span></div>
+<h2>14. Why 33 triples cannot suffice</h2>
+<p>Suppose n ≤ 33 and add isolated vertices outside all stars to reach 33. Let the largest star size be t. At t ≤ 6 every degree is at most fifteen since each genuine vertex belongs to three stars, giving m ≤ 247. Otherwise the number of edges meeting the largest star is at most</p>
+<div class="eq">f(t) = min{t(t−1)/2+33−t, t²/3+2(33−t)}.</div>
+<p>Remove its vertices and let u be the largest remaining star size. If u ≤ 5 the remaining maximum degree is at most twelve. Hence</p>
+<div class="eq">m ≤ t²/3+8(33−t) ≤ 272⅓</div>
+<p>by convexity on [7,25]. For 6 ≤ u ≤ t put s = 33−t−u ≥ 0. Count edges inside the second star, the at most s going outside it and those among the remaining s vertices. This gives</p>
+<div class="eq">m ≤ f(t)+u(u−1)/2+s(s+1)/2.</div>
+<p>Using either expression in f gives a convex quadratic, so checking vertices of the indicated regions suffices.</p>
+<table><thead><tr><th>Range and expression</th><th>Vertices (t,u)</th><th>Bound</th></tr></thead><tbody>
+<tr><td>7 to 8, first</td><td>(7,6), (7,7), (8,6), (8,8)</td><td>272</td></tr>
+<tr><td>9 to 25, second</td><td>(9,6), (9,9), (16½,16½), (25,8), (25,6)</td><td>261</td></tr></tbody></table>
+<p>Thus m ≤ 272 in every case. Combining §§7, 8 and 12 now gives</p>
+<div class="result"><p>1516 ≤ W+3N₄ ≤ 21n+3m ≤ 693+816 = 1509.</p></div>
+<p>This contradiction proves the theorem. It leaves open whether four pairwise far triangles must exist.</p>
+<h3>Related work</h3>
+<p>For triangle neighbourhoods see <a href="https://github.com/mxym/math/commit/b6a9e26b1da977df076ee2d976dba844d2ee39ad">Yongxian Zhang’s work</a>. For a reconstruction application see <a href="https://anselan.com/conway99/notes/selectedrows.html#s11">Choosing neighbour lists that determine Conway’s 99-graph, §10</a>. Its independence and span assumptions require separate proofs. The count here supplies the triangles and contacts only.</p>
+</section>
+</main></body></html>

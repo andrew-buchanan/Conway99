@@ -8,6 +8,16 @@ The question remains open. These notes explore what would have to be true if suc
 
 ## Research articles
 
+### [Three separated triangles with seven common neighbours in Conway’s 99-graph](https://anselan.com/conway99/notes/triangles34.html)
+
+*Andrew Buchanan and OpenAI Codex · 29 December 2026*
+
+Any graph satisfying Conway’s conditions contains at least 34 different triples of disjoint triangles with no edges between the triangles, each with at least seven common contacts.
+
+A common contact is a vertex adjacent to one vertex of each triangle. Some vertex of the graph belongs to the triangles of at least four qualifying triples.
+
+[HTML source](notes/triangles34.html)
+
 ### [The last matching of Conway’s 99-graph is unique](https://anselan.com/conway99/notes/lastmatching.html)
 
 *Andrew Buchanan and OpenAI Codex · 29 December 2026*
