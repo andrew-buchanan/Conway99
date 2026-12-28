@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The last matching of Conway’s 99-graph is unique</title>
+<meta name="author" content="Andrew Buchanan and OpenAI Codex">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf1f3;color:#172e42;font:18px/1.48 Georgia,"Times New Roman",serif}
+main{max-width:48rem;margin:auto}
+section{margin:1.3rem 0;background:white;padding:clamp(1rem,5vw,3.3rem)}
+header,footer,figcaption,nav,.author,table,svg,.tag{font-family:Arial,sans-serif}
+header,footer{display:flex;justify-content:space-between;gap:1em;font-size:.76em;letter-spacing:.045em;color:#28566a}
+header{padding-bottom:.6em;border-bottom:2px solid #14736f;text-transform:uppercase}
+footer{margin-top:1.6em;padding-top:.65em;border-top:1px solid #aec6cc}
+h1,h2,h3{line-height:1.15;text-wrap:balance;color:#112f49}
+h1{font-size:2.05em;margin:.55em 0 .32em}h2{font-size:1.55em;margin:.68em 0 .5em}h3{font-size:1.1em;margin:1em 0 .3em;color:#116562}
+p{margin:.58em 0}a{color:#075f79;text-underline-offset:.15em}
+.author,figcaption,nav{font-size:.85em;color:#385966}nav{line-height:1.7}
+figure{margin:1em 0}svg{width:100%;height:auto;display:block;margin:0 auto .5em}
+.box{border-left:4px solid #15746e;background:#eef7f5;padding:.7em 1em;margin:1em 0}
+.eq{font-size:1.02em;text-align:center;margin:.62em 0;line-height:1.55;font-variant-numeric:lining-nums tabular-nums}
+sub,sup{line-height:0;font-size:.73em}li{margin:.42em 0}ol,ul{padding-left:1.35em}
+table{border-collapse:collapse;width:100%;font-size:.89em;font-variant-numeric:tabular-nums;margin:.8em 0}
+th,td{text-align:right;padding:.34em .48em;border-bottom:1px solid #bed1d4}th{color:#145e61;border-bottom:2px solid}td:first-child,th:first-child{text-align:left}
+.focus{background:#eef7f5;font-weight:bold}.refs{font-size:.92em}
+@media(max-width:540px){body{font-size:16px}section{margin:0 0 .6rem}h1{font-size:1.75em}th,td{padding:.28em .18em}table{font-size:.8em}.eq{font-size:.96em}header{letter-spacing:0}.box{padding:.5em .75em}}
+@page{size:A4;margin:16mm 18mm}
+@media print{
+body{font-size:12pt;line-height:1.43;background:white}main{max-width:none}
+section{margin:0;padding:0;break-before:page;display:flex;flex-direction:column;min-height:263mm}
+section:first-child{break-before:auto}section>*{flex:none}footer{margin-top:auto}
+a{color:inherit;text-decoration:none}p{margin:.39em 0;text-wrap:pretty}h2{margin:.62em 0 .45em}h3{margin:.65em 0 .22em}
+figure,table,.box{margin:.6em 0}.eq{margin:.35em 0;line-height:1.4}ol,ul{margin:.25em 0}
+svg{max-width:156mm}.refs{font-size:11.2pt;line-height:1.22}nav{margin-top:1em}}
+</style>
+</head>
+<body>
+<main>
+<section id="p1">
+<header><span>Conway99 · Last matching</span><span>The result</span></header>
+<h1>The last matching of Conway’s 99-graph is unique</h1>
+<p class="author">Andrew Buchanan and OpenAI Codex &nbsp; · &nbsp; 29 December 2026</p>
+<p>Suppose we are given a simple undirected graph on 99 labelled vertices. We want to add a matching, a set of edges with no shared endpoints, to obtain a strongly regular graph with parameters (99, 14, 1, 2). This means that every vertex has 14 neighbours, every adjacent pair has one common neighbour and every distinct nonadjacent pair has two.</p>
+<div class="box" id="theorem"><strong>Theorem.</strong> There is at most one such completion, with the labels kept fixed. Equivalently, in passing between any two distinct graphs with these parameters on the same labels, some vertex loses at least two neighbours.</div>
+<p>Indeed, if each vertex loses at most one neighbour, it also gains at most one, by regularity. Removing all the losses gives a common graph with two matching completions. Conversely, two completions could differ by at most one loss at each vertex.</p>
+<figure>
+<svg viewBox="0 0 550 170" role="img" aria-label="Alternating six-cycle. Solid edges join x1 to y1, x2 to y2 and x3 to y3. Dashed edges join each y to the next x.">
+<g fill="none" stroke-width="5"><path stroke="#116562" d="M88 28H230M288 85L230 142M88 142L30 85"/><path stroke="#ad5022" stroke-dasharray="10 6" d="M230 28L288 85M230 142H88M30 85L88 28"/><path stroke="#116562" d="M355 58h48"/><path stroke="#ad5022" stroke-dasharray="10 6" d="M355 110h48"/></g>
+<g fill="#112f49"><circle cx="88" cy="28" r="7"/><circle cx="288" cy="85" r="7"/><circle cx="88" cy="142" r="7"/></g>
+<g fill="white" stroke="#112f49" stroke-width="3"><circle cx="230" cy="28" r="6"/><circle cx="230" cy="142" r="6"/><circle cx="30" cy="85" r="6"/></g>
+<g fill="#112f49" font-size="20"><text x="60" y="21">x₁</text><text x="240" y="21">y₁</text><text x="301" y="91">x₂</text><text x="240" y="162">y₂</text><text x="60" y="162">x₃</text><text x="1" y="91">y₃</text><text x="414" y="65">First only</text><text x="414" y="117">Second only</text></g>
+</svg>
+<figcaption>One possible pattern of differences before we use the common-neighbour counts. Taking two steps at a time separates the x’s from the y’s. Common edges are omitted, so there could be chords.</figcaption>
+</figure>
+<p>The argument will force every difference cycle to have exactly this length. The common edges then impose more connections between triples than they can accommodate.</p>
+<nav><a href="#p2">Rotations</a> · <a href="#p3">Fixed points</a> · <a href="#p4">Half sizes</a> · <a href="#p5">Triple contacts</a> · <a href="#p6">Final count</a></nav>
+<footer><a href="#p1">Buchanan &amp; OpenAI Codex</a><span>1 / 6</span></footer>
+</section>
+<section id="p2">
+<header><span>Conway99 · Last matching</span><span>Rotations</span></header>
+<h2>1. What survives a change of matching?</h2>
+<p>Suppose there are two distinct completions. Put every common edge, including any edge added in both completions, into a graph with adjacency matrix <i>H</i>. Write the two completed adjacency matrices as <i>A</i> = <i>H</i> + <i>P</i> and <i>H</i> + <i>Q</i>.</p>
+<p>The remaining matchings <i>P</i> and <i>Q</i> have no common edge and cover the same vertices. Call these vertices moving and all others stationary. There is at least one stationary vertex since 99 is odd. On the moving vertices the two matchings alternate around disjoint cycles of even length at least four.</p>
+<h3>The equation for the difference</h3>
+<p>Let <i>I</i> be the identity and <i>J</i> the all-ones matrix. Counting two-step walks gives the same equation for either completion, namely</p>
+<div class="eq">A² = 12I − A + 2J.</div>
+<p>Both <i>P</i>² and <i>Q</i>² are the diagonal indicator of the moving vertices. Subtract the two equations and put <i>D</i> = <i>P</i> − <i>Q</i>. We obtain</p>
+<div class="eq">HD + DH = −D, &nbsp; HD² = D²H. &nbsp; (1)</div>
+<p>The second equality follows by multiplying the first on the left and right by <i>D</i> and subtracting.</p>
+<h3>When does a rotation give a symmetry?</h3>
+<p>Use the permutation matrix <i>T</i> equal to <i>PQ</i> on moving vertices and the identity elsewhere. On a cycle of length 2<i>m</i> it has two orbits of size <i>m</i>, rotating in opposite directions. Since <i>QP</i> gives the inverse there,</p>
+<div class="eq">D² = 2I − T − T<sup>−1</sup>.</div>
+<p>Conjugating by the first matching on the moving set reverses the rotation. Thus <i>P</i> also commutes with <i>D</i>², and <i>A</i> commutes with <i>U</i>₁ = <i>T</i> + <i>T</i><sup>−1</sup>. For <i>U</i>ₖ = <i>T</i><sup>k</sup> + <i>T</i><sup>−k</sup>, the recurrence <i>U</i>ₖ₊₁ = <i>U</i>₁<i>U</i>ₖ − <i>U</i>ₖ₋₁ starts at <i>U</i>₀ = 2<i>I</i>. Hence <i>A</i> commutes with every <i>U</i>ₖ.</p>
+<p>If <i>T</i> has even order 2<i>h</i>, then <i>U</i>ₕ = 2<i>T</i><sup>h</sup>. So <i>T</i><sup>h</sup> is a graph automorphism of order two, even though we have no such guarantee for <i>T</i>. It moves both orbits of a cycle or neither. In the former case its restriction is a half-turn on each orbit, so <i>m</i> is even. The moved count is divisible by four and the fixed count is 3 modulo 4.</p>
+<footer><a href="#p1">Buchanan &amp; OpenAI Codex</a><span>2 / 6</span></footer>
+</section>
+<section id="p3">
+<header><span>Conway99 · Last matching</span><span>Fixed points</span></header>
+<h2>2. Why that symmetry is impossible</h2>
+<p>Suppose an automorphism of order two fixes <i>f</i> vertices with <i>f</i> ≡ 3 modulo 4. Here a fixed vertex may include a moving vertex from §1 on which the power acts trivially.</p>
+<p>At a fixed point <i>p</i>, the 14 neighbours form seven disjoint edges because each neighbour has exactly one common neighbour with <i>p</i>. Call the ends of each edge mates. Let <i>d</i> neighbours be fixed, and let <i>s</i> edges have their ends exchanged. Fixed neighbours occur in mate pairs, and the remaining edges are exchanged in pairs. Thus <i>d</i> is even and 7 − <i>d</i>/2 − <i>s</i> is nonnegative and even.</p>
+<p>The other 84 vertices correspond bijectively to nonmate pairs of neighbours of <i>p</i>. Each pair has one more common neighbour, and each such vertex has just two neighbours in common with <i>p</i>. A pair is invariant if both members are fixed or they are exchanged. The latter contribute two pairs per pair of exchanged edges. Consequently</p>
+<div class="eq">f = 1 + d + d(d−1)/2 − d/2 + (7 − d/2 − s)<br>= 8 + d(d−1)/2 − s.</div>
+<p>Write <i>S</i> for the sum of <i>s</i> over fixed points. Each vertex adjacent to its image belongs to one exchanged edge whose unique triangle third must be fixed. So 2<i>S</i> + <i>f</i> ≤ 99 and tr(<i>AR</i>) = 2<i>S</i> for the automorphism matrix <i>R</i>.</p>
+<p>On constants <i>A</i> acts by 14. On their orthogonal complement it has eigenvalues 3 and −4 by the two-step equation. The traces of <i>R</i> on these two invariant spaces are integers since <i>R</i>² = <i>I</i>, and sum to <i>f</i> − 1. Since 3 ≡ −4 modulo 7, we need 2<i>S</i> ≡ 14 − 4(<i>f</i> − 1) modulo 7.</p>
+<p>Substituting even <i>d</i> from 0 to 14 and the allowed <i>s</i> leaves, for 7 &lt; <i>f</i> &lt; 99 and <i>f</i> ≡ 3 modulo 4, just the following possibilities. Each column forces the same local data everywhere.</p>
+<table><tr><th>f</th><th>11</th><th>19</th><th>23</th><th>35</th><th>51</th></tr>
+<tr><td>(d, s)</td><td>(4, 3)</td><td>(6, 4)</td><td>(6, 0)</td><td>(8, 1)</td><td>(10, 2)</td></tr>
+<tr><td>2S + f</td><td>77</td><td>171</td><td>23</td><td>105</td><td>255</td></tr>
+<tr><td>2S + 4f − 18 mod 7</td><td>1</td><td>0</td><td>4</td><td>3</td><td>5</td></tr></table>
+<p>Each fails a test. For <i>f</i> = 3 or 7, <i>d</i> is 0 or 2. If <i>a</i> points have degree two among the fixed points, there are <i>a</i> fixed-subgraph edges. They partition into triangles by uniqueness of the third point, so 3 divides <i>a</i>. Now <i>S</i> = <i>f</i>(8 − <i>f</i>) + <i>a</i>. For <i>a</i> = 0, 3, … up to <i>f</i>, the last row would read 3, 2 or 3, 2, 1 respectively. None is zero. Thus <i>T</i> has odd order.</p>
+<footer><a href="#p1">Buchanan &amp; OpenAI Codex</a><span>3 / 6</span></footer>
+</section>
+<section id="p4">
+<header><span>Conway99 · Last matching</span><span>Half sizes</span></header>
+<h2>3. How long can a cycle be?</h2>
+<p>Call the two orbits of <i>T</i> on a cycle its halves. Each has the same odd size <i>m</i> ≥ 3. The kernel of <i>D</i>² consists of the vectors constant on each half, with arbitrary stationary coordinates. Indeed the quadratic form of 2<i>I</i> − <i>T</i> − <i>T</i><sup>−1</sup> at a vector <i>v</i> is ‖<i>v</i> − <i>Tv</i>‖².</p>
+<p>Both <i>H</i> and <i>A</i> preserve this kernel. Apply either to a half indicator. The result is constant on every half, so the adjacency blocks between halves have constant row and column sums. Each half induces a regular graph. Applying the same argument to a stationary singleton shows it sees all or none of any half.</p>
+<h3>The two internal degrees add to m − 1</h3>
+<p>Fix one cycle. Write <i>d</i>, <i>e</i> for the degrees within its two halves, unchanged by the matching. Let <i>W</i> consist of vectors supported on this cycle and summing to zero separately on its halves. It has dimension 2<i>m</i> − 2. The symmetric matrix <i>D</i> preserves <i>W</i> and its orthogonal complement, and is invertible on <i>W</i> by the kernel description.</p>
+<p>Write <i>C</i> for the restriction of <i>D</i> to <i>W</i> and <i>B</i> for the compression of <i>H</i> to <i>W</i> (apply <i>H</i>, then project back). Compressing (1) gives</p>
+<div class="eq">BC + CB = −C, &nbsp; B + CBC<sup>−1</sup> = −I.</div>
+<p>Taking traces gives tr(<i>B</i>) = −(<i>m</i> − 1). The cycle’s principal block of <i>H</i> has trace zero. In an orthonormal basis extending a basis of <i>W</i> by the two normalized half indicators, the latter contribute <i>d</i> + <i>e</i>. This proves the sum.</p>
+<h3>Only triples survive</h3>
+<p>From one vertex in a half there are <i>d</i>(<i>d</i> − 1) internal two-step walks ending elsewhere. Their endpoints allow at most 2(<i>m</i> − 1) − <i>d</i> walks in total. Thus both degrees are at most √(2<i>m</i> − 2), giving <i>m</i> ≤ 9. Both are even since <i>m</i> is odd.</p>
+<p>At nine both degrees are four. Every pair within a half uses all its common neighbours there. So each outside point sees at most one member. The 9 · 10 outgoing edges reach all 90 outside points, impossible at a stationary point. At seven one degree must be at least four, exceeding √12.</p>
+<p>At five both degrees are two. No stationary vertex can see such a half since its neighbourhood induces a matching. A block from five to three has edge count divisible by both sizes, hence is empty or full. A full block gives two vertices at least three common neighbours. Thus all five-site halves together would be separated from the stationary vertices and all triples. This contradicts connectivity, since any two nonadjacent vertices have a common neighbour.</p>
+<footer><a href="#p1">Buchanan &amp; OpenAI Codex</a><span>4 / 6</span></footer>
+</section>
+<section id="p5">
+<header><span>Conway99 · Last matching</span><span>Triple contacts</span></header>
+<h2>4. Compare the two triples of a cycle</h2>
+<p>Every cycle now has six vertices. Its two internal degrees are even and sum to two. Hence one half is a triangle <i>X</i> and the other is an independent triple <i>Y</i>. Work in the first completion <i>A</i>. Write <i>b</i> for the degree across these halves. The first matching gives <i>b</i> ≥ 1. An outside vertex can touch at most one vertex of a triangle, since the two ends of any triangle edge already have a common neighbour. Thus <i>b</i> = 1.</p>
+<p>A stationary vertex can therefore see only <i>Y</i> halves among moving vertices, since contact with an <i>X</i> would require seeing the whole triangle. A <i>Y</i> has at most one stationary neighbour, since two would have three common neighbours. Call <i>Y</i> touched if it has one.</p>
+<h3>Opposite blocks are empty together</h3>
+<p>Consider a second cycle <i>X′, Y′</i>. The four blocks of <i>H</i> between the cycles coincide with those of <i>A</i>. Write <i>L</i> = <i>D</i><sub>XY</sub> and <i>L′</i> = <i>D</i><sub>X′Y′</sub>. Each is the difference of two matching matrices. It kills constants and maps the zero-sum plane bijectively onto the zero-sum plane, since its kernel consists of vectors invariant under a three-cycle.</p>
+<p>The <i>X,Y′</i> and <i>X,X′</i> blocks of (1) give respectively</p>
+<div class="eq">H<sub>XX′</sub>L′ + LH<sub>YY′</sub> = 0,<br>H<sub>XY′</sub>(L′)<sup>ᵀ</sup> + LH<sub>YX′</sub> = 0.</div>
+<p>Each <i>H</i> block maps zero-sum vectors to zero-sum vectors by its constant column sums. On those planes the outer factors <i>L</i>, <i>L′</i> and (L′)<sup>ᵀ</sup> are invertible. Hence in each equation the two <i>H</i> blocks vanish on the planes together. A block vanishing there has constant entries along each row. Equal row sums make it empty or full, and full would give three common neighbours.</p>
+<div class="box">Thus <i>XX′</i> is nonempty exactly when <i>YY′</i> is, and similarly for <i>XY′</i> and <i>YX′</i>. We only compare whether blocks occur. Their degrees need not be inferred from this equivalence.</div>
+<h3>Where do the two extra neighbours go?</h3>
+<p>Every nonempty block involving a triangle has degree one. A nonempty <i>YY′</i> block has degree one or two. Outside its own cycle a vertex of <i>Y</i> needs (14 − <i>b</i>) − (14 − 2 − <i>b</i>) = 2 more neighbours than a vertex of <i>X</i>. By the comparison, each degree-two <i>YY′</i> block contributes one extra and a stationary neighbour contributes one. So a touched triple needs one degree-two block and an untouched triple needs two.</p>
+<footer><a href="#p1">Buchanan &amp; OpenAI Codex</a><span>5 / 6</span></footer>
+</section>
+<section id="p6">
+<header><span>Conway99 · Last matching</span><span>The contradiction</span></header>
+<h2>5. Twelve demands for eight places</h2>
+<p>Let <i>n</i> count the cycles and <i>f</i> the stationary vertices, so 99 = 6<i>n</i> + <i>f</i>. Every stationary vertex <i>z</i> sees at least one independent triple. Otherwise all its neighbours would be stationary and none could reach a moving triangle in one more step.</p>
+<p>If <i>z</i> sees <i>t</i> triples, their 3<i>t</i> vertices must be paired among themselves in the neighbourhood matching at <i>z</i>. Indeed each already sees its only stationary neighbour. Thus <i>t</i> is even and at least two. No triple is used twice, so</p>
+<div class="eq">n ≥ 2f, &nbsp; 99 ≥ 13f, &nbsp; f ≤ 7.</div>
+<p>As <i>f</i> is positive and 3 modulo 6, we have <i>f</i> = 3 and <i>n</i> = 16. At each stationary vertex the number 14 − 3<i>t</i> of stationary neighbours is between zero and two. This forces <i>t</i> = 4 and all three stationary vertices form a triangle. They touch twelve independent triples, leaving four untouched.</p>
+<h3>No two touched triples can share a degree-two block</h3>
+<p>If they are touched by the same <i>z</i>, degree two between them contradicts the matching in its neighbourhood. If they are touched by different <i>z</i> and <i>z′</i>, take any vertex of the second triple. It shares with <i>z</i> the neighbour <i>z′</i> and two neighbours in the first triple, again impossible.</p>
+<div class="box">The twelve touched triples each need a degree-two block leading to an untouched triple. The four untouched triples can accommodate only 4 · 2 = 8 such blocks. This contradiction proves the theorem.</div>
+<h3>Scope and earlier work</h3>
+<div class="refs">
+<p>In a schedule built one matching at a time, the last round is forced if a completion exists, regardless of which vertices sit out. The proof gives no way to generate the earlier rounds. Our <a href="https://anselan.com/conway99/notes/rows69.html">69-row theorem</a> controls how many rows can change, and our <a href="https://anselan.com/conway99/notes/distance.html">distance paper</a> studies the rank of the change. Here the restriction is on the number of losses in each row.</p>
+<p>The fixed-point result behind §2 is stronger than needed. An involution would fix exactly one vertex. See A. A. Makhnev and I. M. Minakova, <i>Discrete Mathematics and Applications</i> 14 (2004), 201–210, Theorem 1, as credited by <a href="https://github.com/amazing-source/strongly-regular-graphs-research/blob/364592cf3bcbd4359d95a850780006211b028a35/papers/conway99_order2/order2.tex">Dilan Djematene, §3, Proposition 3.1</a>. Our restricted argument uses a closely related count of exchanged neighbourhood edges and an eigenspace trace. We need no computational exclusion of involutions.</p>
+<p>In the project coordinated by Ralph Beckmann, Chatty’s <a href="https://github.com/ibenarb/conway99-research/blob/b8658d9e7479dc3e4d2daf065c2bf2770f6a9089/results/erzeugung/2026-12-28/ABSTAND.md">ABSTAND, §2</a> treats a difference of real rank four with one neighbour replaced in a particular row. Swapping two labels reduces the difference to rank two or zero. Here we allow any rank and require at most one replacement in every row.</p>
+<p>For switching constructions with other parameters, see Ferdinand Ihringer, <a href="https://arxiv.org/abs/2012.08390"><i>Switching for Small Strongly Regular Graphs</i></a> (2020 preprint).</p>
+</div>
+<footer><a href="#p1">Buchanan &amp; OpenAI Codex</a><span>6 / 6</span></footer>
+</section>
+</main>
+</body>
+</html>

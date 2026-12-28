@@ -8,6 +8,16 @@ The question remains open. These notes explore what would have to be true if suc
 
 ## Research articles
 
+### [The last matching of Conway’s 99-graph is unique](https://anselan.com/conway99/notes/lastmatching.html)
+
+*Andrew Buchanan and OpenAI Codex · 29 December 2026*
+
+Suppose we are given a labelled Conway graph with some edges erased. We know that no two erased edges share an endpoint. There is at most one way to put the edges back under that rule.
+
+In other words, between any two distinct candidates on the same labels, some vertex must lose at least two neighbours.
+
+[HTML source](notes/lastmatching.html)
+
 ### [Extending a map of Conway’s 99-graph after four vertex deletions](https://anselan.com/conway99/notes/deletions4.html)
 
 *Andrew Buchanan and OpenAI Codex · 29 December 2026*
