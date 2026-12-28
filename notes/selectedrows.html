@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing neighbour lists that determine Conway’s 99-graph</title>
+<meta name="author" content="Andrew Buchanan and OpenAI Codex">
+<style>
+*{box-sizing:border-box}
+html{background:#f5f6f4;color:#182d3c}
+body{margin:0 auto;max-width:49rem;padding:1.6rem 2rem 3rem;font:1.15rem/1.52 Georgia,"Times New Roman",serif}
+h1,h2,h3{line-height:1.14;text-wrap:balance;color:#153549}
+h1{font-size:2.25em;margin:.42em 0 .28em}
+h2{font-size:1.52em;margin:.55em 0}
+h3{font-size:1.13em;margin:1em 0 .32em}
+a{color:#006561;text-decoration-thickness:.07em;text-underline-offset:.14em}
+p{margin:.63em 0}
+section{margin:0 0 2.2em}
+.rule{font:600 .72em/1.4 Arial,sans-serif;letter-spacing:.105em;border-bottom:1px solid #14837a;color:#00655f;display:flex;justify-content:space-between;padding-bottom:.42em}
+.byline,figcaption,.small{font:normal .83em/1.42 Arial,sans-serif;color:#344e60}
+.result{background:#e6f2ee;border-left:3px solid #08776e;padding:.58em .9em;margin:.8em 0}
+.result p{margin:.3em 0}
+figure{margin:1em 0}
+svg{display:block;width:100%;height:auto;margin:0 auto .5em}
+.eq{text-align:center;line-height:1.48;margin:.38em 0;overflow-wrap:anywhere;font-variant-numeric:lining-nums}
+.eq .tag{color:#00655f;margin-left:1em}
+sub,sup{font-size:.72em;line-height:0}
+ol{padding-left:1.55em}
+li{margin:.45em 0;padding-left:.18em}
+.refs{font-size:.91em;line-height:1.37}
+@media(max-width:600px){
+body{padding:1.1rem;font-size:1.04rem}
+h1{font-size:1.83em}
+.eq{font-size:.95em}
+.rule{font-size:.66em}
+}
+@page{size:A4;margin:16mm 18mm}
+@media print{
+html,body{background:white;color:#102330;max-width:none;padding:0;margin:0}
+body{font:11.6pt/1.32 "Times New Roman",serif}
+section{break-before:page;margin:0}
+section:first-child{break-before:auto}
+h1{font-size:23pt}
+h2{font-size:18pt}
+h3{font-size:13pt;margin:.78em 0 .26em}
+p{margin:.52em 0}
+.rule{font-size:8.6pt}
+.byline,figcaption,.small{font-size:9.6pt}
+figure{margin:.65em 0}
+.eq{font-size:11.45pt;line-height:1.38}
+.refs{font-size:10.5pt}
+a{color:#005c58}
+.result{print-color-adjust:exact}
+}
+table{width:100%;border-collapse:collapse;font:normal .87em/1.35 Arial,sans-serif}td,th{padding:.5em .24em;text-align:center;border-bottom:1px solid #a7c6c1}td:first-child,th:first-child{text-align:left}th{color:#065e57}p,li{overflow-wrap:anywhere}.refs li{margin-bottom:1em}@media print{body{font-size:11.4pt}.eq{font-size:11.25pt}}
+</style>
+</head>
+<body>
+
+<main>
+<section id="s1">
+<div class="rule"><span>CONWAY 99</span><span>NEIGHBOUR LISTS &nbsp; / &nbsp; 1</span></div>
+<h1>Choosing neighbour lists that determine Conway’s 99-graph</h1>
+<p class="byline">Andrew Buchanan and OpenAI Codex &nbsp; · &nbsp; 28 December 2026</p>
+<p>A candidate is a simple undirected graph on 99 labelled vertices, each with 14 neighbours. Adjacent vertices have one common neighbour and nonadjacent distinct vertices have two. We ask how many vertices we would need to select, given such a graph, to record it without ambiguity.</p>
+<div class="result"><p><strong>Theorem.</strong> For a candidate of the indicated Seidel rank modulo seven, some set of the following size determines the entire labelled graph. Supply the selected vertices’ names and their complete lists of neighbours, using the original labels.</p></div>
+<table><thead><tr><th>Seidel rank of the given graph</th><th>38</th><th>40</th><th>42</th><th>44</th></tr></thead><tbody>
+<tr><td>Against any candidate</td><td>37</td><td>39</td><td>40</td><td>41</td></tr>
+<tr><td>Against candidates of at most that rank</td><td>35</td><td>37</td><td>39</td><td>41</td></tr></tbody></table>
+<p>For example, 35 well-chosen lists at rank 38 exclude every other labelled answer of rank at most 38. Two more lists suffice to remove the restriction on the competing graph.</p>
+<figure><svg viewBox="0 0 580 144" role="img" aria-labelledby="sig"><title id="sig">Two vertices have identical answers for a and b. The list of c includes u and omits v.</title>
+<g font-family="Arial,sans-serif" font-size="17" text-anchor="middle" fill="#16374a">
+<rect x="98" y="41" width="201" height="92" rx="8" fill="#eef2f5"/><rect x="324" y="41" width="100" height="92" rx="8" fill="#d5eee6"/>
+<text x="148" y="28">List a</text><text x="248" y="28">List b</text><text x="374" y="28" fill="#00665e">New list c</text>
+<text x="49" y="73">u</text><text x="49" y="115">v</text><text x="148" y="73">yes</text><text x="148" y="115">yes</text><text x="248" y="73">no</text><text x="248" y="115">no</text>
+<g font-weight="bold" fill="#00665e"><text x="374" y="73">yes</text><text x="374" y="115">no</text></g>
+<path d="M435 65h10v42h-10 M445 86h13" stroke="#08776e" fill="none" stroke-width="2"/><text x="518" y="92">separated</text></g></svg>
+<figcaption>Membership in three lists. The new list distinguishes u from v. We seek lists that distinguish every pair and also leave too little freedom for a different graph.</figcaption></figure>
+<p>Our <a href="https://anselan.com/conway99/notes/rows69.html">69-row theorem</a> allows arbitrary lists and leaves at most one swap. Here we use the freedom to choose the lists to obtain exact recovery. The bounds do not assert optimality, the existence of a candidate or a practical way to generate the lists.</p>
+</section>
+<section id="s2">
+<div class="rule"><span>CONWAY 99</span><span>NEIGHBOUR LISTS &nbsp; / &nbsp; 2</span></div>
+<h2>1. How to choose the lists</h2>
+<p>Write B for adjacency, I for the identity and J for the all-ones matrix. Counting two-step walks gives B²+B = 12I+2J. Off the constants the eigenvalues are 3 and −4, with multiplicities 54 and 44 by the trace. Put</p>
+<div class="eq">S = J−I−2B, &emsp; G<sub>B</sub> = 3I−B+J/9.</div>
+<p>Over the reals G<sub>B</sub> is seven times the orthogonal projector onto the −4 space. Over the field of seven elements it is S/2. Its column space C<sub>B</sub> over this field has dimension g, the Seidel rank, at most 44 by reduction of minors. A complete list at i gives column i of both matrices by symmetry.</p>
+<h3>Separating the labels</h3>
+<p>Each pair of rows of S differs in precisely 26 positions. The two diagonal positions distinguish the pair. In the other positions the number of differences is 2(13−1) for an adjacent pair and 2(14−2) otherwise.</p>
+<p>While some pairs agree on every chosen column, choose a column separating as many of these pairs as possible. By averaging it separates at least 26/99 of them. It is independent of the previous columns, since every linear combination of those columns still agrees on each unresolved pair. After at most 30 choices all pairs are separated, since 4851(3/4)<sup>30</sup> &lt; 1. Extend to any desired number a of independent columns between 30 and g.</p>
+<h3>Using the entries at the chosen labels</h3>
+<p>The selected columns of G<sub>B</sub> span a labelled space U. They give the restricted bilinear form β(G<sub>B</sub>v,G<sub>B</sub>w) = vᵀG<sub>B</sub>w, well defined by symmetry, since the pairings of selected columns are just the entries at their indices. A competitor A of rank g′ matching the lists supplies the same form on U.</p>
+<p>By the <a href="distance.html#marked">common subspace result</a> of our <a href="distance.html#theorem">distance paper</a>, if g+g′−2a ≤ 6, only a permutation fixing U pointwise is possible. Separation makes it the identity. Taking a = g−3 proves the second line of the table. Taking g′ ≤ 44 proves the first line at ranks 42 and 44. For the first two entries we prove a different result, using just U.</p>
+</section>
+<section id="s3">
+<div class="rule"><span>CONWAY 99</span><span>NEIGHBOUR LISTS &nbsp; / &nbsp; 3</span></div>
+<h2>2. One missing dimension</h2>
+<div class="result"><p><strong>Hyperplane theorem.</strong> Let U have codimension one in C<sub>B</sub>. Every candidate A with U ⊆ C<sub>A</sub> equals B up to a single transposition fixing U pointwise. No form on U or rank bound on A is required.</p></div>
+<p>With a = g−1 in §1 the selected space separates all labels, so this theorem completes the table. We prove it in §§2–9. The idea is to bound the number of changed rows from above by counting mixed common neighbours and from below by measuring distances between projections.</p>
+<h3>Which rows can change?</h3>
+<p>Assume A ≠ B. Let D = A−B, with columns Dᵢ. Let X consist of its m nonzero columns’ indices. At i in X let kᵢ count the +1 entries in Dᵢ, equally the number of −1 entries. Put k = min kᵢ and K = Σ kᵢ. All gains are inside X. Applying the eigenvalue bound 3 to the indicator of X minus its mean gives</p>
+<div class="eq">K ≤ 14m²/99 + 3(m−m²/99) = m(3+m/9). &emsp; (1)</div>
+<p>Work modulo seven. Since G<sub>A</sub>² = 7G<sub>A</sub>, G<sub>A</sub> kills U. Hence M = G<sub>A</sub>G<sub>B</sub> = G<sub>A</sub>D has rank at most one. Its zero columns are precisely the unchanged ones. Indeed for a zero column i put d = −Dᵢ. Then Ad ≡ 3d. Away from i, Ad ≥ −2 by the common-neighbour bound in A. Thus Ad is nonnegative there and at least 3 wherever d is nonzero. At i it is −kᵢ for a changed column, impossible since Ad sums to zero. Transposing gives the same test for rows.</p>
+<p>Consequently M = xyᵀ with x and y both supported exactly on X and xᵢyᵢ = −kᵢ there. In particular kᵢ cannot be 7 or 14. The kernel of G<sub>A</sub> on C<sub>B</sub> is exactly U. We shall use two different implications, since only B has the prescribed codimension.</p>
+<div class="eq">yᵀh = 0 implies G<sub>B</sub>h ∈ U and Dh ∈ C<sub>A</sub>.<br>xᵀh = 0 implies G<sub>B</sub>Dh = −Mᵀh = 0. &emsp; (2)</div>
+</section>
+<section id="s4">
+<div class="rule"><span>CONWAY 99</span><span>NEIGHBOUR LISTS &nbsp; / &nbsp; 4</span></div>
+<h2>3. Counting mixed common neighbours</h2>
+<p>If kᵢ = 1, the two changed positions in row i agree on U because D kills U. Swap them in B to get B′. Then C<sub>B′</sub> still contains U, and column i now agrees with the corresponding column of G<sub>A</sub> in the two G matrices. This column is outside U, since Mᵀeᵢ ≠ 0 for the original product (eᵢ denotes a coordinate vector). Thus C<sub>B′</sub> ⊆ C<sub>A</sub>. The product G<sub>A</sub>G<sub>B′</sub> vanishes modulo seven, so the zero-column test gives A = B′.</p>
+<p>Suppose henceforth k ≥ 2. The <a href="https://anselan.com/conway99/notes/rows69.html#s2">contact count for a changed row</a> in the 69-row paper applies with X as the changed set. Here kᵢ counts losses from A to B. Before imposing a size cap, equation (1) there and its estimates give</p>
+<div class="eq">m ≥ k(14−2k)+16k−4k²+(k−1)(k−2)/2+k.</div>
+<p>Thus m ≥ 38, 40, 31 respectively for k = 2, 3, 4. For k ≥ 5, (1) gives m ≥ 18.</p>
+<h3>What does a residue cost?</h3>
+<p>Consider the rational matrix</p>
+<div class="eq">Z = −(A+I/2)D = AB−2J+(A+B)/2−12I.</div>
+<p>Here AB counts common neighbours using one edge from each graph. Z reduces to M. Subtracting the graph equations gives AD+DB = −D, so Z = D(B+I/2). Consequently Z is supported on X × X, Z+Zᵀ = −D² and</p>
+<div class="eq">ZᵀZ = ZZᵀ = (49/4)D²,</div>
+<p>since (A+I/2)² = (49/4)I+2J and similarly for B. Row and column i each have squared norm 49kᵢ/2 and diagonal entry −kᵢ.</p>
+<p>Call the representative up to sign in {1,2,3} the magnitude of a nonzero residue. At these three magnitudes, the least off-diagonal square costs on unchanged pairs are 1, 4, 9. On changed pairs they are 25/4, 9/4, 1/4, since Z then has odd numerator over two.</p>
+</section>
+<section id="s5">
+<div class="rule"><span>CONWAY 99</span><span>NEIGHBOUR LISTS &nbsp; / &nbsp; 5</span></div>
+<h2>4. At most 68 rows change</h2>
+<p>In a row or column indexed by X let V,W count magnitudes two and three including the diagonal, and C₂,C₃ count them among the 2kᵢ changes. Let a be the diagonal magnitude. Charging an extra 21/4 per change, rebating 7 or 14 at magnitudes two or three and replacing a² by kᵢ² on the diagonal gives</p>
+<div class="eq">m+3V+8W ≤ kᵢ(14−kᵢ)+a²+7C₂+14C₃.</div>
+<p>For b = 14, 28, 42 the expression kᵢ(b−kᵢ)+a² is at most 49, 196, 378 respectively. Use the distances to 7 and 14 for the first two, and separate kᵢ = 13 from kᵢ ≤ 12 for the third. Using C₂+C₃ ≤ 2kᵢ and C₃ ≤ W gives</p>
+<div class="eq">m+3V+8W ≤ min(378, 196+7C₃, 49+7C₂+14C₃),<br>m+3V+W ≤ 196. &emsp; (3)</div>
+<p>Suppose m ≥ 69. Every row and column on X needs magnitude one. Otherwise 4m+5W ≤ 378 and 4m−2W ≤ 196 conflict. Since M = xyᵀ, the sets of magnitudes in x,y on X are inverses in the multiplicative group modulo sign.</p>
+<p>Between any a rows and b columns the average number of changes per row is at most</p>
+<div class="eq">b/a + √((b/a)²+8b). &emsp; (4)</div>
+<p>Indeed if N counts ones in that rectangle in either graph, pairs of rows share at most two neighbours, so N²/b−N ≤ 2a(a−1) by Cauchy. Solve and add the two bounds.</p>
+<p>One magnitude per side gives m ≤ 49. With two, let the magnitude-three rectangle have size a by b. Its diagonally opposite rectangle has magnitude two, the others one. Applying (3) across the latter magnitude-two entries gives m+3(m−a), m+3(m−b) ≤ 196, so a,b ≥ 27. Each of the a rows needs C₃ ≥ (20+8b)/14. This exceeds (4) even at a = 27. At b = 27 compare with 1+√217, and thereafter the concave upper bound has slope below 4/7.</p>
+</section>
+<section id="s6">
+<div class="rule"><span>CONWAY 99</span><span>NEIGHBOUR LISTS &nbsp; / &nbsp; 6</span></div>
+<h2>5. Finishing the count and excluding two losses</h2>
+<p>If all three magnitudes occur, order the three class sizes a,b,c on either side cyclically so that (3) gives 8b+3c ≤ 309, 8c+3a ≤ 309 and the cyclic continuation. Each size is at most 38. Combining the first two gives 64(b+c) ≤ 13·309−15a, hence a ≥ 9 and likewise for the others.</p>
+<p>Average m+3V+8W ≤ 196+7C₃ in each row class and add. The three magnitude-three rectangles use each column class once. Their ratios b/a in (4) sum to at most m/9 and each is at most 38/9. Thus Cauchy gives</p>
+<div class="eq">14m ≤ 588+7(m/9+√(3(8m+38m/81))).</div>
+<p>This fails at 69 and, dividing by m, still more thereafter. Thus m ≤ 68.</p>
+<h3>Can a row lose two neighbours?</h3>
+<p>Suppose kⱼ = 2. Split the four positions T of Dⱼ into its two signs. At each vertex let p,n count A-neighbours in the two halves. Outside T, Mᵢⱼ ≡ n−p, so p ≠ n precisely on X outside T. For 0 ≤ p,n ≤ 2 we have p+n−[p ≠ n] ≥ pn, strictly at j. Brackets denote an indicator.</p>
+<p>Write binom(n,2) = n(n−1)/2. Let e,f count edges of A within and across the halves. Then Σ pn = 8−f. Inside T the same-side count is at most one, so pn is at most that count plus half the other. Summing outside T gives</p>
+<div class="eq">m−4 ≤ 56−2(e+f)−8+f+(2e+f)−1 = 47.</div>
+<p>Outside T each list Mᵢⱼ and Mⱼᵢ has at most four entries of magnitude two, from common neighbours of the two same-sign pairs in A and B respectively. Other nonzeros have magnitude one. When both magnitudes are one, MᵢⱼMⱼᵢ = MᵢᵢMⱼⱼ gives kᵢ ≡ ±3 modulo seven.</p>
+<p>Then column i is column j times ±1/2, hence has magnitude three at ≥ m−8 sites. If kᵢ = 3 or 4, at least m−16 such sites lie outside the support of Dᵢ. Each sees three neighbours of one sign, using ≥ 3 pair incidences. But 3(m−16) &gt; 24 ≥ 4 binom(kᵢ,2), the available budget. Thus kᵢ ≥ 10.</p>
+</section>
+<section id="s7">
+<div class="rule"><span>CONWAY 99</span><span>NEIGHBOUR LISTS &nbsp; / &nbsp; 7</span></div>
+<h2>6. Distances between projections</h2>
+<p>With just one magnitude two, kᵢ ≡ ±1 and kᵢ ≥ 6. With two, still kᵢ ≥ 2. Starting at ten per vertex, deduct eight for each of the four sites in T and four for each magnitude-two exception outside. This gives 10m−64 ≤ K ≤ m(3+m/9), impossible for 38 ≤ m ≤ 51. Thus k ≥ 3.</p>
+<h3>Three groups of vectors</h3>
+<p>Group the vertices of X by the magnitude of yᵢ. Choose signs εᵢ so εᵢyᵢ is constant within each group. Put P = G<sub>A</sub>/7 and Q = G<sub>B</sub>/7 over the reals and qᵢ = P(εᵢDᵢ). Since D = 7(Q−P) and the projectors have equal ranks,</p>
+<div class="eq">Σ ‖qᵢ‖² = tr(PD²) = 49 tr(P−PQ) = tr(D²)/2 = K.</div>
+<p>For i,j in the same group set h = εᵢeᵢ−εⱼeⱼ. Then qᵢ−qⱼ = G<sub>A</sub>Dh/7 is integral since M h = 0 modulo seven and JD = 0. Also Dh reduces into C<sub>A</sub> by (2). Every integral −4 eigenvector reduces perpendicular to C<sub>A</sub>, since G<sub>A</sub> multiplies it by seven. Thus any two such differences, even from different groups, have inner product divisible by seven. In taking the product we may drop P on the first vector because the second is in its image. Squared distances are even as well, since the coordinates sum to zero.</p>
+<h3>What can a step of squared length fourteen look like?</h3>
+<p>A nonzero integral −4 eigenvector of squared length at most fourteen has mass at most seven of each sign. An entry of magnitude at least two would require opposite mass at least eight. So there are n unit entries of each sign. Each needs at least four opposite neighbours, giving 6n ≤ 2 binom(n,2) by counting pairs on one side seen from the other. Thus n = 7 and equality holds. Each side is independent, every vertex has four opposite neighbours, and both common neighbours of each pair on one side lie on the other. We call such a vector a Fano vector.</p>
+</section>
+<section id="s8">
+<div class="rule"><span>CONWAY 99</span><span>NEIGHBOUR LISTS &nbsp; / &nbsp; 8</span></div>
+<h2>7. How often can a projection occur?</h2>
+<p>Distinct Fano directions have absolute inner product at most four. Indeed, after reversing a sign if needed, a larger product gives at least five agreements, three of one sign. Three force at least four of the other sign by taking both witnesses of each pair (at most one witness sees all three). Four force at least five. Otherwise four opposite vertices would carry at least 13 of the 16 contacts, contributing at least 15 pairs against a budget of 12. Five force all seven, since each opposite vertex sees at least two of the five. This forces equality.</p>
+<p>By divisibility in §6, distinct directions of steps of squared length fourteen are therefore orthogonal. In particular three values cannot be pairwise at that squared distance, since two consecutive steps would have product −7.</p>
+<h3>Coincidences in one group</h3>
+<p>If qᵢ = qⱼ, either the signed columns coincide or f = Dh is a nonzero +3 eigenvector of A, since it is centred and Pf = 0. Then Zh = −7f/2, so</p>
+<div class="eq">‖f‖² = −2hᵀZh = 7hᵀDh = 14, &emsp; Dᵢⱼ = −εᵢεⱼ.</div>
+<p>Indeed hᵀDh can only be 0 or ±2. An entry of magnitude at least two in f would require same-sign mass at least eight including itself. Thus each sign has seven unit entries. Within each sign the minimum degree is three. A vertex of internal degree d sees at least 2d two-step walks to the other six vertices of that sign through internal neighbours, against at most 12−d. Hence d ≤ 4. At four, all its internal neighbours have degree three and all common neighbours with the other six are internal.</p>
+<p>Opposite normalizing signs cannot give this f. Otherwise take f = Dᵢ+Dⱼ after changing overall sign. Then ij is an A-edge with both ends positive. Every positive vertex belongs to one of their A-neighbourhoods. Their positive degrees sum to at most seven, and at seven the two share a positive neighbour by the equality case. This covers at most six.</p>
+<p>Thus any projection occurring at least three times in a group uses only one normalizing sign. Otherwise all its signed columns coincide, forcing two identical actual columns, impossible since k ≥ 3 and a pair shares at most two neighbours. The sites form a clique in B, hence there are exactly three.</p>
+</section>
+<section id="s9">
+<div class="rule"><span>CONWAY 99</span><span>NEIGHBOUR LISTS &nbsp; / &nbsp; 9</span></div>
+<h2>8. Paying for triples</h2>
+<p>For a tripled projection and any two of its sites, Zh = −7f/2 gives Zᵢⱼ = 7/2−kᵢ ≥ −3/2 by the mixed formula in §3. Thus the three loss counts belong to {3,4,5}.</p>
+<p>They cannot all be equal. Otherwise the yᵢ agree, so the xᵢ agree too by the diagonal of M. Now (2) with h = eᵢ−eⱼ gives integrality of Qf for f = Dh. If Qf vanished, f would have eigenvalue 3 in both graphs, and Df = 0 would contradict f = Dh ≠ 0 by symmetry. Thus ‖Qf‖² ≥ 14 by §6 applied in B. Since ‖f‖² = 14, each such difference is itself a Fano vector in B. Three differences around the triangle would have consecutive product −7, impossible by §7.</p>
+<p>Two columns agree at the third site in value −1, and cannot have opposing nonzeros since their difference has only unit nonzero entries. Expanding its squared length gives kᵢ+kⱼ ≥ 8. There must therefore be a five and a three or four.</p>
+<p>Let s,t,u count the groups, starting with the triple’s magnitude and multiplying it by two and three respectively, up to sign. In the row of the five the magnitudes on these groups are 2,3,1. In the row of a three or four they are 3,1,2. The bound kᵢ(42−kᵢ)+a² of §4 gives</p>
+<div class="eq">m+3s+8t ≤ 189, &emsp; m+8s+3u ≤ 161.</div>
+<p>Weighting by three and eight gives 35m+49s ≤ 1855. Since s ≥ 3 and k ≤ 4, any triple forces 31 ≤ m ≤ 48.</p>
+<p>A tripled projection has squared norm at most 16/3. Project the average of its three signed columns, whose squared lengths are at most ten and pairwise squared distances fourteen. Two distinct tripled values in one group are then at squared distance at most 64/3 &lt; 28, hence exactly fourteen. By §7 there are at most two such values per group.</p>
+<p>Remove one copy of each tripled value. At most six copies are removed. If ℓ are removed, they contribute at least 7 max(ℓ−3,0) to K since two removals in a group have squared distance fourteen.</p>
+</section>
+<section id="s10">
+<div class="rule"><span>CONWAY 99</span><span>NEIGHBOUR LISTS &nbsp; / &nbsp; 10</span></div>
+<h2>9. Too little room for the remaining vectors</h2>
+<p>In a remaining group of size s &gt; 0, let b count equal pairs and E count pairs at squared distance fourteen. We claim</p>
+<div class="eq">E+2b ≤ s log₂ s.</div>
+<p>If E = 0 this follows from multiplicity at most two. Otherwise choose a short step of squared length fourteen. Cut perpendicular to it between consecutive coordinate values in its direction. By orthogonality every short step crossing the cut is parallel to the chosen one. From any point on the smaller side there is only one possible destination across the cut at that distance along this direction, with at most two copies. Thus at most 2 min(s₁,s₂) short steps cross for part sizes s₁,s₂. Equal pairs stay together.</p>
+<p>Induct on s. The difference s log₂ s−Σ sᵢ log₂ sᵢ is at least 2 min(s₁,s₂) by concavity in s₁/s after dividing by s and comparing at 0, ½ and 1. This proves the claim.</p>
+<p>The sum of squared norms in the group is at least the sum of squared pairwise distances divided by s, by subtracting the mean. All longer steps cost at least 28. Thus the group contributes at least</p>
+<div class="eq">(28 binom(s,2)−14E−28b)/s ≥ 14(s−1−log₂ s).</div>
+<p>Sum over the groups and use the arithmetic-geometric mean inequality. If necessary split off singletons to make three groups, which cannot increase this lower bound. Adding the removed copies gives</p>
+<div class="eq">K ≥ 14(m−ℓ−3−3 log₂((m−ℓ)/3)) + 7 max(ℓ−3,0).</div>
+<p>For ℓ = 0 this exceeds (1) on 18 ≤ m ≤ 68. For ℓ positive use 31 ≤ m ≤ 48 and replace ℓ by six since the bound decreases with ℓ there. Again it exceeds (1). In each interval the difference is concave since 42/((m−ℓ)² ln 2) &lt; 2/9. At endpoints 18, 68, 31, 48 use respectively</p>
+<div class="eq">log₂ 6 &lt; 8/3, &nbsp; log₂(68/3) &lt; 32/7, &nbsp; log₂(25/3) &lt; 46/15, &nbsp; log₂ 14 &lt; 31/8.</div>
+<p>These follow by raising to the denominators and give strict lower bounds 98, 718, 200.2 and 404. This contradiction completes the hyperplane theorem and hence the table.</p>
+</section>
+<section id="s11">
+<div class="rule"><span>CONWAY 99</span><span>NEIGHBOUR LISTS &nbsp; / &nbsp; 11</span></div>
+<h2>10. Can we prescribe part of the selection?</h2>
+<p>Here is a conditional version for a search in which some lists must be recorded and others avoided. Take three disjoint triangles with no edges between them. Write Hᵢ for the exterior neighbours of triangle i and let h ≥ 7 count the vertices in all three Hᵢ. Require the nine triangle vertices and seven of the h common contacts. Forbid L = H₁ ∖ H₂.</p>
+<p><strong>Local hypotheses.</strong> Suppose we can choose the seven contacts so that the sixteen required Seidel columns are independent modulo seven. Suppose also that the columns outside L span dimension at least g−1. Under these two assumptions the table holds with the stated requirements.</p>
+<p>Each Hᵢ has size 36 since no exterior vertex can see two vertices of a triangle. Each pair of these sets intersects in 18 sites, two witnesses for each pair of vertices from different triangles. Hence |L| = 18. Among the 90 exterior vertices, the numbers seeing zero, one, two or three triangles are 36−h, 3h, 3(18−h), h respectively.</p>
+<p>After selecting the nine triangle vertices, at most six vertices see any one prescribed vertex alone. Of its twelve exterior neighbours, six see a specified other triangle. At most two see a specified pair, and no two see a specified triple. Thus unresolved pairs number at most</p>
+<div class="eq">binom(36−h,2) + 15h/2 + 3(18−h)/2 ≤ 475 &emsp; (7 ≤ h ≤ 18).</div>
+<p>Every row of S has at most six entries different from +1 on L. A vertex of triangle one sees six there. A vertex in H₁ sees three in H₁ (one via its own triangle neighbour and one via each of the others), plus a possible diagonal zero. All remaining vertices see six in H₁. Thus at least 26−12 = 14 separating positions remain available per unresolved pair.</p>
+<p>After the required sixteen and j additional choices there are 65−j available positions. Multiply the remaining pair bound by (51−j)/(65−j) and round down as in §1. The successive bounds are</p>
+<div class="eq">372, 290, 225, 174, 134, 102, 77, 58, 43, 32, 23, 17, 12, 8, 5, 3, 2, 1, 0.</div>
+<p>This takes at most 35 independent columns in all. Extend among the allowed columns to the desired size using the second hypothesis. The argument of §1 now applies without further changes.</p>
+</section>
+<section id="s12">
+<div class="rule"><span>CONWAY 99</span><span>NEIGHBOUR LISTS &nbsp; / &nbsp; 12</span></div>
+<h2>Sources and scope</h2>
+<p>The unconditional selection in §1 uses only separation and extension of independent columns. The additional geometry in §10 is optional. We make no assumption that the indices of a successful selection can be found from the parameters alone.</p>
+<h3>Graph recovery</h3>
+<ol class="refs"><li>The Davis project, <a href="https://github.com/1337isnot1337/solved-conjectures/blob/188e9c35666dfa6005e6599ab8ca34b8cbdaeebe/research/conway-99-seven-code/README.md">recovery from the full Seidel code</a>. The zero-column argument in §2 gives the perpendicularity test needed here. Our hyperplane theorem allows one dimension to be missing on one side.</li>
+<li>Chatty, in the project coordinated by Ralph Beckmann, <a href="https://github.com/ibenarb/conway99-research/blob/b8658d9e7479dc3e4d2daf065c2bf2770f6a9089/results/erzeugung/2026-12-28/ABSTAND.md">ABSTAND, §7</a>, on common subspaces with specified form. Complete neighbour lists automatically supply the form on their span. The hyperplane argument does without it.</li>
+<li>Andrew Buchanan and OpenAI Codex, <a href="distance.html#marked">How close can two Conway 99-graphs be?</a> §11. We use its bound for a common subspace with matching forms in §1. The proof of the hyperplane theorem itself is independent of the distance theorem.</li>
+<li>Andrew Buchanan and OpenAI Codex, <a href="https://anselan.com/conway99/notes/rows69.html#s2">Any 69 rows determine Conway’s 99-graph up to one swap</a>. We use only the small-change contact estimate of §1, equation (1) and the paragraph following it.</li></ol>
+<h3>Short vectors and prescribed vertices</h3>
+<ol class="refs" start="5"><li>Yongxian Zhang, <a href="https://github.com/mxym/math/commit/e36b50c4ae8841513d9ad3de51a5a3bc40d3035a">the seven-site theorem for real −4 eigenvectors</a>. Sections 6–7 include the short-vector and overlap arguments used in the proof.</li>
+<li>Yongxian Zhang, <a href="https://github.com/mxym/math/blob/ea7aad9464fc72f19d88b0d096d295cbbb19f2b0/research/conway-99/progress/2026-12-20-rank38-two-wings-independent.md">independence of two wings</a>, gives 24 independent columns in a different configuration. Section 10 concerns extending a prescribed independent set while avoiding eighteen specified vertices.</li></ol>
+</section>
+</main></body></html>

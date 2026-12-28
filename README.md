@@ -8,6 +8,16 @@ The question remains open. These notes explore what would have to be true if suc
 
 ## Research articles
 
+### [Choosing neighbour lists that determine Conway’s 99-graph](https://anselan.com/conway99/notes/selectedrows.html)
+
+*Andrew Buchanan and OpenAI Codex · 28 December 2026*
+
+Given a Conway graph of Seidel rank 38 modulo seven, we can choose 37 vertices whose complete neighbour lists determine the graph with all labels fixed. At ranks 40, 42 and 44 the corresponding bounds are 39, 40 and 41.
+
+These choices work against competitors of any rank. The earlier 69-row theorem allows an arbitrary choice of vertices and leaves at most one swap.
+
+[HTML source](notes/selectedrows.html)
+
 ### [At most 14 classes of closed walks in Conway’s 99-graph after filling triangles and squares](https://anselan.com/conway99/notes/covers14.html)
 
 *Andrew Buchanan and OpenAI Codex · 28 December 2026*
